@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://govietnam.org/zh/getting-around.html">
+<meta name="description" content="机场到市区的时间、Grab和出租车的用法,以及城市间的火车、大巴和航班,一页看懂越南交通。">
+<title>越南交通一览|Grab、机场、城市间 | go.viet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE bright, breezy travel guide. IDEA a sampan on Ha Long Bay.
+   PICTURE karst islands, sail boat, lanterns. COLOUR lagoon teal + mango + coral on white.
+   TYPE Be Vietnam Pro 800 headings / Noto Sans body. LAYOUT teal header, 18px cards, pill chips. */
+:root{color-scheme:light dark;
+  --paper:light-dark(#FFFFFF,#08171B);--surface:light-dark(#FFFFFF,#0F2328);--ink:light-dark(#0D2A30,#E6F2F1);--ink-2:light-dark(#4A6267,#9DB7B9);--line:light-dark(#D5E5E3,#1F3A40);--sea:light-dark(#0F4C5C,#0B3A44);--mango:#F2B705;
+  --red:light-dark(#D9481F,#FF8A65);--teal:light-dark(#0F6170,#7FD1D9);--straw:light-dark(#8F6400,#F2C94C);--teal-soft:light-dark(#E3F2F1,#13343A);--straw-soft:light-dark(#FFF4D1,#3A3015);--red-soft:light-dark(#FDE6DE,#3E2219);
+  --fd:"Be Vietnam Pro","Noto Sans SC",sans-serif;--fb:"Noto Sans SC","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--fv:"Be Vietnam Pro",system-ui,sans-serif;--r:18px}
+h1,h2,h3{letter-spacing:-.02em;word-break:keep-all}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+@media(min-width:760px){body{padding-bottom:0}}
+a{color:var(--teal)} button{font:inherit;color:inherit;cursor:pointer} h1,h2,h3,h4{margin:0}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.vi{font-family:var(--fv);color:var(--ink-2);font-size:13px;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="alternate" hreflang="ko" href="https://govietnam.org/getting-around.html"><link rel="alternate" hreflang="en" href="https://govietnam.org/en/getting-around.html"><link rel="alternate" hreflang="ja" href="https://govietnam.org/ja/getting-around.html"><link rel="alternate" hreflang="zh-Hans" href="https://govietnam.org/zh/getting-around.html"><link rel="alternate" hreflang="zh-Hant" href="https://govietnam.org/zh-tw/getting-around.html"><link rel="alternate" hreflang="x-default" href="https://govietnam.org/getting-around.html"><style>.langsw{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 14px;padding:5px 16px;font:600 12.5px/1.4 system-ui,sans-serif;background:#0b3843}.langsw a{color:#cfe9e6;text-decoration:none}.langsw a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:3px}</style><style>*{word-break:normal!important;overflow-wrap:anywhere;line-break:strict}</style></head>
+<body><nav class="langsw" aria-label="Language"><a href="../getting-around.html" hreflang="ko" lang="ko">한국어</a><a href="../en/getting-around.html" hreflang="en" lang="en">English</a><a href="../ja/getting-around.html" hreflang="ja" lang="ja">日本語</a><a href="../zh/getting-around.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a><a href="../zh-tw/getting-around.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></nav>
+<style>
+header.top{position:sticky;top:0;z-index:20;background:var(--sea);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:#fff;margin-right:auto}
+.mark{font:800 24px/1 var(--fv);letter-spacing:-.04em}.mark i{font-style:normal;color:var(--mango)}
+.brand small{font-size:12.5px;color:rgba(255,255,255,.72)}
+.regseg{display:flex;gap:2px;background:rgba(255,255,255,.12);border-radius:99px;padding:3px}
+.regseg button{border:0;background:none;color:#fff;padding:7px 13px;font-size:14px;min-height:38px;white-space:nowrap;border-radius:99px}
+.regseg button[aria-pressed=true]{background:var(--mango);color:#0D2A30;font-weight:700}
+.mine{display:flex;align-items:center;gap:6px;border:0;background:#fff;color:#0D2A30;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px;white-space:nowrap}
+.mine .n{background:var(--red);color:#fff;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+nav.tabs{border-top:1px solid rgba(255,255,255,.14)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 10px 8px;min-width:70px;text-decoration:none;color:rgba(255,255,255,.72);font-size:13px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs svg{width:20px;height:20px}
+nav.tabs a[aria-current=page]{color:#fff;font-weight:700;border-bottom-color:var(--mango)}
+nav.tabs a[aria-current=page] svg{color:var(--mango)}
+@media(max-width:759px){
+ .brand small,.mine .t{display:none}.mark{font-size:20px}.regseg button{padding:6px 8px;font-size:13px}.bar{gap:6px}.mine{padding:7px 10px}
+ nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--sea);z-index:25;padding-bottom:env(safe-area-inset-bottom,0px)}
+ nav.tabs .wrap{padding:0}
+ nav.tabs a{min-width:0;flex:1 0 auto;padding:7px 8px 6px;font-size:11px;border-bottom:0;border-top:2px solid transparent}
+ nav.tabs a[aria-current=page]{border-top-color:var(--mango)}
+}
+@media(max-width:400px){.mark{font-size:17px}}
+</style>
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="index.html" aria-label="返回go.viet首页"><span class="mark">go<i>.</i>viet</span><small>越南旅行指南</small></a>
+  <div class="regseg" role="group" aria-label="选择地区" id="regseg"></div>
+  <button class="mine" type="button" id="mineBtn" aria-label="我的行程"><span class="t">我的行程</span><span aria-hidden="true">♡</span><span class="n" id="savedN">0</span></button>
+ </div>
+ <nav class="tabs" aria-label="栏目"><div class="wrap" id="tabs"></div></nav>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sea) 0%,light-dark(#13707F,#0D4552) 62%,light-dark(#0A3F4A,#06262D) 62.2%,light-dark(#08343D,#041B20) 100%);color:#fff}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:end;min-height:330px;padding-top:28px;padding-bottom:26px}
+.hero .txt{color:#fff;align-self:start}
+.hero .eb{font:600 13px var(--fv);color:var(--mango);letter-spacing:.02em}
+.hero h1{font:800 clamp(30px,4.6vw,50px)/1.08 var(--fd);text-wrap:balance;margin-top:6px}
+.hero p{max-width:34em;margin:10px 0 0;color:rgba(255,255,255,.85)}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero .facts span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:5px 13px;font-size:13.5px;color:#fff}
+.hero svg.scene{position:absolute;right:0;bottom:0;width:min(780px,72%);height:auto;z-index:1}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-bottom:190px}.hero svg.scene{width:100%}}
+</style>
+<section class="hero" id="hero" style="display:none">
+ <svg class="scene" viewBox="0 0 780 330" aria-hidden="true">
+  <defs>
+   <linearGradient id="rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F6F62"/><stop offset="1" stop-color="#173B37"/></linearGradient>
+   <linearGradient id="rk2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E9888"/><stop offset="1" stop-color="#2F5A52"/></linearGradient>
+   <radialGradient id="lg" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#FFD58A"/><stop offset="1" stop-color="#D94A2B"/></radialGradient>
+   <g id="lan"><line x1="0" y1="-14" x2="0" y2="0" stroke="#4A2A1A" stroke-width="1.5"/><ellipse cx="0" cy="14" rx="11" ry="15" fill="url(#lg)"/><rect x="-5" y="-1" width="10" height="3" fill="#7A3A1A"/><rect x="-5" y="27" width="10" height="3" fill="#7A3A1A"/><line x1="0" y1="30" x2="0" y2="40" stroke="#B3261E" stroke-width="2"/></g>
+  </defs>
+  <circle cx="610" cy="78" r="38" fill="#F2B705"/>
+  <path d="M250 192 C262 120 284 96 300 92 C318 98 326 150 338 192Z" fill="url(#rk2)" opacity=".7"/>
+  <path d="M470 192 C478 140 494 110 512 104 C532 112 540 160 552 192Z" fill="url(#rk2)" opacity=".7"/>
+  <path d="M330 192 C338 98 360 60 384 54 C410 62 420 120 434 192Z" fill="url(#rk)"/>
+  <path d="M384 54 C392 70 396 110 398 192 L434 192 C420 120 410 62 384 54Z" fill="#0D2B28" opacity=".35"/>
+  <path d="M560 192 C570 116 592 84 618 80 C646 90 654 150 668 192Z" fill="url(#rk)"/>
+  <path d="M618 80 C628 98 634 140 636 192 L668 192 C654 150 646 90 618 80Z" fill="#0D2B28" opacity=".35"/>
+  <path d="M680 192 C690 150 708 132 726 130 C746 138 756 170 780 192Z" fill="url(#rk2)"/>
+  <g stroke="#E8F2F1" stroke-opacity=".35" stroke-width="2" fill="none"><path d="M300 214 h90 M440 236 h120 M590 222 h70 M210 250 h60"/></g>
+  <g transform="translate(430 230)">
+   <path d="M-70 0 Q0 26 70 0 L56 16 Q0 34 -56 16Z" fill="#5A2E1C"/><path d="M-56 16 Q0 34 56 16" stroke="#2C150C" stroke-width="2" fill="none"/>
+   <path d="M-6 -2 L-6 -88 L46 -10 Z" fill="#C2472E"/><path d="M-6 -88 L-30 -14 L-6 -2Z" fill="#9E2F1E"/>
+   <g stroke="#E9B27A" stroke-opacity=".6"><line x1="-6" y1="-70" x2="34" y2="-26"/><line x1="-6" y1="-50" x2="22" y2="-16"/></g>
+   <path d="M-40 -6 q8 -14 16 0Z" fill="#E2BC5E"/>
+  </g>
+  <path d="M0 6 Q200 46 410 18" stroke="#4A2A1A" stroke-width="1.5" fill="none"/>
+  <use href="#lan" x="60" y="22"/><use href="#lan" x="150" y="36"/><use href="#lan" x="245" y="38"/><use href="#lan" x="340" y="28"/>
+ </svg>
+ <div class="wrap">
+  <div class="txt">
+   <div class="eb">VIỆT NAM · 2026–2027 旅行手账</div>
+   <h1>从灯笼小巷到奇石海湾,一本看懂越南</h1>
+   <p>9座城市的天气、景点、美食、行程与交通,加上2026年新变化的入境、换汇与电子烟规定。</p>
+   <div class="facts"><span>中国大陆、台湾护照需办电子签证</span><span>比北京时间晚1小时</span><span>货币:越南盾(₫)</span><span>220V</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+main{padding:8px 0 56px}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
+.sechead h2{font:800 clamp(23px,3vw,30px)/1.2 var(--fd)}
+.sechead p{margin:4px 0 0;color:var(--ink-2);font-size:14.5px}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:14px 16px;border-bottom:1px solid var(--line)}
+@media(max-width:759px){.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.month{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 0;min-height:44px;font-size:14px;font-weight:600;position:relative}
+.month[aria-pressed=true]{background:var(--mango);color:#0D2A30;border-color:var(--mango)}
+.month.now::after{content:"";position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.wxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;padding:14px 16px}
+.wxc{border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-align:left;background:var(--surface)}
+.wxc b{display:block;font-size:15.5px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;margin-top:6px}
+.t-d{background:var(--teal-soft);color:var(--teal)}.t-h{background:var(--straw-soft);color:var(--straw)}.t-r{background:var(--red-soft);color:var(--red)}.t-c{background:light-dark(#E6E9F2,#252A36);color:light-dark(#3A4B78,#A9B8E4)}.t-m{background:light-dark(#EEF0E6,#262A20);color:light-dark(#566129,#C2CD8F)}
+.evt{padding:14px 16px;border-top:1px solid var(--line);font-size:14.5px;background:var(--sea);color:#fff}
+.evt b{color:var(--mango)!important}
+.evt b{color:var(--straw)}
+.must{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.mc b{font-size:16px}.mc span{font-size:14px;color:var(--ink-2)}
+.mc.warn{border-color:var(--red);background:var(--red-soft)}
+.mc .k{font-size:12.5px;font-weight:600;color:var(--red)}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end}
+@media(max-width:600px){.fx{grid-template-columns:1fr}}
+.fx label{display:block;font-size:13px;color:var(--ink-2);margin-bottom:4px}
+.fx input{width:100%;font:16px var(--fb);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);min-height:44px}
+.fxout{font:700 clamp(26px,4vw,34px)/1.2 var(--fd);color:var(--red);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 13px;font-size:14px;min-height:36px}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.search{flex:1;min-width:180px;max-width:320px;margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 14px;font:16px var(--fb);min-height:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;padding:0;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.plate{position:relative;height:110px;border-radius:14px;margin:8px 8px 0;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 80%,#000),var(--c));color:#fff;display:flex;align-items:flex-end;padding:10px 12px;overflow:hidden}
+.plate .big{position:absolute;right:-4px;bottom:-10px;font:700 52px/1 var(--fv);opacity:.16;white-space:nowrap}
+.plate .tg{position:absolute;top:10px;left:12px;font-size:12px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:4px;padding:0 7px}
+.plate .wh{position:absolute;top:10px;right:12px;font-size:12.5px;font-weight:600}
+.plate h3{font:800 19px/1.2 var(--fd);position:relative}
+.plate .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plate.hasph{height:150px}.plate.hasph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,.62) 100%)}
+.plate.hasph>*:not(.ph){z-index:1}.plate.hasph .big{display:none}.plate h3{text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.plate .by{position:absolute;right:8px;bottom:5px;font-size:10px;opacity:.85;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.plate.hasph h3{margin-bottom:12px}.drawer .plate.hasph{height:220px}
+.cred{font-size:11.5px;color:var(--ink-2);margin:6px 16px 0;line-height:1.5}.cred a{color:inherit;text-decoration:underline}
+
+.card .body{padding:10px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card p{margin:2px 0 0;font-size:14px;line-height:1.6;color:var(--ink-2);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:calc(3 * 1.6em)}
+.meta{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink-2)}
+.sv{color:var(--red);font-weight:600}
+.cityrow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;margin-bottom:6px}
+.cchip{flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 15px;font-size:15px;font-weight:600;min-height:42px}
+.cchip small,.chip small{font-weight:500;color:var(--ink-2);margin-left:2px}
+.cchip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}.cchip[aria-pressed=true] small,.chip[aria-pressed=true] small{color:rgba(255,255,255,.75)}
+.cityinfo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--teal-soft);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14.5px}.cityinfo span{flex:1 1 220px}
+.cw{display:flex;flex-direction:column}.cw .card{flex:1;border-radius:18px 18px 0 0;border-bottom:0}
+.hot{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.hc{position:relative;display:flex;flex-direction:column;gap:4px;background:var(--straw-soft);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px 52px;text-decoration:none;color:var(--ink);min-height:118px}
+.hc:hover{border-color:var(--straw)}
+.hc .hr{position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--sea);color:#fff;font:800 14px/28px var(--fd);text-align:center}
+.hc .hcity{font-size:12px;font-weight:700;color:var(--straw)}
+.hc b{word-break:keep-all;font-size:15px;line-height:21px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:42px}
+.hc .hs{font-size:13px;color:var(--ink-2)}.hc .hgo{font-size:13px;font-weight:700;color:var(--sea);margin-top:auto}
+.ban{position:relative;display:flex;flex-direction:column;gap:2px;background:var(--straw-soft);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:10px 14px 12px}
+.ban .adl{position:absolute;top:10px;right:12px;font-size:11px;font-weight:700;color:var(--straw);border:1px solid currentColor;border-radius:4px;padding:0 5px}
+.ban .b1{display:flex;flex-direction:column;justify-content:flex-start;text-decoration:none;color:var(--ink);height:62px;padding-right:44px}
+.ban .b1 small{display:block;font-size:12px;line-height:18px;height:18px;color:var(--straw);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ban .b1 b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px;line-height:21px;height:42px;margin-top:2px}
+.ban .b1:hover b{color:var(--red)}
+.ban .b2{display:block;font-size:13px;line-height:28px;height:28px;color:var(--teal);text-decoration:none;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ban.big{border-radius:16px;border-top:1px solid var(--line);margin-top:16px;background:var(--sea);border-color:var(--sea);padding:14px 16px}
+.ban.big .b1 b{color:#fff;font-size:17px}.ban.big .b1 small{color:var(--mango)}.ban.big .b2{color:#fff;opacity:.85}.ban.big .adl{color:var(--mango)}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--ink-2)}
+.citygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.city .body dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13.5px;margin:8px 0 0}
+.city dt{color:var(--ink-2)}.city dd{margin:0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.box h3{font:800 19px var(--fd);margin-bottom:10px}
+.box p{margin:6px 0}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:759px){.cols2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+th{color:var(--ink-2);font-weight:500;font-size:13px}
+.nw{white-space:nowrap}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--ink-2);font-size:12.5px}}
+.ul{margin:6px 0 0;padding-left:18px}.ul li{margin:5px 0}
+.note{font-size:13px;color:var(--ink-2)}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.dish{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px}
+.dish b{font-size:16px}.dish .vi{display:block}
+.dish p{margin:6px 0 0;font-size:14px;color:var(--ink-2)}
+.dish .where{font-size:12.5px;color:var(--teal);font-weight:600;margin-top:6px}
+.itabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.day h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.day h3 .d{background:var(--mango);color:#0D2A30!important;color:#fff;border-radius:6px;font-size:13px;padding:2px 8px}
+.stops{list-style:none;margin:12px 0 0;padding:0}
+.stops li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}
+.stops .t{font-size:13px;color:var(--red);font-weight:600;padding-top:2px;white-space:nowrap}
+.stops button{background:none;border:0;padding:0;font-weight:600;text-align:left;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.stops .s{font-weight:600}
+.stops p{margin:2px 0 0;font-size:14px;color:var(--ink-2)}
+.check{list-style:none;padding:0;margin:0}
+.check li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.check li:last-child{border-bottom:0}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--teal);flex-shrink:0}
+.check b{display:block}.check span{font-size:14px;color:var(--ink-2)}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 12px}.prog i{display:block;height:100%;background:var(--teal);width:0}
+.bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.bkc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.bkc b{font-size:17px}.bkc p{margin:0;font-size:14px;color:var(--ink-2);flex:1}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:9px 14px;font-size:14px;text-decoration:none;color:var(--ink);min-height:42px}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+details.faq{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+details.faq summary{padding:14px 16px;font-weight:600;cursor:pointer;list-style-position:inside}
+details.faq div{padding:0 16px 14px;color:var(--ink-2);font-size:15px}
+.scrim{position:fixed;inset:0;background:rgba(10,12,14,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:41;background:var(--surface);overflow:auto;transition:transform .25s ease;top:0;right:0;bottom:0;width:min(440px,100%);transform:translateX(105%);box-shadow:-10px 0 30px rgba(0,0,0,.15);padding-top:env(safe-area-inset-top,0px)}
+.drawer.on{transform:none}
+@media(max-width:759px){.drawer{top:auto;left:0;width:100%;max-height:86vh;border-radius:16px 16px 0 0;transform:translateY(105%)}}
+.dclose{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.38);color:#fff;font-size:18px;z-index:2}
+.drawer .plate{height:150px}
+.dbody{padding:16px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.dbody h2{font:800 24px var(--fd)}
+.dfacts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:12px 0;padding:12px 14px;background:var(--paper);border-radius:8px}
+.dfacts dt{color:var(--ink-2)}.dfacts dd{margin:0}
+.tip{border-left:3px solid var(--straw);padding:8px 12px;background:var(--straw-soft);border-radius:0 6px 6px 0;font-size:14.5px;margin:12px 0}
+.disc{background:var(--straw-soft);border-radius:8px;padding:10px 14px;font-size:13.5px;margin:0 0 14px}
+.clinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 12px}.clinks a{color:var(--ink);font-size:14px}
+footer{background:var(--sea);color:rgba(255,255,255,.75);padding:24px 0 30px;font-size:13px}
+footer b{color:#fff}.clinks a{color:#fff!important}
+footer p{margin:4px 0}
+</style>
+<main class="wrap" id="view" aria-live="polite"></main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-label="详情"></aside>
+
+<footer><div class="wrap">
+ <nav class="clinks" aria-label="专题指南"><a href="stay.html">住宿区域</a><a href="plans.html">推荐行程</a><a href="transport.html">交通攻略</a><a href="arrival.html">抵达机场准备</a><a href="food.html">越南美食</a><a href="massage.html">按摩与水疗</a><a href="budget.html">预算计算器</a><a href="prep.html">行前准备</a><a href="faq.html">常见问题</a><a href="credits.html">图片来源</a></nav>
+ <nav class="clinks" aria-label="城市指南"><a href="da-nang.html">岘港旅行指南</a><a href="hoi-an.html">会安旅行指南</a><a href="hue.html">顺化旅行指南</a><a href="nha-trang.html">芽庄旅行指南</a><a href="da-lat.html">大叻旅行指南</a><a href="ha-noi.html">河内旅行指南</a><a href="ha-long.html">下龙湾旅行指南</a><a href="ho-chi-minh.html">胡志明市旅行指南</a><a href="phu-quoc.html">富国岛旅行指南</a></nav>
+ <p><b>go.viet</b> · 越南旅行指南</p>
+ <p>信息更新于2026年12月5日。入境、换汇与罚款规定可能变化,出发前请再到越南官方电子签证网站(evisa.gov.vn)和本国外交部门的旅行提示确认。</p>
+ <p>景点图片为维基共享资源(Wikimedia Commons)上采用自由许可(CC BY、CC BY-SA、CC0、公有领域)的图片,经缩放后使用。作者与许可信息见 <a href="credits.html" style="color:#fff">图片来源</a>。</p>
+ <p>通过本站Trip.com合作链接预订时,运营者可能获得少量佣金,您支付的价格不变。</p>
+</div></footer>
+
+<script>
+{
+/* ===== affiliate links ===== */
+const TRIP="Allianceid=11318805&SID=335739587&trip_sub1=goviet_zh&trip_sub3=D21831077&locale=zh-HK&curr=CNY";
+const AFF={
+ flight:"https://hk.trip.com/flights/?"+TRIP,
+ hotel:"https://hk.trip.com/hotels/?"+TRIP,
+ pickup:"https://hk.trip.com/airport-transfers/?"+TRIP,
+ tour:"https://hk.trip.com/things-to-do/list?keyword=Vietnam&"+TRIP,
+ esim:"https://hk.trip.com/things-to-do/list?keyword=Vietnam%20eSIM&"+TRIP,
+ insure:""
+};
+/* city tour links + page addresses */
+const MRT={dad:"https://hk.trip.com/things-to-do/list?keyword=Da%20Nang&"+TRIP,hoi:"https://hk.trip.com/things-to-do/list?keyword=Hoi%20An&"+TRIP,hue:"https://hk.trip.com/things-to-do/list?keyword=Hue&"+TRIP,cxr:"https://hk.trip.com/things-to-do/list?keyword=Nha%20Trang&"+TRIP,dli:"https://hk.trip.com/things-to-do/list?keyword=Da%20Lat&"+TRIP,han:"https://hk.trip.com/things-to-do/list?keyword=Hanoi&"+TRIP,hlb:"https://hk.trip.com/things-to-do/list?keyword=Ha%20Long%20Bay&"+TRIP,sgn:"https://hk.trip.com/things-to-do/list?keyword=Ho%20Chi%20Minh%20City&"+TRIP,pqc:"https://hk.trip.com/things-to-do/list?keyword=Phu%20Quoc&"+TRIP};
+const PAGE={dad:"da-nang.html",hoi:"hoi-an.html",hue:"hue.html",cxr:"nha-trang.html",dli:"da-lat.html",han:"ha-noi.html",hlb:"ha-long.html",sgn:"ho-chi-minh.html",pqc:"phu-quoc.html"};
+/* Trip.com search keyword per spot */
+const EN={banahill:"Ba Na Hills",mykhe:"My Khe Beach Da Nang",linhung:"Son Tra Peninsula Linh Ung",marble:"Marble Mountains",dragon:"Dragon Bridge Da Nang",hanmkt:"Da Nang city tour",pinkch:"Da Nang city tour",hancruise:"Han River cruise Da Nang",mikazuki:"Mikazuki Water Park",
+hoiold:"Hoi An Ancient Town",wishboat:"Hoi An boat lantern",basket:"Cam Thanh basket boat",anbang:"Hoi An bicycle tour",chuacau:"Hoi An Ancient Town",hoinight:"Hoi An night tour",myson:"My Son Sanctuary",
+huecit:"Hue Imperial City",khaidinh:"Hue tombs tour",thienmu:"Thien Mu Pagoda",tuduc:"Hue tombs tour",minhmang:"Hue tombs tour",dongba:"Hue city tour",dragonboat:"Perfume River dragon boat",
+sungsot:"Halong Bay day cruise",titop:"Halong Bay day cruise",luon:"Halong Bay kayak",sunworld:"Sun World Ha Long",lanha:"Lan Ha Bay cruise",halong:"Halong Bay cruise",
+vinnt:"VinWonders Nha Trang",ponagar:"Nha Trang city tour",mud:"Nha Trang mud bath",hopping:"Nha Trang island hopping",honchong:"Nha Trang city tour",ntcath:"Nha Trang city tour",longson:"Nha Trang city tour",
+xuanhuong:"Da Lat city tour",crazy:"Da Lat city tour",datanla:"Datanla Waterfall",langbiang:"Langbiang jeep",truclam:"Da Lat cable car",dlstation:"Da Lat train",linhphuoc:"Da Lat city tour",
+hoankiem:"Hanoi city tour",vanmieu:"Hanoi city tour",mausol:"Hanoi city tour",train:"Hanoi train street",puppet:"Thang Long Water Puppet",ninhbinh:"Ninh Binh tour",sapa:"Sapa tour",longbien:"Hanoi street food tour",hoalo:"Hoa Lo Prison",
+benthanh:"Ho Chi Minh city tour",postoff:"Ho Chi Minh city tour",warmus:"War Remnants Museum",indep:"Independence Palace",cuchi:"Cu Chi Tunnels",mekong:"Mekong Delta tour",nguyenhue:"Saigon night tour",skydeck:"Saigon Skydeck",thienhau:"Cho Lon tour",
+honthom:"Hon Thom cable car",vinpq:"VinWonders Phu Quoc",sunset:"Sunset Town Phu Quoc",saobeach:"Phu Quoc island tour",dnmkt:"Phu Quoc night market tour",hoquoc:"Phu Quoc south island tour",pepper:"Phu Quoc north island tour"};
+const TPROD={
+ bana:[47314327,"巴拿山·黄金桥全天导览游(岘港·会安出发)",4.5,408,"dad"],
+ hanCruise:[100303595,"岘港瀚江夜景游船(美山号)",4.8,107,"dad"],
+ marbleHoi:[47501050,"五行山+会安古镇导览游(酒店接送)",4.4,97,"dad"],
+ cham:[47357548,"占婆岛一日游(含浮潜)",4.2,186,"dad"],
+ mika:[113447543,"岘港新月水上乐园门票",0,0,"dad"],
+ basket:[58677325,"会安古镇+椰林竹篮船之旅",4.3,31,"hoi"],
+ myson:[47857145,"美山圣地半日导览游(岘港·会安出发)",4.5,32,"hoi"],
+ hueWalk:[107216216,"顺化皇城·紫禁城徒步游",4.9,268,"hue"],
+ hueDay:[92874846,"岘港·会安出发顺化一日游(皇城·寺庙·皇陵)",4.6,32,"hue"],
+ ntHop:[18109828,"芽庄跳岛一日游(木岛·檀岛·迷你海滩)",4.7,501,"cxr"],
+ ntMud:[47554730,"芽庄I-Resort泥浆浴体验",4.7,349,"cxr"],
+ ntParty:[56676007,"芽庄漂浮酒吧派对跳岛游",4.9,236,"cxr"],
+ dlFalls:[64926320,"大叻三瀑布+当地文化一日游",4.9,53,"dli"],
+ dlCoaster:[86351731,"大叻高山滑车·疯狂屋一日游",4.9,20,"dli"],
+ hnFood:[106818179,"河内街头美食之旅(小团)",4.9,747,"han"],
+ ninhbinh:[55316843,"宁平全天游(拜订寺·华闾·三谷·长安)",4.8,203,"han"],
+ sapa:[99118166,"沙坝番西邦缆车之旅",4.9,55,"han"],
+ halongDay:[65461436,"河内出发下龙湾一日游+豪华游船·皮划艇",4.5,750,"hlb"],
+ halongNight:[60192387,"下龙湾过夜五星级精品游船",4.8,235,"hlb"],
+ cuchiMekong:[53967799,"古芝地道+湄公河三角洲一日游",4.8,846,"sgn"],
+ cuchi:[48084881,"胡志明市出发古芝地道半日游",4.8,368,"sgn"],
+ mekong:[49798770,"胡志明市出发湄公河一日游",4.6,392,"sgn"],
+ pqHop:[86597442,"富国岛三岛快艇游",4.2,106,"pqc"],
+ pqCable:[58936447,"富国岛南部海岛浮潜+跨海缆车",4.5,10,"pqc"],
+ pqVin:[55284796,"富国岛珍珠乐园·野生动物园一日(门票·接送)",5.0,2,"pqc"]};
+const TCITY={dad:"bana",hoi:"basket",hue:"hueWalk",cxr:"ntHop",dli:"dlFalls",han:"hnFood",hlb:"halongDay",sgn:"cuchiMekong",pqc:"pqHop"};
+const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"marbleHoi",linhung:"marbleHoi",dragon:"hanCruise",hancruise:"hanCruise",mykhe:"cham",mikazuki:"mika",
+ hoiold:"basket",chuacau:"basket",hoinight:"basket",wishboat:"basket",basket:"basket",anbang:"cham",myson:"myson",
+ huecit:"hueWalk",thienmu:"hueWalk",dongba:"hueWalk",dragonboat:"hueWalk",khaidinh:"hueDay",tuduc:"hueDay",minhmang:"hueDay",
+ hopping:"ntHop",mud:"ntMud",datanla:"dlCoaster",crazy:"dlCoaster",ninhbinh:"ninhbinh",sapa:"sapa",train:"hnFood",
+ halong:"halongDay",sungsot:"halongDay",titop:"halongDay",luon:"halongDay",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
+ honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin"};
+const tpOf=s=>TPROD[TSPOT[s.id]||TCITY[s.c]];
+const tdUrl=t=>"https://hk.trip.com/things-to-do/detail/"+t[0]+"/?"+TRIP;
+const tlabel=t=>t[2]?`Trip.com · ★${t[2].toFixed(1)} · ${t[3].toLocaleString()}条评价`:"Trip.com · 推荐";
+const tripTour=s=>tdUrl(tpOf(s));
+/* individual tour products */
+const P={};
+const PROD={};
+const RATED="2026年12月12日";
+const plabel=p=>p[2]?`MyRealTrip · ★${p[2].toFixed(1)} · ${p[3].toLocaleString()}条评价`:"MyRealTrip · 推荐行程";
+const BANLBL={"景点":"门票·市区游","自然":"跟团游·游船","体验":"门票·体验预订","市场·购物":"市区游","夜景":"夜游"};
+const SP_REL='target="_blank" rel="sponsored nofollow noopener"';
+const banner=(s,big)=>{const p=PROD[s.id];return p
+ ?`<div class="ban${big?" big":""}"><span class="adl">广告</span><a class="b1" href="${p[0]}" ${SP_REL}><small>${plabel(p)}</small><b>${p[1]} ↗</b></a><a class="b2" href="${tripTour(s)}" ${SP_REL}>比较Trip.com热门商品 ↗</a></div>`
+ :`<div class="ban${big?" big":""}"><span class="adl">广告</span><a class="b1" href="${tripTour(s)}" ${SP_REL}><small>${tlabel(tpOf(s))}</small><b>${tpOf(s)[1]} ↗</b></a><a class="b2" href="${MRT[s.c]}" ${SP_REL}>更多${CITY[s.c].n}行程 ↗</a></div>`};
+const REG=[["all","全部"],["north","北部"],["central","中部"],["south","南部"]];
+const CITIES=[
+ {id:"dad",n:"岘港",vi:"Đà Nẵng",r:"central",c:"#0E6E74",fly:"约4小时30分",air:"岘港机场(DAD)→市区约10–15分钟",best:"2–8月",d:"海滩、巴拿山和会安一日游都能以此为据点,第一次来越南最省心的选择。"},
+ {id:"hoi",n:"会安",vi:"Hội An",r:"central",c:"#A97C1C",fly:"使用岘港机场",air:"岘港机场→车程约45分钟",best:"2–8月",d:"每晚亮起灯笼的古镇与秋盆河许愿船。很多人住在岘港,下午到晚上再过来。"},
+ {id:"hue",n:"顺化",vi:"Huế",r:"central",c:"#7A4E8C",fly:"使用岘港机场",air:"岘港→车程约2–2.5小时",best:"2–8月",d:"阮朝古都:皇城、皇陵,也是顺化牛肉粉的发源地。"},
+ {id:"cxr",n:"芽庄",vi:"Nha Trang",r:"south",c:"#1F6FA8",fly:"约5小时",air:"金兰机场(CXR)→市区约40分钟",best:"1–8月",d:"长长的海滩、跳岛游、珍珠乐园(VinWonders)和泥浆浴,深受亲子游客欢迎。"},
+ {id:"dli",n:"大叻",vi:"Đà Lạt",r:"south",c:"#3D7A4E",fly:"直飞约5小时(航班较少)",air:"连姜机场(DLI)→市区约40分钟",best:"12–3月",d:"海拔约1,500米的高原城市,全年凉爽,常与芽庄搭配同游。"},
+ {id:"han",n:"河内",vi:"Hà Nội",r:"north",c:"#B3261E",fly:"约4小时30分–5小时",air:"内排机场(HAN)→老城区约45分钟–1小时",best:"10–11月、3–4月",d:"还剑湖与三十六行街老城区,前往下龙湾、宁平、沙坝的出发点。"},
+ {id:"hlb",n:"下龙湾",vi:"Vịnh Hạ Long",r:"north",c:"#2E6B62",fly:"使用河内机场",air:"河内→车程约2.5–3小时",best:"10–11月、3–5月",d:"联合国教科文组织世界遗产。乘游船穿梭于数千座石灰岩岛屿之间,有一日游和过夜游。"},
+ {id:"sgn",n:"胡志明市",vi:"TP. Hồ Chí Minh",r:"south",c:"#C2471E",fly:"约5小时–5小时30分",air:"新山一机场(SGN)→第一郡约30分钟–1小时(视路况)",best:"12–4月",d:"越南最大城市。古芝地道、湄公河三角洲之旅和街头美食。"},
+ {id:"pqc",n:"富国岛",vi:"Phú Quốc",r:"south",c:"#0B7F86",fly:"约5小时30分–6小时",air:"富国机场(PQC)→阳东约15分钟",best:"11–4月",d:"越南最大的岛屿:度假村、跨海缆车、珍珠乐园和野生动物园。"}
+];
+const CITY=Object.fromEntries(CITIES.map(c=>[c.id,c]));
+/* monthly weather: d dry / h hot / r rainy / c cool / m mild */
+const WX={dad:"mdddhhhhrrrr",hoi:"mdddhhhhrrrr",hue:"mdddhhhhrrrr",cxr:"dddddhhhrrrr",dli:"dddmrrrrrrmd",han:"ccmmrrrrrddc",hlb:"ccmmrrrrrddc",sgn:"ddhhrrrrrrrd",pqc:"dddhrrrrrrdd"};
+const WXL={d:"旱季·最佳季节",h:"炎热干燥",r:"雨季",c:"冬季偏冷",m:"凉爽·偶有降雨"};
+const EVT=[
+ "1月底至2月初临近春节,机票和住宿紧张。2027年春节是2月6日。",
+ "2027年春节是2月6日。假期前后很多餐厅和商店休息,交通也很拥挤。",
+ "中部(岘港、会安)进入旱季,是最舒适的时候。",
+ "4月30日(南方解放日)至5月1日(劳动节)假期前夕,国内游客开始增多。",
+ "4月30日至5月1日假期期间,海滨度假区的住宿很紧张。",
+ "岘港国际烟花节(DIFF)通常在6–7月举办,具体日期以每年公布为准。",
+ "中部进入盛夏旺季。北部和南部是雨季,注意午后阵雨。",
+ "北部(河内、下龙湾)可能受台风影响,游船有时停航。",
+ "9月2日是国庆假期。2027年中秋节(农历八月十五)是9月15日。",
+ "中部和芽庄进入雨季,河内迎来最舒服的秋天。",
+ "中部雨季高峰(注意洪水和台风)。河内是秋天,富国岛开始进入旱季。",
+ "南部和富国岛进入旱季旺季。圣诞节前后河内和胡志明市的教堂周边人很多。"
+];
+const CATS=["全部","景点","自然","体验","市场·购物","夜景"];
+const SPOTS=[
+ ["banahill","dad","景点","巴拿山 · 黄金佛手桥","Bà Nà Hills","海拔约1,400米的山顶主题乐园,由两只巨手托起的黄金桥是最热门的拍照点。","山上比市区凉,也容易起雾。早上早点上山拍照最好。","半天–一天"],
+ ["mykhe","dad","自然","美溪海滩","Bãi biển Mỹ Khê","紧邻市区的长沙滩,沿岸是度假村和海鲜餐厅。","雨季(9–12月)浪大,经常禁止下水。","1–3小时"],
+ ["linhung","dad","景点","灵应寺 · 山茶半岛","Chùa Linh Ứng","俯瞰大海的巨大观音像所在的寺庙。","这是寺庙,请避免穿短裤和无袖上衣。可以和海岸兜风一起安排。","1–2小时"],
+ ["marble","dad","自然","五行山","Ngũ Hành Sơn","大理石山中的洞穴寺庙和观景台,位于岘港与会安之间,顺路就能去。","台阶很多,坐电梯上去、走路下来比较轻松。","1.5–2小时"],
+ ["dragon","dad","夜景","龙桥喷火表演","Cầu Rồng","瀚江上的龙形大桥,每逢周末(周六、周日)晚上9点龙头会喷火和喷水。","站在龙头一侧才看得到喷火,靠得太近可能会被水淋到。","30分钟"],
+ ["hanmkt","dad","市场·购物","瀚市场 · 昆市场","Chợ Hàn · Chợ Cồn","纪念品、咖啡、果干,还能定做奥黛。瀚市场面向游客,昆市场是本地美食市场。","没标价的店要讲价,钱包放在身前。","1–2小时"],
+ ["pinkch","dad","景点","岘港大教堂(粉红教堂)","Nhà thờ Chính tòa Đà Nẵng","1923年法属时期建成的粉红色教堂,从瀚市场步行可达。","弥撒时间内部参观受限。","20分钟"],
+ ["hoiold","hoi","景点","会安古镇","Phố cổ Hội An","保留15–19世纪贸易港风貌的世界遗产,傍晚灯笼亮起时最美。","外国游客需购买古镇门票。每个农历十四的晚上有灯笼节。","3–4小时"],
+ ["wishboat","hoi","体验","秋盆河许愿船","Sông Thu Bồn","乘小船把许愿灯放到河面上的体验。","日落后最美。上船前先谈好按人数或按时间的价格。","20–30分钟"],
+ ["basket","hoi","体验","锦清竹篮船","Rừng dừa Bảy Mẫu","乘圆形竹篮船穿行椰林水道,船夫的转圈表演很有名。","有时会被索要小费,出发前先确认包含哪些内容。","1小时"],
+ ["anbang","hoi","自然","安邦海滩","Bãi biển An Bàng","会安附近安静的海滩,有海滩俱乐部和海鲜餐厅。","从古镇骑车或打车约15分钟。","2–3小时"],
+ ["huecit","hue","景点","顺化皇城","Đại Nội Huế","阮朝的皇城,城墙、护城河和修复后的宫殿分布广阔。","遮阴处少,建议清晨或傍晚前往。","2–3小时"],
+ ["khaidinh","hue","景点","启定皇陵","Lăng Khải Định","内部华丽的马赛克装饰融合了欧洲与越南风格,是最有名的皇陵之一。","距顺化市区车程约30分钟,参加一次游览多座皇陵的半日游最方便。","1小时"],
+ ["hancruise","dad","夜景","瀚江夜游船","Du thuyền sông Hàn","夜晚沿瀚江航行,从灯光璀璨的龙桥、陈氏理桥等桥下穿过。","配合周末晚上9点龙桥表演的班次最受欢迎。","1小时"],
+ ["mikazuki","dad","体验","新月水上乐园365(Mikazuki)","Mikazuki Water Park 365","室内水上乐园加日式温泉,不受天气影响,适合作为雨季或冬季的备选方案。","位于市区北部的南乌,需要乘车前往,很多套餐含往返接送。","半天"],
+ ["chuacau","hoi","景点","日本桥(来远桥)","Chùa Cầu","相传由日本商人于17世纪初建造的廊桥,是会安的象征。","2024年完成修复,凭古镇门票即可参观。","20分钟"],
+ ["hoinight","hoi","夜景","会安夜市","Chợ đêm Hội An","在河对岸安会一侧阮皇街的夜市,灯笼店和小吃摊林立。","很多灯笼店只允许购买的顾客在店前拍照。","1小时"],
+ ["myson","hoi","景点","美山圣地","Thánh địa Mỹ Sơn","4–13世纪占婆王国的印度教寺庙遗址,联合国教科文组织世界遗产。","从会安车程约1小时,为避开炎热建议参加清晨团。","半天"],
+ ["honchong","cxr","自然","钟岬","Hòn Chồng","层层叠叠的花岗岩巨石伸入海中的岬角,是傍晚散步的好去处。","岩石很滑,请穿好走的鞋。","40分钟"],
+ ["ntcath","cxr","景点","芽庄大教堂(石头教堂)","Nhà thờ Núi","1930年代初建成的哥特式石造教堂,矗立在小山上。","弥撒时间内部参观受限。","30分钟"],
+ ["longson","cxr","景点","隆山寺","Chùa Long Sơn","山上的巨型白色坐佛俯瞰全城的寺庙。","需要爬台阶。注意寺内上前搭话的揽客者。","1小时"],
+ ["truclam","dli","体验","竹林禅院 · 大叻缆车","Thiền viện Trúc Lâm","乘缆车越过松林前往的禅院,后方可以看到泉林湖。","在罗宾山站乘坐缆车,风大时可能停运。","2小时"],
+ ["dlstation","dli","景点","大叻火车站","Ga Đà Lạt","1930年代法属时期建造的车站,短途观光火车往返于翠芒村。","观光火车有固定班次,请到现场确认。","1–2小时"],
+ ["linhphuoc","dli","景点","灵福寺","Chùa Linh Phước","以碎瓷片和玻璃马赛克装饰的巨龙闻名的寺庙,位于翠芒村。","和大叻火车站的观光火车一起安排,路线最顺。","1小时"],
+ ["longbien","han","景点","龙边桥","Cầu Long Biên","1902年建成、横跨红河的铁桥,至今仍有火车和摩托车通行,是河内近代史的象征。","傍晚在桥上散步很惬意。步道很窄,注意随身物品。","40分钟"],
+ ["hoalo","han","景点","火炉监狱","Nhà tù Hỏa Lò","法属殖民时期建造的监狱,现为博物馆。","部分展览内容较沉重,语音导览有助理解。","1小时"],
+ ["skydeck","sgn","夜景","西贡天空观景台","Saigon Skydeck","金融塔(Bitexco Financial Tower)的高空观景台,可俯瞰西贡河和市中心。","日落前上去,白天和夜景都能看到。","1小时"],
+ ["thienhau","sgn","景点","天后宫","Chùa Bà Thiên Hậu","堤岸(唐人街)的华人寺庙,天花板上悬挂的螺旋盘香令人印象深刻。","可与堤岸的平西市场一起安排半天。","40分钟"],
+ ["hoquoc","pqc","景点","护国寺","Thiền viện Hộ Quốc","岛屿东南部俯瞰大海的山上禅院,寺庙与大海同框的景色很美。","必须衣着得体,早上人少。","1小时"],
+ ["pepper","pqc","体验","胡椒园","Vườn tiêu Phú Quốc","种植富国岛特产胡椒的农园,可以试吃并当场购买。","常包含在环岛游中,多比较几家价格。","30分钟"],
+ ["thienmu","hue","景点","天姥寺","Chùa Thiên Mụ","香江边山丘上的七层八角塔是其标志,顺化最具代表性的寺庙,始建于1601年。","从江边正门台阶仰望塔身是经典拍法。乘龙舟前往还能欣赏江景。","1小时"],
+ ["tuduc","hue","景点","嗣德皇陵","Lăng Tự Đức","池塘、亭阁和松林交织的园林式皇陵,爱好诗词的皇帝生前把这里当作行宫。","距市区车程约20分钟,常与启定、明命皇陵一起作为半日游。","1–1.5小时"],
+ ["minhmang","hue","景点","明命皇陵","Lăng Minh Mạng","左右对称的长轴线和湖泊十分优美,常被称为顺化最宏伟的皇陵。","距市区南面较远,乘车参团最方便。","1–1.5小时"],
+ ["dongba","hue","市场·购物","东巴市场","Chợ Đông Ba","顺化最大的传统市场,有斗笠、芝麻糖、虾干等特产和美食小巷。","上午最热闹,讲价是常态。","1小时"],
+ ["dragonboat","hue","夜景","香江龙舟 · 顺化宫廷音乐","Sông Hương · Ca Huế","乘龙头装饰的船沿江前往寺庙和皇陵,晚上也可在船上欣赏传统顺化歌(ca Huế)。","晚间音乐船有时包含在河上放许愿灯的环节。","1–2小时"],
+ ["sungsot","hlb","自然","惊讶洞(Sung Sot)","Hang Sửng Sốt","下龙湾最大的洞穴之一,名字的意思是 '令人惊讶的洞穴',巨大的钟乳石洞厅一个接一个。","大多数一日游船都包含。台阶多,洞内潮湿。","1小时"],
+ ["titop","hlb","自然","迪多岛观景台","Đảo Ti Tốp","爬上陡峭台阶可俯瞰下龙湾群岛的观景台,还有一片小海滩。","台阶有几百级,记得带水。下午人多。","1–1.5小时"],
+ ["luon","hlb","体验","隧道洞(Luon)皮划艇 · 竹筏","Hang Luồn","乘皮划艇或竹筏穿过低矮的洞穴拱门,里面是被岩壁环绕的静谧泻湖。","不同游船套餐是否含皮划艇不同,预订前请确认。","40分钟"],
+ ["sunworld","hlb","体验","下龙太阳世界 · 女王缆车","Sun World Hạ Long","白寨海滩一侧的主题乐园,跨海缆车和摩天轮可俯瞰整个海湾。","适合安排在不坐游船的那天,夜景也很受欢迎。","半天"],
+ ["lanha","hlb","自然","兰哈湾","Vịnh Lan Hạ","下龙湾以南、靠近吉婆岛的海湾,石灰岩景色相似,船少更清静。","担心下龙湾太拥挤的话,可以考虑兰哈湾游船。","一天"],
+ ["vinnt","cxr","体验","芽庄珍珠乐园(VinWonders)","VinWonders Nha Trang","竹岛上的游乐园、水上乐园和水族馆。","请预留一整天,乘船或缆车上岛。","一天"],
+ ["ponagar","cxr","景点","婆那加占婆塔","Tháp Bà Ponagar","8–13世纪占婆王国的印度教寺庙遗址。","位于山上,日晒强烈。和泥浆浴同一方向,方便一起安排。","1小时"],
+ ["mud","cxr","体验","泥浆浴","Tắm bùn","享受泥浆浴和温泉池,芽庄的招牌体验。","必须穿泳衣,毛巾大多提供。亲子游满意度很高。","2–3小时"],
+ ["hopping","cxr","自然","跳岛游","Tour 4 đảo","乘船环游附近岛屿,浮潜加海鲜午餐。","浪大的雨季(10–12月)可能取消,记得带晕船药。","半天–一天"],
+ ["xuanhuong","dli","夜景","春香湖 · 大叻夜市","Hồ Xuân Hương · Chợ Đêm","市中心的湖泊和每晚开放的夜市,一定要尝尝烤米纸和豆浆。","夜里很冷,需要薄羽绒服或轻便外套。","2小时"],
+ ["crazy","dli","景点","疯狂屋","Biệt thự Hằng Nga","像童话里的大树一样弯弯曲曲的建筑,可以像探险一样穿行于狭窄的楼梯和通道。","楼梯又陡又窄,请穿好走的鞋。","1小时"],
+ ["datanla","dli","体验","达坦拉瀑布 · 高山滑车","Thác Datanla","沿森林轨道滑下的单人滑车和瀑布。","速度自己控制,与前车保持距离。","1.5小时"],
+ ["langbiang","dli","自然","朗边山","Núi Langbiang","乘吉普车上山的观景峰,大叻高原一览无余。","山顶风大,建议晴朗的上午前往。","2–3小时"],
+ ["hoankiem","han","景点","还剑湖 · 老城区","Hồ Hoàn Kiếm · Phố cổ","河内的中心:环湖散步、逛三十六行街,周五至周日晚上还有步行街。","摩托车很多,过马路时保持匀速慢慢走。","半天"],
+ ["vanmieu","han","景点","文庙(国子监)","Văn Miếu","1070年建立的孔庙,也是越南第一所大学。","上午人少,建议衣着得体。","1小时"],
+ ["mausol","han","景点","胡志明陵 · 巴亭广场","Lăng Chủ tịch Hồ Chí Minh","安放胡志明主席遗体的陵墓和主席府一带。","仅上午开放,并有定期闭馆和维修期,出发前请确认开放日。","1.5小时"],
+ ["train","han","景点","火车街","Phố đường tàu","火车从民居之间穿过的小巷,坐在咖啡馆里等火车经过。","出于安全原因经常限制进入,请遵从现场指示。","1小时"],
+ ["puppet","han","体验","升龙水上木偶剧院","Múa rối nước Thăng Long","在水面上表演的越南传统木偶戏,配有传统音乐现场演奏。","台词是越南语,但不影响理解。旺季请提前订票。","1小时"],
+ ["halong","hlb","自然","下龙湾游船","Vịnh Hạ Long","游览石灰岩岛屿与洞穴、体验皮划艇的游船,有一日游和两天一夜。","台风季(7–9月)可能停航,务必确认退款规则。","一天–一晚"],
+ ["ninhbinh","han","自然","宁平长安 · 舞洞山","Tràng An · Hang Múa","'陆上下龙湾'。乘小船穿过洞穴,在舞洞山观景台俯瞰稻田风光。","距河内约2小时。舞洞山约有500级台阶,一定要带水。","一天"],
+ ["sapa","han","自然","沙坝梯田","Sa Pa","少数民族村落与梯田遍布的北部山区,还有番西邦缆车。","从河内坐大巴约5–6小时。梯田最美是9月收割季。","1–2晚"],
+ ["benthanh","sgn","市场·购物","滨城市场","Chợ Bến Thành","胡志明市最具代表性的市场,纪念品、咖啡和小吃集中在一处。","游客价格偏高,讲价是常态。","1–2小时"],
+ ["postoff","sgn","景点","中央邮局 · 书街","Bưu điện Trung tâm","19世纪末的法式邮局,可以在旁边书街的咖啡馆歇歇脚。","至今仍在营业,可以寄明信片。","40分钟"],
+ ["warmus","sgn","景点","战争遗迹博物馆","Bảo tàng Chứng tích Chiến tranh","以照片和文物记录越南战争。","部分照片可能令人不适,带孩子去请提前规划参观路线。","1.5小时"],
+ ["indep","sgn","景点","独立宫(统一宫)","Dinh Độc Lập","1975年战争结束的地方,1960年代的建筑和地下掩体保存完好。","午休时间有时暂停售票。","1小时"],
+ ["cuchi","sgn","体验","古芝地道","Địa đạo Củ Chi","战争时期挖掘的地下隧道网,可以亲自爬过一段真实的隧道。","距市区车程约1.5–2小时,一般参加上午半日游。","半天"],
+ ["mekong","sgn","体验","湄公河三角洲之旅","Đồng bằng sông Cửu Long","乘小船沿水道而行,参观果园和椰子作坊。","多为美萩、槟椥一日游。帽子和防晒霜必备。","一天"],
+ ["nguyenhue","sgn","夜景","阮惠街 · 范老五/裴援街","Phố đi bộ Nguyễn Huệ","傍晚变成广场般的步行街,以及背包客酒吧街。","裴援街越晚越热闹,注意随身物品。","2小时"],
+ ["honthom","pqc","体验","香岛跨海缆车","Cáp treo Hòn Thơm","跨越约8公里海面前往海岛主题乐园的缆车。","可与岛上的水上乐园一起安排一整天。风大时可能停运。","半天–一天"],
+ ["vinpq","pqc","体验","珍珠乐园 · 珍珠野生动物园","VinWonders · Vinpearl Safari","岛屿北部的大型游乐园和野生动物园,带孩子必去。","从南部的酒店出发车程近1小时。","一天"],
+ ["sunset","pqc","夜景","日落小镇 · 亲吻桥","Sunset Town","岛屿南部的地中海风格街区,以从两段桥之间落下的夕阳和晚间表演闻名。","表演时间随季节变化,请到现场确认。","2–3小时"],
+ ["saobeach","pqc","自然","星星海滩(Sao Beach)","Bãi Sao","岛屿东南部以白沙和清澈海水著称的海滩。","旱季(11–4月)海水颜色最美。","2–3小时"],
+ ["dnmkt","pqc","市场·购物","阳东夜市","Chợ đêm Dinh Cậu","卖烤海鲜、珍珠和胡椒纪念品的夜市。","海鲜先确认每公斤价格再点。","1.5小时"]
+].map(a=>({id:a[0],c:a[1],cat:a[2],n:a[3],vi:a[4],d:a[5],tip:a[6],t:a[7]}));
+const SP=Object.fromEntries(SPOTS.map(s=>[s.id,s]));
+const FOOD=[
+ ["牛肉河粉(Phở bò)","Phở bò","牛骨汤米粉。北方口味清淡,南方加大量香草和豆芽。","全国 · 发源于河内"],
+ ["烤肉米线(Bún chả)","Bún chả","炭烤猪肉蘸酸甜鱼露汁,配米线一起吃。","河内"],
+ ["越南法棍(Bánh mì)","Bánh mì","酥脆法棍夹肉、肝酱和蔬菜的三明治,适合早餐或点心。","全国 · 会安的最有名"],
+ ["顺化牛肉粉(Bún bò Huế)","Bún bò Huế","带香茅香气的辣味牛肉米粉。","顺化 · 岘港"],
+ ["广南面(Mì Quảng)","Mì Quảng","加姜黄的宽面配少量汤汁,撒上花生和米饼。","岘港 · 会安"],
+ ["高楼面(Cao lầu)","Cao lầu","筋道的面条配猪肉和香草的拌面,据说只有在会安才能吃到正宗味道。","会安"],
+ ["鱼饼米线(Bún cá)","Bún chả cá","加鱼饼和鱼肉的清汤米线,岘港人最爱的早餐。","岘港 · 芽庄"],
+ ["越南煎饼(Bánh xèo)","Bánh xèo","姜黄面糊包虾、猪肉和豆芽煎成的脆饼,用米纸卷着吃。","中部 · 南部"],
+ ["碎米饭(Cơm tấm)","Cơm tấm","碎米饭配炭烤猪排和煎蛋,胡志明市的经典一餐。","胡志明市"],
+ ["炸春卷(Chả giò · Nem)","Chả giò · Nem rán","用米纸包裹肉末和蔬菜炸成的春卷。","全国"],
+ ["小米饼(Bánh căn)","Bánh căn","用小模具烤米浆,上面放鸡蛋或海鲜的街头小吃。","芽庄 · 大叻"],
+ ["烤米纸(Bánh tráng nướng)","Bánh tráng nướng","米纸上放鸡蛋、葱和香肠烤成,被称为 '越南披萨'.","大叻夜市"],
+ ["鸡蛋咖啡","Cà phê trứng","浓咖啡上加打发的蛋黄奶油,河内特色。","河内"],
+ ["椰子咖啡","Cà phê cốt dừa","椰子冰沙上倒入浓咖啡的甜饮,Cộng Cà Phê的招牌饮品。","全国连锁"],
+ ["盐咖啡","Cà phê muối","加咸奶盖的咖啡,甜咸口味最近很受欢迎。","顺化 · 岘港"],
+ ["越南甜汤(Chè)","Chè","豆子、果冻、水果和椰奶混合的越南式刨冰甜品。","全国 · 会安的最有名"]
+];
+const PLANS=[
+ {id:"cen",n:"岘港·会安4天3晚",sub:"初次来越南 · 亲子 · 带父母出游",days:[
+  ["抵达岘港 · 市区",[["下午","pinkch","看完粉红教堂步行去瀚市场。"],["下午","hanmkt","逛咖啡和纪念品,换钱请到银行或持牌兑换点。"],["晚上","dragon","如果是周末,可以看晚上9点的喷火表演。"]]],
+  ["巴拿山一日",[["上午","banahill","开园时间上山可以避开人潮。"],["晚上",null,"晚餐去美溪海滩附近的海鲜餐厅。"]]],
+  ["五行山 → 会安",[["上午","marble","去会安的路上顺道参观。"],["下午","basket","锦清椰林坐竹篮船。"],["晚上","hoiold","灯笼亮起时漫步古镇。"],["晚上","wishboat","在河上放许愿灯。"]]],
+  ["山茶半岛 · 回程",[["上午","linhung","海岸兜风和海边观音像。"],["下午","mykhe","退房后在海滩咖啡馆休息,再前往机场。"]]]
+ ]},
+ {id:"ntd",n:"芽庄·大叻5天4晚",sub:"一次玩遍海滨与高原",days:[
+  ["抵达芽庄",[["晚上",null,"金兰机场到市区约40分钟。海滩散步和海鲜。"]]],
+  ["海岛与泥浆浴",[["上午","hopping","跳岛游与浮潜。"],["下午","mud","泡泥浆浴解乏。"],["晚上","ponagar","在占婆塔看日落。"]]],
+  ["珍珠乐园",[["全天","vinnt","游乐园加水上乐园玩一天。"]]],
+  ["前往大叻",[["上午",null,"车程约3–4小时山路,晕车药必备。"],["下午","crazy","疯狂屋。"],["晚上","xuanhuong","湖边散步,夜市吃烤米纸。"]]],
+  ["大叻 · 回程",[["上午","datanla","高山滑车和瀑布。"],["下午",null,"从大叻机场出发,或回芽庄乘机。"]]]
+ ]},
+ {id:"nor",n:"河内·下龙湾·宁平5天4晚",sub:"历史与自然风光",days:[
+  ["抵达河内",[["晚上","hoankiem","环湖散步,在老城区吃烤肉米线。"]]],
+  ["河内市区",[["上午","mausol","仅上午开放,务必确认开放日。"],["上午","vanmieu","步行即可到达。"],["下午","train","火车街咖啡馆(先确认是否限制进入)。"],["晚上","puppet","水上木偶戏。"]]],
+  ["下龙湾",[["上午","halong","一日游船或过夜游船。"],["下午","sungsot","沿游船路线探访洞穴。"],["下午","luon","划皮划艇进入泻湖。"]]],
+  ["宁平",[["全天","ninhbinh","长安乘船和舞洞山观景台。"]]],
+  ["回程",[["上午",null,"喝一杯鸡蛋咖啡后前往机场,到内排约45分钟–1小时。"]]]
+ ]},
+ {id:"sou",n:"胡志明市·湄公河4天3晚",sub:"城市美食与近郊游",days:[
+  ["抵达胡志明市",[["下午","postoff","中央邮局和书街。"],["晚上","nguyenhue","阮惠步行街夜景。"]]],
+  ["历史 · 市场",[["上午","indep","独立宫。"],["上午","warmus","战争遗迹博物馆。"],["下午","benthanh","滨城市场,午餐吃碎米饭。"]]],
+  ["近郊游",[["上午","cuchi","古芝地道半日游。"],["下午",null,"回市区休息或按摩。"]]],
+  ["湄公河 · 回程",[["全天","mekong","湄公河三角洲一日游后搭晚班机回程。"]]]
+ ]}
+];
+const MUST=[
+ {w:1,k:"2026年加强管控",t:"全面禁止携带和使用电子烟",d:"仅携带烟油型或加热不燃烧型设备就可能被罚款300万–500万越南盾,设备会被没收。请留在家里。"},
+ {w:1,k:"2026年2月9日起施行",t:"无证换汇将受处罚",d:"在金店或街头换汇等无牌照兑换已被列为处罚对象,请使用银行、持牌兑换点或ATM。"},
+ {t:"免签或电子签证",d:"中国大陆和台湾护照需提前在官方网站evisa.gov.vn申请电子签证(最长90天,单次25美元、多次50美元);英国、日本、韩国等部分国家可免签45天。护照有效期需6个月以上。"},
+ {t:"付款用二维码和现金",d:"大城市普遍可用VietQR和境外银行卡,但本地小吃店和按摩小费需要现金。"},
+ {t:"小心钞票混淆",d:"20,000越南盾和500,000越南盾纸币颜色相近,付钱时一定要数清零的个数。"},
+ {t:"出行用Grab",d:"汽车和摩托车叫车软件,上车前价格已确定,可避免出租车宰客。"},
+ {t:"注意雨季",d:"中部和芽庄约9–12月,河内、胡志明市、富国岛约5–10月是雨季。"},
+ {t:"注意驾照",d:"越南只承认《1968年道路交通公约》体系的国际驾照,中国驾照在越南无法使用。请租用带司机的车辆。"}
+];
+const CHECK=[
+ ["护照有效期6个月以上","有效期不足可能被拒绝入境。"],
+ ["把电子烟从行李中拿出来","行李箱、背包、口袋都要检查。"],
+ ["保存机票和酒店确认单","入境检查时可能会被问到回程航班。"],
+ ["电子签证(需要签证时)","只在官方网站evisa.gov.vn申请,当心仿冒网站。"],
+ ["eSIM或SIM卡","想在机场直接叫Grab,请在落地前开通。"],
+ ["境外银行卡+少量现金","提前确认ATM手续费和单次取款上限。"],
+ ["安装Grab并绑定银行卡","出发前用自己的手机号注册好。"],
+ ["旅游保险","应对摩托车事故、食物中毒等当地医疗费用。"],
+ ["充电宝随身携带","不能托运。"],
+ ["雨季带雨衣和防水袋","中部10–11月可能出现暴雨和洪水。"],
+ ["不要携带新鲜水果和肉制品","属于检疫对象。"],
+ ["常备药 · 驱蚊液","包括肠胃药和晕车药(下龙湾、大叻交通)。"]
+];
+const FAQ=[
+ ["岘港和芽庄选哪个?","第一次来、想兼顾景点、美食和会安,选岘港;以海滩度假和亲子度假村为主,选芽庄。从天气看,1月芽庄更稳定,5–8月是岘港旺季。"],
+ ["几月去最好?","各地不同:中部(岘港、会安)2–8月,芽庄1–8月,河内10–11月和3–4月,胡志明市和富国岛11–4月旱季最好。可在首页的每月天气表中直接比较。"],
+ ["在国内换钱还是到越南再换?","2026年2月9日起对无证换汇的处罚加强,在金店换汇有风险。比较稳妥的做法是在国内换一部分美元,到当地银行或持牌兑换点换成越南盾,或用境外可用的银行卡在ATM取现。"],
+ ["可以直接用人民币吗?","部分景区商店可能收,但汇率不划算。基本还是用越南盾现金和二维码、银行卡付款。"],
+ ["需要填入境卡吗?","没有纸质入境卡。不过从2026年起,主要国际机场正在推行数字预先入境信息系统,出发前请查看航空公司和抵达机场的通知。"],
+ ["一定要给小费吗?","餐厅不强制,但按摩和水疗有给小费的习惯。预订时确认价格是否含小费。"],
+ ["谷歌地图上的地址和以前不一样?","2025年7月行政区划合并后,很多省份改了名称。例如会安现在隶属岘港市。按地点名称搜索就没问题。"],
+ ["紧急联系方式?","警察113、消防114、急救115。中国驻越南大使馆在河内,在胡志明市设有总领事馆,出发前请记下联系方式。"]
+];
+const BOOK=[
+ ["机票","比较直飞与中转航班。廉航请按含行李的价格比较。","flight","搜索机票"],
+ ["酒店 · 度假村","从岘港美溪海滩到芽庄海滨、富国岛度假村,先看免费取消条件。","hotel","搜索住宿"],
+ ["机场接送","飞越南的航班很多在深夜或清晨抵达,特别实用。家庭出行建议订7座车。","pickup","预订接送"],
+ ["跟团游 · 门票","巴拿山、下龙湾游船、古芝地道、跳岛游等当地行程。","tour","查看行程"],
+ ["eSIM · SIM卡","想一落地就叫Grab,出发前准备好。","esim","查看eSIM"],
+];
+const TABS=[
+ ["home","首页",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],
+ ["cities","城市",'<path d="M4 21V9l5-3v15M9 21V4l6 3v14M15 21V10l5 2v9M2 21h20"/>'],
+ ["spots","景点",'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],
+ ["food","美食",'<path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>'],
+ ["plan","行程",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+ ["move","交通",'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l1.5-4M16 21l-1.5-4"/><circle cx="8.5" cy="14" r="1"/><circle cx="15.5" cy="14" r="1"/>'],
+ ["prep","准备",'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'],
+ ["book","预订",'<path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 9l2-5h14l2 5M9 13h6"/>'],
+ ["faq","FAQ",'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>']
+];
+
+const PH={"banahill": ["Golden Bridge at Ba Na Hills 20250718.jpg", "DvTor8303", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/"], "dragon": ["Cầu Rồng.jpg", "Bùi Thụy Đào Nguyên", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "marble": ["Ngu hanh son toan canh.jpg", "Viethavvh", "Public domain", ""], "hancruise": ["Sông Hàn.jpg", "Bùi Thụy Đào Nguyên", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "hoiold": ["10549-Hoi-An (37621348460).jpg", "xiquinhosilva (Flickr)", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"], "chuacau": ["2024 Hội An - Japanese Covered Bridge (Chùa Cầu) after renovation - img 11.jpg", "Chainwit.", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], "huecit": ["Đại nội.jpg", "NguyenThanhBac123", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/"], "khaidinh": ["Emperor Khai Dinh in Hue (39543600561).jpg", "dronepicr (Flickr)", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"], "thienmu": ["ThienMuPagoda.jpg", "Lưu Ly", "Public domain", ""], "tuduc": ["Nhà bia lăng Tự Đức.png", "Bùi Thụy Đào Nguyên", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "dongba": ["Dong Ba Market (Hue) - Chợ Đông Ba Huế (July 2024) - img 02.jpg", "Chainwit.", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], "dragonboat": ["PERFUME RIVER HUE VIETNAM OCT 2010 (5106817809).jpg", "calflier001 (Flickr)", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"], "halong": ["Ha Long Bay in 2019.jpg", "Taewangkorea", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "ponagar": ["Ganesh Tempel Po Nagar Nha Trang.jpg", "Tervlugt", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"], "longson": ["Long-Sơn-Pagoda Temple.JPG", "Nonvolatil", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "xuanhuong": ["Xuan Huong Lake 08.jpg", "Diane Selwyn", "Public domain", ""], "crazy": ["HangNgaCrazyHouse3.jpg", "Kelisi", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "hoankiem": ["Thap Rua.jpg", "Cyril Doussin (Flickr)", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"], "vanmieu": ["Hanoi Temple of Literature (cropped).jpg", "Chuoibk (English Wikipedia)", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "mausol": ["Lăng Bác - NKS.jpg", "NKSTTSSHNVN", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "train": ["Hanoi Train Street (20231225b) (53489076293).jpg", "Takeshi Aida (Flickr)", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"], "puppet": ["Thang Long Water Puppet Theatre2.JPG", "Gryffindor", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "ninhbinh": ["Muaxuantamcoc.jpg", "Kien1980v", "Public domain", ""], "sapa": ["Sa Pa.jpg", "Bùi Thụy Đào Nguyên", "Public domain", ""], "longbien": ["Long Biên Bridge - panoramio.jpg", "Phunghung (Panoramio)", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/"], "hoalo": ["HanoiHilton.jpg", "Unknown", "Public domain", ""], "benthanh": ["Ben Thanh, Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 01.JPG", "Diego Delso", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "postoff": ["Saigon Central Post Office (52681461470).jpg", "Kevin Rutherford", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"], "warmus": ["War Remnants Museum, HCMC, front.JPG", "Prenn", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "indep": ["20190923 Independence Palace-10.jpg", "Balon Greyjoy", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/"], "cuchi": ["Củ Chi tunnels entrance.JPG", "Lars Curfs (Grashoofd)", "CC BY-SA 3.0 nl", "https://creativecommons.org/licenses/by-sa/3.0/nl/"], "mekong": ["Cầu Cao Lãnh.jpg", "Bùi Thụy Đào Nguyên", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "nguyenhue": ["Nguyen Hue Street 2020.jpg", "Timback", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "skydeck": ["DJI 0550-HDR-Pano Bitexco Financial Tower.jpg", "Lê Minh Phát", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "saobeach": ["Bai-sao-phu-quoc-tuonglamphotos.jpg", "Trantuonglam", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "mykhe": ["My Khe Beach Danang Coastline.jpg", "Jpatokal", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "linhung": ["Son-Tra-Peninsula Da-Nang Vietnam Linh-Ung-Pagoda-01.jpg", "CEphoto, Uwe Aranas", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "hanmkt": ["Han Market - Da Nang, Vietnam - DSC02375.JPG", "Daderot", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/"], "pinkch": ["Da Nang Cathedral 20190919.jpg", "Suicasmo", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "myson": ["My Son Sanctuary Vietnam 06.jpg", "Philip Nalangan", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], "honchong": ["Hon Chong rocks 2011.jpg", "Can't stop shooting film (Flickr)", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"], "ntcath": ["Christ the King Cathedral Nha Trang.JPG", "Vinhtantran", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "truclam": ["Zen Monastery Truc Lam Da Lat.JPG", "Liftold (Vietnamese Wikipedia)", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "dlstation": ["Da Lat Railway Station 01.jpg", "saka-san", "CC BY-SA 1.0", "https://creativecommons.org/licenses/by-sa/1.0/"], "linhphuoc": ["Da Lat - Linh Phuoc Temple 01.jpg", "P. Hughes", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], "thienhau": ["Thien Hau Temple, Ho Chi Minh City PB309850.jpg", "兵庫胡志明倶楽部", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "hoquoc": ["Chùa Hộ Quốc ở đảo Phú Quốc, sống ảo tung chảo, tháng 3 năm 2021 (5).jpg", "Phương Huy", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "pepper": ["Pepper farm in vietnam.JPG", "Tonbi ko", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "minhmang": ["Hue Vietnam Tomb-of-Emperor-Minh-Mang-01.jpg", "CEphoto, Uwe Aranas", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "sungsot": ["Sung Sot Cave, Ha Long Bay, Vietnam, 20240128 1607 3880.jpg", "Jakub Hałun", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], "titop": ["Hạ Long Bay, Ti Tốp Island, 2020-01 CN-01.jpg", "Steffen Schmitz", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "luon": ["Ha Long Bay, Hang Luồn (20231224) (53489229669).jpg", "Takeshi Aida (Flickr)", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"], "lanha": ["Lan Ha bay jonques.jpg", "Velvet", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "hopping": ["Nha Trang - fishing boats near Hòn Đỏ island Mar 2024.jpg", "Dominic Nelson", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "datanla": ["Datanla Waterfall 1.jpg", "Du Tran (Flickr)", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"], "langbiang": ["Langbiang Mountain (August 6, 2018) (30157440018).jpg", "Damian Vo (Flickr)", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"], "honthom": ["Hòn Thơm cable car above the An Thới township.jpg", "Klientos", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "vinpq": ["Vinpearl Safari Phú Quốc.jpg", "Khoitran1957", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "sunset": ["Sunset Town Phu Quoc at night.jpg", "Vivu Vietnam", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"], "dnmkt": ["Dinh Cau Night Market - panoramio.jpg", "Fox Travels (Panoramio)", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"], "basket": ["Basket Boat and the Bamboo forest (Unsplash).jpg", "Chester Ho (Unsplash)", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/"], "anbang": ["2024-11-23 An Bang Beach in Hoi An in November.jpg", "Alexkom000", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], "hoinight": ["Hoi An lanterns at night.jpg", "www.viajar24h.com (Flickr)", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"], "sunworld": ["View of Ha Long Bay from Queen Cable Car (49373778998).jpg", "Martin Lewison (Flickr)", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"]};
+const CATIMG={"景点":"cat-sight","自然":"cat-nature","体验":"cat-exp","市场·购物":"cat-market","夜景":"cat-night"},ALTIMG={wishboat:"cat-night"};
+const imgOf=s=>PH[s.id]?s.id:(ALTIMG[s.id]||CATIMG[s.cat]);
+const phCred=id=>{const x=PH[id];if(!x)return'<p class="cred">没有合适的免费照片,这里使用的是分类插图,与实际景色不同。</p>';const f='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(x[0].replace(/ /g,'_'));return `<p class="cred">图片: <a href="${f}" target="_blank" rel="noopener">${esc(x[1])}</a> · ${x[3]?`<a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a>`:x[2]} · Wikimedia Commons(已缩放并转换为WebP)</p>`};
+const CPH={dad:'banahill',hoi:'hoiold',hue:'huecit',cxr:'ponagar',dli:'xuanhuong',han:'hoankiem',hlb:'halong',sgn:'postoff',pqc:'saobeach'};
+const phImg=(id,eager)=>{const f=SP[id]?imgOf(SP[id]):id;return f?`<img class="ph" src="../photos/${f}.webp" alt="" ${eager?'':'loading="lazy"'} decoding="async">`:''};
+/* state */
+const VIEW="move";
+const FILES={"home":"index.html","cities":"cities.html","spots":"spots.html","food":"eat.html","plan":"itinerary.html","move":"getting-around.html","prep":"checklist.html","book":"booking.html","faq":"qna.html"};
+const MONTHS=["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let saved=store.get("goviet-saved",[]),checked=store.get("goviet-check",[]),reg=store.get("goviet-reg","all"),rate=store.get("goviet-rate-zh",25.7);
+let month=new Date().getMonth(),cat="全部",cityF="all",q="",planId="cen",showSaved=false;
+{const QP=new URLSearchParams(location.search);if(QP.get("city")&&CITY[QP.get("city")])cityF=QP.get("city");if(QP.get("saved"))showSaved=true;if(QP.get("plan"))planId=QP.get("plan");}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const inReg=c=>reg==="all"||CITY[c].r===reg;
+
+function header(){
+ $("#regseg").innerHTML=REG.map(([k,l])=>`<button type="button" data-reg="${k}" aria-pressed="${k===reg}">${l}</button>`).join("");
+ $("#savedN").textContent=saved.length;
+ const cur=VIEW;
+ $("#tabs").innerHTML=TABS.map(([k,l,p])=>`<a href="${FILES[k]}" ${k===cur?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg><span>${l}</span></a>`).join("");
+}
+function spotCard(s){
+ const c=CITY[s.c];
+ return `<div class="cw"><button class="card" type="button" data-spot="${s.id}" style="--c:${c.c}"><div class="plate hasph">${phImg(s.id)}<span class="tg">${s.cat}</span><span class="wh">${c.n}</span><span class="big">${esc(s.vi)}</span><h3>${s.n}</h3><span class="by">${PH[s.id]?`© ${esc(PH[s.id][1])}`:'插图'}</span></div><div class="body"><span class="vi">${esc(s.vi)}</span><p>${s.d}</p><div class="meta"><span>用时 ${s.t}</span>${saved.includes(s.id)?'<span class="sv">♡ 已收藏</span>':''}</div></div></button>${banner(s)}</div>`;
+}
+function home(){
+ const cs=CITIES.filter(c=>inReg(c.id));
+ const best=cs.filter(c=>WX[c.id][month]==="d").map(c=>c.n);
+ return `<div class="sechead"><div><h2>${month+1}月去哪里好</h2><p>点击月份查看各城市天气,红点表示本月。</p></div></div>
+ <div class="board"><div class="months" role="group" aria-label="选择月份">${Array.from({length:12},(_,i)=>`<button type="button" class="month${i===new Date().getMonth()?' now':''}" data-m="${i}" aria-pressed="${i===month}">${i+1}月</button>`).join("")}</div>
+ <div class="wxgrid">${cs.map(c=>{const k=WX[c.id][month];return `<button type="button" class="wxc" data-city="${c.id}"><b>${c.n}</b><span class="vi">${esc(c.vi)}</span><br><span class="tag t-${k}">${WXL[k]}</span></button>`}).join("")}</div>
+ <div class="evt"><b>${month+1}月备忘</b> · ${EVT[month]}${best.length?` 本月最佳: <b>${best.join(", ")}</b>.`:""}</div></div>
+
+ ${(()=>{const L=(Object.keys(P).length?Object.values(P):Object.values(TPROD).filter(t=>t[3]>=20).map(t=>[tdUrl(t),t[1],t[2],t[3],t[4]])).filter(p=>p[3]>0&&inReg(p[4]));if(!L.length)return "";const fit=p=>WX[p[4]][month]==="d"?1:0;const top=L.sort((x,y)=>fit(y)-fit(x)||y[3]-x[3]).slice(0,6);return `<div class="sechead"><div><h2>${month+1}月热门行程</h2><p>优先本月天气好的城市,再按评价数排序。评分截至${RATED}。</p></div></div>
+ <div class="hot">${top.map((p,i)=>`<a class="hc" href="${p[0]}" ${SP_REL}><span class="hr">${i+1}</span><span class="hcity">${CITY[p[4]].n}${fit(p)?' · 最佳季节':''}</span><b>${p[1]}</b><span class="hs">★${p[2].toFixed(1)} · ${p[3].toLocaleString()}条评价</span><span class="hgo">查看产品 ↗</span></a>`).join("")}</div><p class="note">广告 · 合作链接,预订时运营者可能获得佣金。</p>`})()}
+ <div class="sechead"><div><h2>出发前必读</h2><p>先看2026年有变化的规定。</p></div><a class="btn" href="checklist.html">行李清单 →</a></div>
+ <div class="must">${MUST.map(m=>`<div class="mc${m.w?' warn':''}">${m.k?`<span class="k">${m.k}</span>`:""}<b>${m.t}</b><span>${m.d}</span></div>`).join("")}</div>
+ <div class="sechead"><div><h2>汇率换算</h2><p>基准汇率可以自己修改,会保存在此浏览器中。</p></div></div>
+ <div class="box"><div class="fx"><div><label for="rate">100,000越南盾=多少人民币?</label><input id="rate" type="number" inputmode="decimal" value="${rate}"></div><div><label for="vnd">越南盾(₫)</label><input id="vnd" type="number" inputmode="numeric" value="500000"></div></div>
+ <p style="margin:12px 0 0">≈ <span class="fxout" id="fxout"></span></p>
+ <div class="chips">${[20000,50000,100000,200000,500000].map(v=>`<button type="button" class="chip" data-vnd="${v}">${v.toLocaleString()}₫</button>`).join("")}</div>
+ <p class="note">默认值25.7元是2026年7月底的市场中间价(约1元≈3,890越南盾),实际汇率请在银行App中确认。</p></div>
+ <div class="sechead"><div><h2>热门景点</h2><p>${reg==="all"?"全国":REG.find(r=>r[0]===reg)[1]} 经典路线</p></div><a class="btn" href="spots.html">查看全部 →</a></div>
+ <div class="grid">${SPOTS.filter(s=>inReg(s.c)).slice(0,8).map(spotCard).join("")}</div>`;
+}
+function cities(){
+ return `<div class="sechead"><div><h2>选择城市</h2><p>以首尔仁川直飞为参考的大致飞行时间,实际因出发地和航班而异。</p></div></div>
+ <div class="citygrid">${CITIES.filter(c=>inReg(c.id)).map(c=>`<button class="card city" type="button" data-city="${c.id}" style="--c:${c.c}"><div class="plate hasph">${phImg(CPH[c.id])}<span class="tg">${REG.find(r=>r[0]===c.r)[1]}</span><span class="big">${esc(c.vi)}</span><h3>${c.n}</h3><span class="by">© ${esc(PH[CPH[c.id]][1])}</span></div><div class="body"><span class="vi">${esc(c.vi)}</span><p>${c.d}</p><dl><dt>飞行</dt><dd>${c.fly}</dd><dt>机场</dt><dd>${c.air}</dd><dt>最佳季节</dt><dd>${c.best}</dd></dl><div class="meta"><span>景点${SPOTS.filter(s=>s.c===c.id).length}处</span><span>查看 →</span></div></div></button>`).join("")}</div>`;
+}
+function spots(){
+ if(cityF!=="all"&&!inReg(cityF))cityF="all";
+ const base=SPOTS.filter(s=>inReg(s.c)&&(cityF==="all"||s.c===cityF));
+ let list=base.filter(s=>cat==="全部"||s.cat===cat);
+ if(showSaved)list=SPOTS.filter(s=>saved.includes(s.id));
+ if(q){const k=q.toLowerCase();list=list.filter(s=>(s.n+s.vi+s.d+CITY[s.c].n).toLowerCase().includes(k))}
+ return `<div class="sechead"><div><h2>${showSaved?"我的行程":(cityF==="all"?"景点 · 体验":CITY[cityF].n+" 景点 · 体验")}</h2><p>${showSaved?"你用♡收藏的地方。":"点击卡片查看小贴士和所需时间。"}</p></div></div>
+ ${showSaved?"":`<div class="cityrow" role="group" aria-label="选择城市"><button type="button" class="cchip" data-cityf="all" aria-pressed="${cityF==="all"}">全部城市 <small>${SPOTS.filter(s=>inReg(s.c)).length}</small></button>${CITIES.filter(c=>inReg(c.id)).map(c=>`<button type="button" class="cchip" data-cityf="${c.id}" aria-pressed="${c.id===cityF}">${c.n} <small>${SPOTS.filter(s=>s.c===c.id).length}</small></button>`).join("")}</div>`}
+ ${!showSaved&&cityF!=="all"?`<div class="cityinfo"><span><b>${CITY[cityF].n}</b> · 最佳季节 ${CITY[cityF].best} · ${month+1}月 ${WXL[WX[cityF][month]]}</span><a class="btn" href="${PAGE[cityF]}">查看${CITY[cityF].n}完整指南 →</a><a class="btn primary" href="${MRT[cityF]}" target="_blank" rel="sponsored nofollow noopener">${CITY[cityF].n}行程 ↗</a></div>`:""}
+ <div class="tools">${showSaved?`<button class="chip" type="button" id="unsaved">← 返回全部景点</button>`:CATS.filter(c=>c==="全部"||c===cat||base.some(s=>s.cat===c)).map(c=>`<button type="button" class="chip" data-cat="${c}" aria-pressed="${c===cat}">${c} <small>${c==="全部"?base.length:base.filter(s=>s.cat===c).length}</small></button>`).join("")}<input class="search" id="q" type="search" placeholder="搜索景点或城市" value="${esc(q)}" aria-label="搜索景点"></div>
+ <div class="grid">${list.length?list.map(spotCard).join(""):`<div class="empty">${showSaved?"还没有收藏。点景点卡片上的♡试试。":"没有符合条件的地点。"}</div>`}</div>`;
+}
+function food(){
+ return `<div class="sechead"><div><h2>必吃美食</h2><p>各地招牌菜不同,给店员看越南语名称点餐更方便。</p></div></div>
+ <div class="dishes">${FOOD.map(f=>`<div class="dish"><b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p><div class="where">${f[3]}</div></div>`).join("")}</div>
+ <div class="box" style="margin-top:16px"><h3>餐厅常用语</h3><table class="stack"><thead><tr><th>中文</th><th>越南语</th><th>读音</th></tr></thead><tbody>
+ ${[["不要香菜","Không cho rau mùi","kohm chaw zow moo-ee"],["买单","Tính tiền","tin tee-en"],["多少钱?","Bao nhiêu tiền?","bao nyew tee-en"],["好吃","Ngon quá","ngon kwa"],["谢谢","Cảm ơn","gahm uhn"]].map(r=>`<tr><td>${r[0]}</td><td class="vi" style="font-size:15px">${esc(r[1])}</td><td>${r[2]}</td></tr>`).join("")}
+ </tbody></table></div>`;
+}
+function plan(){
+ const p=PLANS.find(x=>x.id===planId);
+ return `<div class="sechead"><div><h2>推荐行程</h2><p>点击蓝色文字可打开景点信息。</p></div></div>
+ <div class="itabs">${PLANS.map(x=>`<button type="button" class="chip" data-plan="${x.id}" aria-pressed="${x.id===planId}">${x.n}</button>`).join("")}</div>
+ <p class="note" style="margin:-6px 0 12px">${p.sub}</p>
+ ${p.days.map((d,i)=>`<div class="day"><h3><span class="d">第${i+1}天</span>${d[0]}</h3><ul class="stops">${d[1].map(s=>`<li><span class="t">${s[0]}</span><div>${s[1]?`<button type="button" data-spot="${s[1]}">${SP[s[1]].n}</button>`:`<span class="s">自由活动</span>`}<p>${s[2]}</p></div></li>`).join("")}</ul></div>`).join("")}`;
+}
+function move(){
+ const inter=[["岘港 → 会安","汽车 · Grab","约45分钟","一般傍晚前往再返回"],["岘港 → 顺化","汽车 · 火车","约2–2.5小时","坐火车可欣赏海云岭海岸风光"],["芽庄 → 大叻","汽车 · 大巴","约3–4小时","山路弯道多,注意晕车"],["河内 → 下龙湾","豪华巴士 · 旅游车","约2.5–3小时","游船套餐通常包含往返接送"],["河内 → 宁平","汽车 · 跟团","约2小时","可当天往返"],["河内 → 沙坝","卧铺大巴 · 豪华巴士","约5–6小时","也有夜班火车(经老街)"],["胡志明市 → 古芝","汽车 · 跟团","约1.5–2小时","上午半日游"],["河内 ↔ 胡志明市","国内航班","约2小时","越南航空 · 越捷航空 · 越竹航空"]];
+ return `<div class="sechead"><div><h2>交通</h2><p>从机场到市区、城市之间的交通一目了然。</p></div></div>
+ <div class="cols2"><div class="box"><h3>市内交通</h3><ul class="ul"><li><b>Grab</b> — 汽车和摩托车叫车,价格事先确定,也可刷卡付款。</li><li><b>Xanh SM</b> — 天蓝色电动出租车,可用App叫车,也可路边拦车。</li><li><b>普通出租车</b> — 选择Vinasun、Mai Linh等大公司车辆,并确认打表。</li><li><b>租摩托车</b> — 中国驾照在越南无法使用,发生事故时保险也难以理赔。</li></ul></div>
+ <div class="box"><h3>机场 → 市区</h3><table class="stack"><thead><tr><th>城市</th><th>机场 · 用时</th></tr></thead><tbody>${CITIES.map(c=>`<tr><td class="nw">${c.n}</td><td>${c.air}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="box"><h3>城市间交通</h3><table class="stack"><thead><tr><th>路段</th><th>方式</th><th>用时</th><th>备注</th></tr></thead><tbody>${inter.map(r=>`<tr><td class="nw">${r[0]}</td><td>${r[1]}</td><td class="nw">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table><p class="note">所需时间会因路况有很大差异。</p></div>`;
+}
+function prep(){
+ const done=CHECK.filter((_,i)=>checked.includes(i)).length;
+ return `<div class="sechead"><div><h2>行前准备</h2><p>出发前整理好入境、钱、通讯和安全事项。</p></div></div>
+ <div class="cols2">
+ <div class="box"><h3>入境 · 签证</h3><ul class="ul"><li>中国大陆和台湾护照需要 <b>提前办理电子签证</b>(英国、日本、韩国等部分国家可免签45天)。护照有效期需6个月以上。</li><li>电子签证最长90天,政府收费单次25美元、多次50美元。</li><li>只在 <b>evisa.gov.vn</b> 或thithucdientu.gov.vn申请,仿冒网站很多。</li><li>主要机场正在推行数字预先入境信息系统,请查看航空公司通知。</li></ul></div>
+ <div class="box"><h3>钱 · 付款</h3><ul class="ul"><li>货币为越南盾(₫)。大城市普遍可用VietQR和境外银行卡付款。</li><li>2026年2月9日起,无证换汇(金店、街头、私人之间)被列为处罚对象,请使用银行、持牌兑换点或ATM。</li><li>本地小吃店、路边摊和按摩小费用现金。</li><li>不要把20,000和500,000越南盾纸币搞混。</li></ul></div>
+ <div class="box"><h3>禁止携带 · 注意事项</h3><ul class="ul"><li><b>禁止携带和使用电子烟(烟油型、加热不燃烧型)</b> — 罚款300万–500万越南盾,设备没收并销毁。</li><li>新鲜水果和肉类属于检疫对象。</li><li>充电宝不能托运,请随身携带。</li></ul></div>
+ <div class="box"><h3>安全 · 紧急情况</h3><ul class="ul"><li>当心摩托车飞车抢夺,手机拿在远离马路的一侧。</li><li>警察113 · 消防114 · 急救115</li><li>出发前记下本国驻越南使领馆的联系方式</li><li>中国驻越南大使馆(河内)· 驻胡志明市总领事馆</li><li>电压220V,与国内相同。插座多为两孔插头。</li></ul></div>
+ </div>
+ <div class="box"><h3>行李清单 <span class="note" id="ckn">${done}/${CHECK.length}</span></h3><div class="prog"><i id="ckbar" style="width:${done/CHECK.length*100}%"></i></div>
+ <ul class="check">${CHECK.map((c,i)=>`<li><input type="checkbox" id="ck${i}" data-ck="${i}" ${checked.includes(i)?"checked":""}><label for="ck${i}"><b>${c[0]}</b><span>${c[1]}</span></label></li>`).join("")}</ul>
+ <div class="btns"><button class="btn" type="button" id="ckreset">重置勾选</button></div></div>`;
+}
+function book(){
+ return `<div class="sechead"><div><h2>预订</h2><p>机票、住宿、接送、行程一站搞定,务必比较价格和取消规则。</p></div></div>
+ <p class="disc">通过本页Trip.com合作链接预订时,运营者可能获得少量佣金,您支付的价格不变。</p>
+ <div class="bk">${BOOK.map(b=>`<div class="bkc"><b>${b[0]}</b><p>${b[1]}</p><a class="btn primary" href="${AFF[b[2]]}" target="_blank" rel="sponsored nofollow noopener">${b[3]} ↗</a></div>`).join("")}</div>
+ <div class="box" style="margin-top:14px"><h3>预订前推荐阅读</h3><div class="chips"><a class="chip" style="text-decoration:none;color:var(--ink)" href="stay.html">选择住宿区域</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="arrival.html">抵达机场 · 接送 · eSIM</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="massage.html">如何挑选按摩</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="budget.html">预算计算器</a></div></div>
+ <div class="box" style="margin-top:14px"><h3>各城市行程入口</h3><div class="chips">${CITIES.map(c=>`<a class="chip" style="text-decoration:none;color:var(--ink)" href="${MRT[c.id]}" target="_blank" rel="sponsored nofollow noopener">${c.n}行程 ↗</a>`).join("")}</div></div>
+ <div class="box" style="margin-top:14px"><h3>预订前确认事项</h3><ul class="ul"><li>如果是清晨抵达的航班,建议同时预订前一晚的住宿或机场接送。</li><li>下龙湾和跳岛游请确认因天气取消时的退款条件。</li><li>按摩请确认是否含小费、是否含接送。</li></ul></div>`;
+}
+function faq(){
+ return `<div class="sechead"><div><h2>常见问题</h2></div></div>${FAQ.map(f=>`<details class="faq"><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join("")}`;
+}
+const VIEWS={home,cities,spots,food,plan,move,prep,book,faq};
+function render(){
+ const k=VIEW;
+ const v=VIEWS[k]||home;
+ header();
+ $("#hero").style.display=(v===home)?"":"none";
+ $("#view").innerHTML=v();
+ if(v===home)fx();
+}
+function fx(){
+ const r=parseFloat($("#rate").value)||0,v=parseFloat($("#vnd").value)||0;
+ $("#fxout").textContent=(v/100000*r).toLocaleString("zh-CN",{maximumFractionDigits:1})+"元";
+}
+function openSpot(id){
+ const s=SP[id],c=CITY[s.c],on=saved.includes(id);
+ $("#drawer").innerHTML=`<button class="dclose" type="button" id="dclose" aria-label="关闭">✕</button><div class="plate hasph" style="--c:${c.c}">${phImg(id,1)}<span class="tg">${s.cat}</span><span class="big">${esc(s.vi)}</span></div>${phCred(id)}
+ <div class="dbody"><h2>${s.n}</h2><span class="vi" style="font-size:15px">${esc(s.vi)}</span><p>${s.d}</p>
+ <dl class="dfacts"><dt>城市</dt><dd>${c.n}</dd><dt>用时</dt><dd>${s.t}</dd><dt>最佳季节</dt><dd>${c.best}</dd></dl>
+ <div class="tip">💡 ${s.tip}</div>
+ <div class="btns"><button type="button" class="btn${on?' on':''}" id="savebtn" data-id="${id}">${on?"♡ 已收藏":"♡ 收藏到我的行程"}</button>
+ <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.vi+" "+c.vi)}" target="_blank" rel="noopener">谷歌地图 ↗</a>
+ <a class="btn" href="${PAGE[s.c]}">查看${c.n}完整指南 →</a></div>
+ ${banner(s,1)}
+ <p class="note" style="margin-top:8px">通过合作链接预订时,运营者可能获得少量佣金,您支付的价格不变。</p></div>`;
+ $("#drawer").classList.add("on");$("#scrim").classList.add("on");
+}
+function openCity(id){
+ const c=CITY[id];
+ $("#drawer").innerHTML=`<button class="dclose" type="button" id="dclose" aria-label="关闭">✕</button><div class="plate" style="--c:${c.c}"><span class="big">${esc(c.vi)}</span></div>
+ <div class="dbody"><h2>${c.n}</h2><span class="vi" style="font-size:15px">${esc(c.vi)}</span><p>${c.d}</p>
+ <dl class="dfacts"><dt>飞行</dt><dd>${c.fly}</dd><dt>机场</dt><dd>${c.air}</dd><dt>最佳季节</dt><dd>${c.best}</dd><dt>${month+1}月</dt><dd>${WXL[WX[id][month]]}</dd></dl>
+ <h4 style="margin:14px 0 6px;font-size:14px;color:var(--ink-2)">这座城市的景点 <button type="button" class="btn" style="min-height:32px;padding:4px 12px;font-size:13px;margin-left:6px" data-go="${id}">以卡片查看全部 →</button></h4>
+ ${SPOTS.filter(s=>s.c===id).map(s=>`<button type="button" class="btn" style="width:100%;justify-content:flex-start;margin-bottom:6px" data-spot="${s.id}">${s.n} · <span class="vi">${s.cat}</span></button>`).join("")||'<p class="note">近郊景点可在河内列表中查看。</p>'}
+ <div class="btns"><a class="btn primary" href="${PAGE[id]}">${c.n}指南页 →</a><a class="btn" href="${MRT[id]}" target="_blank" rel="sponsored nofollow noopener">${c.n}行程 ↗</a><a class="btn" href="${AFF.hotel}" target="_blank" rel="sponsored nofollow noopener">住宿 ↗</a></div></div>`;
+ $("#drawer").classList.add("on");$("#scrim").classList.add("on");
+}
+function close(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on")}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,[data-spot]");if(!t)return;
+ if(t.id==="dclose"){close();return}
+ if(t.dataset.spot){openSpot(t.dataset.spot);return}
+ if(t.dataset.city){openCity(t.dataset.city);return}
+ if(t.dataset.reg){reg=t.dataset.reg;store.set("goviet-reg",reg);render();return}
+ if(t.dataset.cityf){cityF=t.dataset.cityf;cat="全部";render();return}
+ if(t.dataset.go){cityF=t.dataset.go;cat="全部";showSaved=false;close();if(VIEW!=="spots")location.href="spots.html?city="+cityF;else render();return}
+ if(t.dataset.m){month=+t.dataset.m;render();return}
+ if(t.dataset.cat){cat=t.dataset.cat;render();return}
+ if(t.dataset.plan){planId=t.dataset.plan;render();return}
+ if(t.dataset.vnd){$("#vnd").value=t.dataset.vnd;fx();return}
+ if(t.id==="savebtn"){const id=t.dataset.id;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];store.set("goviet-saved",saved);openSpot(id);render();return}
+ if(t.id==="mineBtn"){showSaved=true;if(VIEW!=="spots")location.href="spots.html?saved=1";else render();return}
+ if(t.id==="unsaved"){showSaved=false;render();return}
+ if(t.id==="ckreset"){checked=[];store.set("goviet-check",checked);render();return}
+});
+$("#scrim").addEventListener("click",close);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+document.addEventListener("input",e=>{
+ if(e.target.id==="rate"){rate=parseFloat(e.target.value)||0;store.set("goviet-rate-zh",rate);fx()}
+ if(e.target.id==="vnd")fx();
+ if(e.target.id==="q"){q=e.target.value;const pos=e.target.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(pos,pos)}
+});
+document.addEventListener("change",e=>{
+ if(e.target.dataset.ck!==undefined){const i=+e.target.dataset.ck;checked=e.target.checked?[...checked,i]:checked.filter(x=>x!==i);store.set("goviet-check",checked);
+  const d=checked.length;$("#ckn").textContent=d+"/"+CHECK.length;$("#ckbar").style.width=(d/CHECK.length*100)+"%"}
+});
+{const h=location.hash.slice(1);if(FILES[h]&&FILES[h]!==FILES[VIEW]){location.replace(FILES[h]);}}
+render();
+}
+</script>
+</body>
+</html>
