@@ -52,6 +52,9 @@ def overrides(name, s, L, c):
         s = s.replace("Noto+Sans+KR", "Noto+Sans+" + c["font"]).replace('"Noto Sans KR"', '"Noto Sans ' + c["font"] + '"')
     s = s.replace("https://kr.trip.com/", f"https://{c['host']}/")
     if name == "app.html":
+        # 하단 탭 막대(모바일)용 짧은 이름
+        for k, v in {"en": {"plan": "Trips", "move": "Transit"}, "ja": {"plan": "コース"}}.get(L, {}).items():
+            s = re.sub(r'\["' + k + r'","[^"]*",', '["' + k + '","' + v + '",', s, count=1)
         s = rep(s, 'trip_sub1=goviet&trip_sub3=D21831077"', f'trip_sub1={c["sub"]}&trip_sub3=D21831077{c["loc"]}"')
         s = rep(s, 'tour:"https://myrealt.rip/1Bycb97"', 'tour:' + td("Vietnam"))
         s = rep(s, 'esim:"https://myrealt.rip/1BydV12"', 'esim:' + td("Vietnam%20eSIM"))
