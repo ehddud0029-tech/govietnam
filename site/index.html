@@ -488,6 +488,7 @@ const SPOTS=[
  ["dnmkt","pqc","시장·쇼핑","즈엉동 야시장","Chợ đêm Dinh Cậu","해산물 구이와 진주·후추 기념품을 파는 야시장.","해산물은 무게(kg)당 가격을 먼저 확인하고 주문하세요.","1.5시간"]
 ].map(a=>({id:a[0],c:a[1],cat:a[2],n:a[3],vi:a[4],d:a[5],tip:a[6],t:a[7]}));
 const SP=Object.fromEntries(SPOTS.map(s=>[s.id,s]));
+const FREG=["*","north","*","central","central","central","central south","central south","south","*","south","south","north","*","central","*"];
 const FOOD=[
  ["쌀국수 퍼보","Phở bò","소고기 육수 쌀국수. 북부식은 맑고 담백, 남부식은 허브와 숙주를 듬뿍 넣어요.","전국 · 원조는 하노이"],
  ["분짜","Bún chả","숯불에 구운 돼지고기를 새콤달콤한 느억맘 소스에 담가 쌀국수와 함께 먹어요.","하노이"],
@@ -607,6 +608,7 @@ const inReg=c=>reg==="all"||CITY[c].r===reg;
 
 function header(){
  $("#regseg").innerHTML=REG.map(([k,l])=>`<button type="button" data-reg="${k}" aria-pressed="${k===reg}">${l}</button>`).join("");
+ $("#regseg").style.visibility=["prep","book","faq"].includes(VIEW)?"hidden":"";
  $("#savedN").textContent=saved.length;
  const cur=VIEW;
  $("#tabs").innerHTML=TABS.map(([k,l,p])=>`<a href="${FILES[k]}" ${k===cur?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg><span>${l}</span></a>`).join("");
@@ -653,15 +655,17 @@ function spots(){
 }
 function food(){
  return `<div class="sechead"><div><h2>꼭 먹어 볼 음식</h2><p>지역마다 대표 메뉴가 달라요. 베트남어 이름을 보여 주면 주문이 쉬워요.</p></div></div>
- <div class="dishes">${FOOD.map(f=>`<div class="dish"><b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p><div class="where">${f[3]}</div></div>`).join("")}</div>
+ <div class="dishes">${FOOD.filter((f,i)=>reg==="all"||FREG[i]==="*"||FREG[i].includes(reg)).map(f=>`<div class="dish"><b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p><div class="where">${f[3]}</div></div>`).join("")}</div>
  <div class="box" style="margin-top:16px"><h3>식당에서 쓰는 한마디</h3><table class="stack"><thead><tr><th>한국어</th><th>베트남어</th><th>읽기</th></tr></thead><tbody>
  ${[["고수 빼 주세요","Không cho rau mùi","콩 쩌 자우 무이"],["계산해 주세요","Tính tiền","띤 띠엔"],["얼마예요?","Bao nhiêu tiền?","바오 니에우 띠엔"],["맛있어요","Ngon quá","응온 꽈"],["감사합니다","Cảm ơn","깜 언"]].map(r=>`<tr><td>${r[0]}</td><td class="vi" style="font-size:15px">${esc(r[1])}</td><td>${r[2]}</td></tr>`).join("")}
  </tbody></table></div>`;
 }
 function plan(){
+ const PREG={cen:"central",ntd:"south",nor:"north",sou:"south"},PL=PLANS.filter(x=>reg==="all"||PREG[x.id]===reg);
+ if(!PL.some(x=>x.id===planId))planId=PL[0].id;
  const p=PLANS.find(x=>x.id===planId);
  return `<div class="sechead"><div><h2>추천 일정</h2><p>파란 글씨를 누르면 명소 정보가 열려요.</p></div></div>
- <div class="itabs">${PLANS.map(x=>`<button type="button" class="chip" data-plan="${x.id}" aria-pressed="${x.id===planId}">${x.n}</button>`).join("")}</div>
+ <div class="itabs">${PL.map(x=>`<button type="button" class="chip" data-plan="${x.id}" aria-pressed="${x.id===planId}">${x.n}</button>`).join("")}</div>
  <p class="note" style="margin:-6px 0 12px">${p.sub}</p>
  ${p.days.map((d,i)=>`<div class="day"><h3><span class="d">${i+1}일차</span>${d[0]}</h3><ul class="stops">${d[1].map(s=>`<li><span class="t">${s[0]}</span><div>${s[1]?`<button type="button" data-spot="${s[1]}">${SP[s[1]].n}</button>`:`<span class="s">자유 일정</span>`}<p>${s[2]}</p></div></li>`).join("")}</ul></div>`).join("")}`;
 }
@@ -669,8 +673,8 @@ function move(){
  const inter=[["다낭 → 호이안","차·Grab","약 45분","저녁 방문 후 돌아오는 일정이 일반적"],["다낭 → 후에","차·기차","약 2~2.5시간","기차로 가면 하이반 고개 해안 풍경"],["나트랑 → 달랏","차·버스","약 3~4시간","산길 굽이가 많아요. 멀미 주의"],["하노이 → 하롱베이","리무진 버스·투어 차량","약 2.5~3시간","크루즈 상품에 왕복 차량이 포함된 경우가 많아요"],["하노이 → 닌빈","차·투어","약 2시간","당일치기 가능"],["하노이 → 사파","슬리핑버스·리무진","약 5~6시간","야간 기차(라오까이 경유)도 있어요"],["호치민 → 꾸찌","차·투어","약 1.5~2시간","오전 반일 투어"],["하노이 ↔ 호치민","국내선","약 2시간","베트남항공·비엣젯·뱀부항공"]];
  return `<div class="sechead"><div><h2>교통</h2><p>공항에서 시내, 도시 사이 이동을 한눈에.</p></div></div>
  <div class="cols2"><div class="box"><h3>시내 이동</h3><ul class="ul"><li><b>Grab</b> — 차량·오토바이 호출. 가격이 미리 확정되고 카드 결제도 돼요.</li><li><b>Xanh SM</b> — 하늘색 전기 택시. 앱 호출과 길거리 승차 모두 가능.</li><li><b>일반 택시</b> — Vinasun·Mai Linh 같은 큰 회사 차량을 타고 미터기를 확인하세요.</li><li><b>오토바이 렌트</b> — 한국 국제운전면허증은 베트남에서 인정되지 않아요. 사고 시 보험 보상도 어려워요.</li></ul></div>
- <div class="box"><h3>공항 → 시내</h3><table class="stack"><thead><tr><th>도시</th><th>공항 · 소요</th></tr></thead><tbody>${CITIES.map(c=>`<tr><td class="nw">${c.n}</td><td>${c.air}</td></tr>`).join("")}</tbody></table></div></div>
- <div class="box"><h3>도시 간 이동</h3><table class="stack"><thead><tr><th>구간</th><th>수단</th><th>소요</th><th>메모</th></tr></thead><tbody>${inter.map(r=>`<tr><td class="nw">${r[0]}</td><td>${r[1]}</td><td class="nw">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table><p class="note">소요 시간은 교통 상황에 따라 크게 달라져요.</p></div>`;
+ <div class="box"><h3>공항 → 시내</h3><table class="stack"><thead><tr><th>도시</th><th>공항 · 소요</th></tr></thead><tbody>${CITIES.filter(c=>inReg(c.id)).map(c=>`<tr><td class="nw">${c.n}</td><td>${c.air}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="box"><h3>도시 간 이동</h3><table class="stack"><thead><tr><th>구간</th><th>수단</th><th>소요</th><th>메모</th></tr></thead><tbody>${inter.filter((r,i)=>reg==="all"||["central","central","south","north","north","north","south","*"][i].replace("*",reg)===reg).map(r=>`<tr><td class="nw">${r[0]}</td><td>${r[1]}</td><td class="nw">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table><p class="note">소요 시간은 교통 상황에 따라 크게 달라져요.</p></div>`;
 }
 function prep(){
  const done=CHECK.filter((_,i)=>checked.includes(i)).length;

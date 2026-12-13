@@ -454,6 +454,7 @@ const SPOTS=[
  ["dnmkt","pqc","市場·購物","陽東夜市","Chợ đêm Dinh Cậu","賣烤海鮮、珍珠和胡椒紀念品的夜市。","海鮮先確認每公斤價格再點。","1.5小時"]
 ].map(a=>({id:a[0],c:a[1],cat:a[2],n:a[3],vi:a[4],d:a[5],tip:a[6],t:a[7]}));
 const SP=Object.fromEntries(SPOTS.map(s=>[s.id,s]));
+const FREG=["*","north","*","central","central","central","central south","central south","south","*","south","south","north","*","central","*"];
 const FOOD=[
  ["牛肉河粉(Phở bò)","Phở bò","牛骨湯米粉。北方口味清淡,南方加大量香草和豆芽。","全國 · 發源於河內"],
  ["烤肉米線(Bún chả)","Bún chả","炭烤豬肉蘸酸甜魚露汁,配米線一起吃。","河內"],
@@ -573,6 +574,7 @@ const inReg=c=>reg==="all"||CITY[c].r===reg;
 
 function header(){
  $("#regseg").innerHTML=REG.map(([k,l])=>`<button type="button" data-reg="${k}" aria-pressed="${k===reg}">${l}</button>`).join("");
+ $("#regseg").style.visibility=["prep","book","faq"].includes(VIEW)?"hidden":"";
  $("#savedN").textContent=saved.length;
  const cur=VIEW;
  $("#tabs").innerHTML=TABS.map(([k,l,p])=>`<a href="${FILES[k]}" ${k===cur?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg><span>${l}</span></a>`).join("");
@@ -619,15 +621,17 @@ function spots(){
 }
 function food(){
  return `<div class="sechead"><div><h2>必吃美食</h2><p>各地招牌菜不同,給店員看越南語名稱點餐更方便。</p></div></div>
- <div class="dishes">${FOOD.map(f=>`<div class="dish"><b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p><div class="where">${f[3]}</div></div>`).join("")}</div>
+ <div class="dishes">${FOOD.filter((f,i)=>reg==="all"||FREG[i]==="*"||FREG[i].includes(reg)).map(f=>`<div class="dish"><b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p><div class="where">${f[3]}</div></div>`).join("")}</div>
  <div class="box" style="margin-top:16px"><h3>餐廳常用語</h3><table class="stack"><thead><tr><th>中文</th><th>越南語</th><th>讀音</th></tr></thead><tbody>
  ${[["不要香菜","Không cho rau mùi","kohm chaw zow moo-ee"],["買單","Tính tiền","tin tee-en"],["多少錢?","Bao nhiêu tiền?","bao nyew tee-en"],["好吃","Ngon quá","ngon kwa"],["謝謝","Cảm ơn","gahm uhn"]].map(r=>`<tr><td>${r[0]}</td><td class="vi" style="font-size:15px">${esc(r[1])}</td><td>${r[2]}</td></tr>`).join("")}
  </tbody></table></div>`;
 }
 function plan(){
+ const PREG={cen:"central",ntd:"south",nor:"north",sou:"south"},PL=PLANS.filter(x=>reg==="all"||PREG[x.id]===reg);
+ if(!PL.some(x=>x.id===planId))planId=PL[0].id;
  const p=PLANS.find(x=>x.id===planId);
  return `<div class="sechead"><div><h2>推薦行程</h2><p>點選藍色文字可開啟景點資訊。</p></div></div>
- <div class="itabs">${PLANS.map(x=>`<button type="button" class="chip" data-plan="${x.id}" aria-pressed="${x.id===planId}">${x.n}</button>`).join("")}</div>
+ <div class="itabs">${PL.map(x=>`<button type="button" class="chip" data-plan="${x.id}" aria-pressed="${x.id===planId}">${x.n}</button>`).join("")}</div>
  <p class="note" style="margin:-6px 0 12px">${p.sub}</p>
  ${p.days.map((d,i)=>`<div class="day"><h3><span class="d">第${i+1}天</span>${d[0]}</h3><ul class="stops">${d[1].map(s=>`<li><span class="t">${s[0]}</span><div>${s[1]?`<button type="button" data-spot="${s[1]}">${SP[s[1]].n}</button>`:`<span class="s">自由活動</span>`}<p>${s[2]}</p></div></li>`).join("")}</ul></div>`).join("")}`;
 }
@@ -635,8 +639,8 @@ function move(){
  const inter=[["峴港 → 會安","汽車 · Grab","約45分鐘","一般傍晚前往再返回"],["峴港 → 順化","汽車 · 火車","約2–2.5小時","坐火車可欣賞海雲嶺海岸風光"],["芽莊 → 大叻","汽車 · 大巴","約3–4小時","山路彎道多,注意暈車"],["河內 → 下龍灣","豪華巴士 · 旅遊車","約2.5–3小時","遊船套餐通常包含往返接送"],["河內 → 寧平","汽車 · 跟團","約2小時","可當天往返"],["河內 → 沙壩","臥鋪大巴 · 豪華巴士","約5–6小時","也有夜班火車(經老街)"],["胡志明市 → 古芝","汽車 · 跟團","約1.5–2小時","上午半日遊"],["河內 ↔ 胡志明市","國內航班","約2小時","越南航空 · 越捷航空 · 越竹航空"]];
  return `<div class="sechead"><div><h2>交通</h2><p>從機場到市區、城市之間的交通一目瞭然。</p></div></div>
  <div class="cols2"><div class="box"><h3>市內交通</h3><ul class="ul"><li><b>Grab</b> — 汽車和摩托車叫車,價格事先確定,也可刷卡付款。</li><li><b>Xanh SM</b> — 天藍色電動計程車,可用App叫車,也可路邊攔車。</li><li><b>普通計程車</b> — 選擇Vinasun、Mai Linh等大公司車輛,並確認打表。</li><li><b>租摩托車</b> — 台灣核發的國際駕照在越南不一定被承認,發生事故時保險也難以理賠。</li></ul></div>
- <div class="box"><h3>機場 → 市區</h3><table class="stack"><thead><tr><th>城市</th><th>機場 · 用時</th></tr></thead><tbody>${CITIES.map(c=>`<tr><td class="nw">${c.n}</td><td>${c.air}</td></tr>`).join("")}</tbody></table></div></div>
- <div class="box"><h3>城市間交通</h3><table class="stack"><thead><tr><th>路段</th><th>方式</th><th>用時</th><th>備註</th></tr></thead><tbody>${inter.map(r=>`<tr><td class="nw">${r[0]}</td><td>${r[1]}</td><td class="nw">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table><p class="note">所需時間會因路況有很大差異。</p></div>`;
+ <div class="box"><h3>機場 → 市區</h3><table class="stack"><thead><tr><th>城市</th><th>機場 · 用時</th></tr></thead><tbody>${CITIES.filter(c=>inReg(c.id)).map(c=>`<tr><td class="nw">${c.n}</td><td>${c.air}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="box"><h3>城市間交通</h3><table class="stack"><thead><tr><th>路段</th><th>方式</th><th>用時</th><th>備註</th></tr></thead><tbody>${inter.filter((r,i)=>reg==="all"||["central","central","south","north","north","north","south","*"][i].replace("*",reg)===reg).map(r=>`<tr><td class="nw">${r[0]}</td><td>${r[1]}</td><td class="nw">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table><p class="note">所需時間會因路況有很大差異。</p></div>`;
 }
 function prep(){
  const done=CHECK.filter((_,i)=>checked.includes(i)).length;

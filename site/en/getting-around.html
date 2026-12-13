@@ -454,6 +454,7 @@ const SPOTS=[
  ["dnmkt","pqc","Markets & shopping","Duong Dong Night Market","Chợ đêm Dinh Cậu","A night market selling grilled seafood and pearl and pepper souvenirs.","Check the per-kg price of seafood before ordering.","1.5 h"]
 ].map(a=>({id:a[0],c:a[1],cat:a[2],n:a[3],vi:a[4],d:a[5],tip:a[6],t:a[7]}));
 const SP=Object.fromEntries(SPOTS.map(s=>[s.id,s]));
+const FREG=["*","north","*","central","central","central","central south","central south","south","*","south","south","north","*","central","*"];
 const FOOD=[
  ["Phở bò (beef pho)","Phở bò","Rice noodles in beef broth. Northern style is clear and light; southern style comes with lots of herbs and bean sprouts.","Everywhere · born in Hanoi"],
  ["Bún chả","Bún chả","Charcoal-grilled pork dipped in sweet-sour fish sauce dressing, eaten with rice noodles.","Hanoi"],
@@ -573,6 +574,7 @@ const inReg=c=>reg==="all"||CITY[c].r===reg;
 
 function header(){
  $("#regseg").innerHTML=REG.map(([k,l])=>`<button type="button" data-reg="${k}" aria-pressed="${k===reg}">${l}</button>`).join("");
+ $("#regseg").style.visibility=["prep","book","faq"].includes(VIEW)?"hidden":"";
  $("#savedN").textContent=saved.length;
  const cur=VIEW;
  $("#tabs").innerHTML=TABS.map(([k,l,p])=>`<a href="${FILES[k]}" ${k===cur?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg><span>${l}</span></a>`).join("");
@@ -619,15 +621,17 @@ function spots(){
 }
 function food(){
  return `<div class="sechead"><div><h2>Must-try food</h2><p>Each region has its own signature dishes. Showing the Vietnamese name makes ordering easy.</p></div></div>
- <div class="dishes">${FOOD.map(f=>`<div class="dish"><b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p><div class="where">${f[3]}</div></div>`).join("")}</div>
+ <div class="dishes">${FOOD.filter((f,i)=>reg==="all"||FREG[i]==="*"||FREG[i].includes(reg)).map(f=>`<div class="dish"><b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p><div class="where">${f[3]}</div></div>`).join("")}</div>
  <div class="box" style="margin-top:16px"><h3>Handy restaurant phrases</h3><table class="stack"><thead><tr><th>English</th><th>Vietnamese</th><th>Say it</th></tr></thead><tbody>
  ${[["No coriander, please","Không cho rau mùi","kohm chaw zow moo-ee"],["The bill, please","Tính tiền","tin tee-en"],["How much is it?","Bao nhiêu tiền?","bao nyew tee-en"],["Delicious","Ngon quá","ngon kwa"],["Thank you","Cảm ơn","gahm uhn"]].map(r=>`<tr><td>${r[0]}</td><td class="vi" style="font-size:15px">${esc(r[1])}</td><td>${r[2]}</td></tr>`).join("")}
  </tbody></table></div>`;
 }
 function plan(){
+ const PREG={cen:"central",ntd:"south",nor:"north",sou:"south"},PL=PLANS.filter(x=>reg==="all"||PREG[x.id]===reg);
+ if(!PL.some(x=>x.id===planId))planId=PL[0].id;
  const p=PLANS.find(x=>x.id===planId);
  return `<div class="sechead"><div><h2>Itineraries</h2><p>Tap blue text to open the sight details.</p></div></div>
- <div class="itabs">${PLANS.map(x=>`<button type="button" class="chip" data-plan="${x.id}" aria-pressed="${x.id===planId}">${x.n}</button>`).join("")}</div>
+ <div class="itabs">${PL.map(x=>`<button type="button" class="chip" data-plan="${x.id}" aria-pressed="${x.id===planId}">${x.n}</button>`).join("")}</div>
  <p class="note" style="margin:-6px 0 12px">${p.sub}</p>
  ${p.days.map((d,i)=>`<div class="day"><h3><span class="d">Day ${i+1}</span>${d[0]}</h3><ul class="stops">${d[1].map(s=>`<li><span class="t">${s[0]}</span><div>${s[1]?`<button type="button" data-spot="${s[1]}">${SP[s[1]].n}</button>`:`<span class="s">Free time</span>`}<p>${s[2]}</p></div></li>`).join("")}</ul></div>`).join("")}`;
 }
@@ -635,8 +639,8 @@ function move(){
  const inter=[["Da Nang → Hoi An","Car · Grab","About 45 min","Usually an evening visit and return"],["Da Nang → Hue","Car · train","About 2–2.5 h","By train you get the Hai Van Pass coastline"],["Nha Trang → Da Lat","Car · bus","About 3–4 h","Many mountain bends; watch for motion sickness"],["Hanoi → Ha Long Bay","Limousine bus · tour vehicle","About 2.5–3 h","Return transfers are often included in cruise packages"],["Hanoi → Ninh Binh","Car · tour","About 2 h","Doable as a day trip"],["Hanoi → Sapa","Sleeper bus · limousine","About 5–6 h","There’s also an overnight train (via Lao Cai)"],["Ho Chi Minh City → Cu Chi","Car · tour","About 1.5–2 h","Morning half-day tour"],["Hanoi ↔ Ho Chi Minh City","Domestic flight","About 2 h","Vietnam Airlines · Vietjet · Bamboo Airways"]];
  return `<div class="sechead"><div><h2>Transport</h2><p>Airport-to-city and city-to-city transport at a glance.</p></div></div>
  <div class="cols2"><div class="box"><h3>Getting around town</h3><ul class="ul"><li><b>Grab</b> — car and motorbike ride-hailing. Fares are fixed upfront and you can pay by card.</li><li><b>Xanh SM</b> — sky-blue electric taxis. Book in the app or hail on the street.</li><li><b>Regular taxis</b> — take big companies such as Vinasun or Mai Linh and check the meter.</li><li><b>Motorbike rental</b> — many international permits (including US-issued ones) aren’t valid in Vietnam, and insurance may not pay out after an accident.</li></ul></div>
- <div class="box"><h3>Airport → city</h3><table class="stack"><thead><tr><th>Cities</th><th>Airport · time</th></tr></thead><tbody>${CITIES.map(c=>`<tr><td class="nw">${c.n}</td><td>${c.air}</td></tr>`).join("")}</tbody></table></div></div>
- <div class="box"><h3>Between cities</h3><table class="stack"><thead><tr><th>Route</th><th>Mode</th><th>Time</th><th>Notes</th></tr></thead><tbody>${inter.map(r=>`<tr><td class="nw">${r[0]}</td><td>${r[1]}</td><td class="nw">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table><p class="note">Travel times vary a lot with traffic.</p></div>`;
+ <div class="box"><h3>Airport → city</h3><table class="stack"><thead><tr><th>Cities</th><th>Airport · time</th></tr></thead><tbody>${CITIES.filter(c=>inReg(c.id)).map(c=>`<tr><td class="nw">${c.n}</td><td>${c.air}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="box"><h3>Between cities</h3><table class="stack"><thead><tr><th>Route</th><th>Mode</th><th>Time</th><th>Notes</th></tr></thead><tbody>${inter.filter((r,i)=>reg==="all"||["central","central","south","north","north","north","south","*"][i].replace("*",reg)===reg).map(r=>`<tr><td class="nw">${r[0]}</td><td>${r[1]}</td><td class="nw">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table><p class="note">Travel times vary a lot with traffic.</p></div>`;
 }
 function prep(){
  const done=CHECK.filter((_,i)=>checked.includes(i)).length;

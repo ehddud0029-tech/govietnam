@@ -454,6 +454,7 @@ const SPOTS=[
  ["dnmkt","pqc","市場・ショッピング","ズオンドン夜市","Chợ đêm Dinh Cậu","海鮮焼きと真珠・胡椒のお土産を売る夜市。","海鮮は1kgあたりの値段を先に確認してから注文を。","1.5時間"]
 ].map(a=>({id:a[0],c:a[1],cat:a[2],n:a[3],vi:a[4],d:a[5],tip:a[6],t:a[7]}));
 const SP=Object.fromEntries(SPOTS.map(s=>[s.id,s]));
+const FREG=["*","north","*","central","central","central","central south","central south","south","*","south","south","north","*","central","*"];
 const FOOD=[
  ["フォー・ボー(牛肉のフォー)","Phở bò","牛骨スープの米麺。北部式は澄んであっさり、南部式はハーブともやしをたっぷり入れます。","全国・発祥はハノイ"],
  ["ブンチャー","Bún chả","炭火焼きの豚肉を甘酸っぱいヌックマムのタレにつけ、米麺と一緒に食べます。","ハノイ"],
@@ -573,6 +574,7 @@ const inReg=c=>reg==="all"||CITY[c].r===reg;
 
 function header(){
  $("#regseg").innerHTML=REG.map(([k,l])=>`<button type="button" data-reg="${k}" aria-pressed="${k===reg}">${l}</button>`).join("");
+ $("#regseg").style.visibility=["prep","book","faq"].includes(VIEW)?"hidden":"";
  $("#savedN").textContent=saved.length;
  const cur=VIEW;
  $("#tabs").innerHTML=TABS.map(([k,l,p])=>`<a href="${FILES[k]}" ${k===cur?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg><span>${l}</span></a>`).join("");
@@ -619,15 +621,17 @@ function spots(){
 }
 function food(){
  return `<div class="sechead"><div><h2>必ず食べたい料理</h2><p>地域ごとに名物が違います。ベトナム語の名前を見せると注文が簡単です。</p></div></div>
- <div class="dishes">${FOOD.map(f=>`<div class="dish"><b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p><div class="where">${f[3]}</div></div>`).join("")}</div>
+ <div class="dishes">${FOOD.filter((f,i)=>reg==="all"||FREG[i]==="*"||FREG[i].includes(reg)).map(f=>`<div class="dish"><b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p><div class="where">${f[3]}</div></div>`).join("")}</div>
  <div class="box" style="margin-top:16px"><h3>食堂で使えるひとこと</h3><table class="stack"><thead><tr><th>日本語</th><th>ベトナム語</th><th>読み方</th></tr></thead><tbody>
  ${[["パクチー抜きで","Không cho rau mùi","コン チョー ザウ ムイ"],["お会計お願いします","Tính tiền","ティン ティエン"],["いくらですか?","Bao nhiêu tiền?","バオ ニュー ティエン"],["おいしい","Ngon quá","ゴン クア"],["ありがとう","Cảm ơn","カム オン"]].map(r=>`<tr><td>${r[0]}</td><td class="vi" style="font-size:15px">${esc(r[1])}</td><td>${r[2]}</td></tr>`).join("")}
  </tbody></table></div>`;
 }
 function plan(){
+ const PREG={cen:"central",ntd:"south",nor:"north",sou:"south"},PL=PLANS.filter(x=>reg==="all"||PREG[x.id]===reg);
+ if(!PL.some(x=>x.id===planId))planId=PL[0].id;
  const p=PLANS.find(x=>x.id===planId);
  return `<div class="sechead"><div><h2>モデルコース</h2><p>青い文字を押すと観光地の情報が開きます。</p></div></div>
- <div class="itabs">${PLANS.map(x=>`<button type="button" class="chip" data-plan="${x.id}" aria-pressed="${x.id===planId}">${x.n}</button>`).join("")}</div>
+ <div class="itabs">${PL.map(x=>`<button type="button" class="chip" data-plan="${x.id}" aria-pressed="${x.id===planId}">${x.n}</button>`).join("")}</div>
  <p class="note" style="margin:-6px 0 12px">${p.sub}</p>
  ${p.days.map((d,i)=>`<div class="day"><h3><span class="d">${i+1}日目</span>${d[0]}</h3><ul class="stops">${d[1].map(s=>`<li><span class="t">${s[0]}</span><div>${s[1]?`<button type="button" data-spot="${s[1]}">${SP[s[1]].n}</button>`:`<span class="s">自由行動</span>`}<p>${s[2]}</p></div></li>`).join("")}</ul></div>`).join("")}`;
 }
@@ -635,8 +639,8 @@ function move(){
  const inter=[["ダナン→ホイアン","車・Grab","約45分","夕方訪れて戻る日程が一般的"],["ダナン→フエ","車・列車","約2〜2.5時間","列車ならハイヴァン峠の海岸の景色"],["ニャチャン→ダラット","車・バス","約3〜4時間","山道のカーブが多いので車酔いに注意"],["ハノイ→ハロン湾","リムジンバス・ツアー車両","約2.5〜3時間","クルーズ商品に往復送迎が含まれることが多いです"],["ハノイ→ニンビン","車・ツアー","約2時間","日帰り可能"],["ハノイ→サパ","寝台バス・リムジン","約5〜6時間","夜行列車(ラオカイ経由)もあります"],["ホーチミン→クチ","車・ツアー","約1.5〜2時間","午前の半日ツアー"],["ハノイ⇔ホーチミン","国内線","約2時間","ベトナム航空・ベトジェット・バンブー・エアウェイズ"]];
  return `<div class="sechead"><div><h2>交通</h2><p>空港から市内、都市間の移動をひと目で。</p></div></div>
  <div class="cols2"><div class="box"><h3>市内の移動</h3><ul class="ul"><li><b>Grab</b> — 車・バイクの配車。料金が事前に確定し、カード払いもできます。</li><li><b>Xanh SM</b> — 空色の電気タクシー。アプリ配車も流しの乗車もOK。</li><li><b>一般のタクシー</b> — VinasunやMai Linhなど大手の車に乗り、メーターを確認しましょう。</li><li><b>バイクのレンタル</b> — 日本の国際運転免許証はベトナムでは認められません。事故時の保険補償も難しいです。</li></ul></div>
- <div class="box"><h3>空港→市内</h3><table class="stack"><thead><tr><th>都市</th><th>空港・所要時間</th></tr></thead><tbody>${CITIES.map(c=>`<tr><td class="nw">${c.n}</td><td>${c.air}</td></tr>`).join("")}</tbody></table></div></div>
- <div class="box"><h3>都市間の移動</h3><table class="stack"><thead><tr><th>区間</th><th>手段</th><th>所要</th><th>メモ</th></tr></thead><tbody>${inter.map(r=>`<tr><td class="nw">${r[0]}</td><td>${r[1]}</td><td class="nw">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table><p class="note">所要時間は交通状況によって大きく変わります。</p></div>`;
+ <div class="box"><h3>空港→市内</h3><table class="stack"><thead><tr><th>都市</th><th>空港・所要時間</th></tr></thead><tbody>${CITIES.filter(c=>inReg(c.id)).map(c=>`<tr><td class="nw">${c.n}</td><td>${c.air}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="box"><h3>都市間の移動</h3><table class="stack"><thead><tr><th>区間</th><th>手段</th><th>所要</th><th>メモ</th></tr></thead><tbody>${inter.filter((r,i)=>reg==="all"||["central","central","south","north","north","north","south","*"][i].replace("*",reg)===reg).map(r=>`<tr><td class="nw">${r[0]}</td><td>${r[1]}</td><td class="nw">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table><p class="note">所要時間は交通状況によって大きく変わります。</p></div>`;
 }
 function prep(){
  const done=CHECK.filter((_,i)=>checked.includes(i)).length;
