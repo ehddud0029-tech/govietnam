@@ -2,10 +2,13 @@
 import sys, pathlib
 OUT = pathlib.Path(sys.argv[1]); css = (pathlib.Path(__file__).parent / "mobile.css").read_text(encoding="utf-8")
 tag = "<style id=\"mfix\">" + css.replace("\n", "") + "</style>"
+js = "<script id=\"ptabs\">" + (pathlib.Path(__file__).parent / "tabs.js").read_text(encoding="utf-8") + "</script>"
 n = 0
 for f in OUT.rglob("*.html"):
     s = f.read_text(encoding="utf-8")
     if 'id="mfix"' in s: continue
     if f.name == "credits.html": s = s.replace("<table>", '<table class="cred">', 1)
-    f.write_text(s.replace("</head>", tag + "\n</head>", 1), encoding="utf-8"); n += 1
+    s = s.replace("</head>", tag + "\n</head>", 1)
+    if "<main" in s: s = s.replace("</body>", js + "\n</body>", 1)
+    f.write_text(s, encoding="utf-8"); n += 1
 print("mobile css", n)
