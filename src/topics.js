@@ -6,8 +6,8 @@ const BASE = "https://govietnam.org"; // ← 실제 도메인으로 바꾸면 ca
 const html = fs.readFileSync(src, "utf8");
 const body = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
 const D = new Function(body.slice(body.indexOf("{") + 1, body.indexOf("/* state */")) +
-  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH};")();
-const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH} = D;
+  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH,FPH,dimg};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH, FPH, dimg} = D;
 const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
 const SPONS = 'target="_blank" rel="sponsored nofollow noopener"';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -216,7 +216,7 @@ PAGES["food.html"] = shell({
   title: "베트남 음식 추천 16가지 · 쌀국수·분짜·반미·미꽝·에그커피, 지역별 대표 메뉴 | go.viet",
   desc: "하노이 분짜, 다낭 미꽝, 호이안 까오러우, 호치민 껌땀, 달랏 반짱느엉까지 지역별 대표 음식과 베트남어 주문 표현.",
   lead: "같은 쌀국수도 북부와 남부의 맛이 달라요. 지역별 대표 메뉴와 베트남어 이름을 함께 알아 두면 주문이 쉬워요.",
-  body: sec("dishes", "꼭 먹어 볼 음식", "", `<div class="dishes">${FOOD.map(f => `<div class="dish"><b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p><p style="color:var(--teal);font-weight:600;font-size:13px">${f[3]}</p></div>`).join("")}</div>`) +
+  body: sec("dishes", "꼭 먹어 볼 음식", "", `<div class="dishes">${FOOD.map((f, i) => `<div class="dish">${dimg(i)}<b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p><p style="color:var(--teal);font-weight:600;font-size:13px">${f[3]}</p></div>`).join("")}</div>`) +
    sec("phrase", "식당에서 쓰는 한마디", "", table(["한국어", "베트남어", "읽기"], [["고수 빼 주세요", "Không cho rau mùi", "콩 쩌 자우 무이"], ["얼음 빼 주세요", "Không đá", "콩 다"], ["계산해 주세요", "Tính tiền", "띤 띠엔"], ["얼마예요?", "Bao nhiêu tiền?", "바오 니에우 띠엔"], ["맛있어요", "Ngon quá", "응온 꽈"], ["감사합니다", "Cảm ơn", "깜 언"]].map(r => [r[0], `<span class="vi" style="font-size:15px">${esc(r[1])}</span>`, r[2]]))) +
    sec("tour", "먹으러 가는 투어", "현지 가이드와 골목 맛집을 도는 푸드투어는 첫날 일정으로 좋아요.", `<div class="bk2"><a class="p" href="${tripKw("Hanoi street food tour")}" ${SPONS}>하노이 푸드투어 ↗</a><a href="${tripKw("Ho Chi Minh street food tour")}" ${SPONS}>호치민 푸드투어 ↗</a><a href="${tripKw("Hoi An cooking class")}" ${SPONS}>호이안 쿠킹클래스 ↗</a></div>`)
 });
@@ -310,6 +310,8 @@ PAGES["credits.html"] = shell({
   lead: "명소 사진은 일러스트를 뺀 나머지 모두 위키미디어 공용(Wikimedia Commons)에 자유 라이선스로 공개된 이미지예요. 가로 960px 이하로 줄이고 WebP로 변환한 것 말고는 바꾸지 않았어요.",
   body: sec("list", `사진 ${Object.keys(PH).length}장`, "CC BY·CC BY-SA 사진은 작가와 라이선스를 밝히면 상업적 사이트에서도 쓸 수 있어요. CC BY-SA 사진을 수정해 배포할 때는 같은 라이선스를 따라야 해요.",
     `<div class="tbl"><table><thead><tr><th>명소</th><th>원본 파일</th><th>작가</th><th>라이선스</th></tr></thead><tbody>${SPOTS.filter(s => PH[s.id]).map(s => { const x = PH[s.id]; return `<tr><td>${s.n}<br><small>${CITY[s.c].n}</small></td><td><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[0].replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(x[0])}</a></td><td>${esc(x[1])}</td><td>${x[3] ? `<a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a>` : x[2]}</td></tr>`; }).join("")}</tbody></table></div>`) +
+    sec("food", `음식 사진 ${FPH.length}장`, "",
+    `<div class="tbl"><table><thead><tr><th>음식</th><th>원본 파일</th><th>작가</th><th>라이선스</th></tr></thead><tbody>${FPH.map((x, i) => `<tr><td>${FOOD[i][0]}</td><td><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[1].replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(x[1])}</a></td><td>${esc(x[2])}</td><td>${x[4] ? `<a href="${x[4]}" target="_blank" rel="noopener">${x[3]}</a>` : x[3]}</td></tr>`).join("")}</tbody></table></div>`) +
     sec("note", "사진이 없는 명소", "", `<p>${SPOTS.filter(s => !PH[s.id]).map(s => s.n).join(", ")}는 알맞은 자유 라이선스 사진을 찾지 못해 go.viet이 직접 만든 분류별 일러스트(명소·자연·체험·시장·야경)를 넣었어요. 실제 모습과 다르니 참고용으로만 봐 주세요.</p><p class="note">사진 권리자이신데 표기를 고치거나 내리길 원하시면 알려 주세요. 바로 반영할게요.</p>`)
 });
 

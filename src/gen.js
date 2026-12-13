@@ -6,8 +6,8 @@ const html = fs.readFileSync(src, "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 const body = scripts[scripts.length - 1][1];
 const dataPart = body.slice(body.indexOf("{") + 1, body.indexOf("/* state */"));
-const D = new Function(dataPart + "\nreturn {PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT};")();
-const {PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT} = D;
+const D = new Function(dataPart + "\nreturn {PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg};")();
+const {PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg} = D;
 const fileUrl = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
 const cred = id => { const x = PH[id]; return `사진: <a href="${fileUrl(x[0])}" target="_blank" rel="noopener">${esc(x[1])}</a> · ${x[3] ? `<a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a>` : x[2]} · Wikimedia Commons`; };
 const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
@@ -186,7 +186,7 @@ ${c.id === "han" ? "" : ""}
 
 <section class="s" id="food"><h2>${c.n}에서 먹어 볼 음식</h2>
 <p class="lead">베트남어 이름을 보여 주면 주문이 쉬워요.</p>
-<div class="dishes">${foods.map(f => `<div class="dish"><b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p></div>`).join("")}</div>
+<div class="dishes">${foods.map(f => `<div class="dish">${dimg(FOOD.indexOf(f))}<b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p></div>`).join("")}</div>
 </section>
 
 ${plan ? `<section class="s" id="plan"><h2>추천 일정: ${plan.n}</h2><p class="lead">${plan.sub}</p>

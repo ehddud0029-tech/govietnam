@@ -7,7 +7,7 @@ n = 0
 for f in OUT.rglob("*.html"):
     s = f.read_text(encoding="utf-8")
     if 'id="mfix"' in s: continue
-    if f.name == "credits.html": s = s.replace("<table>", '<table class="cred">', 1)
+    if f.name == "credits.html": s = s.replace("<table>", '<table class="cred">')
     s = s.replace("</head>", tag + "\n</head>", 1)
     if "<main" in s: s = s.replace("</body>", js + "\n</body>", 1)
     f.write_text(s, encoding="utf-8"); n += 1

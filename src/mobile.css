@@ -1,5 +1,9 @@
 body{word-break:keep-all;overflow-wrap:anywhere}
 a[rel~="sponsored"][style]{white-space:nowrap}
+.dish{overflow:hidden}
+.dimg{position:relative;margin:-13px -15px 10px}
+.dimg img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#e8ece9}
+.dimg figcaption{position:absolute;right:6px;bottom:5px;font-size:10px;line-height:1.3;color:#fff;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:99px;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .toc a[aria-current]{color:var(--mango)!important;font-weight:700;box-shadow:inset 0 -3px 0 var(--mango)}
 .ptabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:22px 0 4px;padding:2px 36px 2px 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 .ptabs::-webkit-scrollbar{display:none}
