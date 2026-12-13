@@ -7,4 +7,5 @@ node gen.js app.html $OUT >/dev/null
 node topics.js app.html $OUT >/dev/null
 node split.js app.html $OUT >/dev/null
 python3 i18n.py $OUT
+python3 ko_meta.py $OUT
 python3 clean_urls.py $OUT
