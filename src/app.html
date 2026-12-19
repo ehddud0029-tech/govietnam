@@ -368,6 +368,12 @@ const PROD={banahill:P.bana,dragon:P.hanCruise,hancruise:P.hanCruise,mikazuki:P.
  halong:P.halong,sungsot:P.halong,titop:P.halong,luon:P.halong,lanha:P.halong,
  cuchi:P.cuchi,mekong:P.mekong,benthanh:P.sgScoot,postoff:P.sgScoot,warmus:P.sgScoot,indep:P.sgScoot,nguyenhue:P.sgScoot,skydeck:P.sgScoot,thienhau:P.sgScoot,
  honthom:P.pqCable,sunset:P.pqCable,vinpq:P.pqSafari,saobeach:P.pqHop,pepper:P.pqPepper};
+/* limited-time MRT deals (checked 2026-12-19); hidden automatically after end */
+const DEALS=[
+ {c:"cxr",t:"나트랑 멜리아 에어텔 특가",b:"멜리아 아우레아·그란 멜리아 러쉬 빌라 3박 5일 · 선착순 쿠폰과 구매인증 추첨",p:"586,130원~",d:"최대 10% 할인",until:"12월 22일(화) 자정까지",end:"2026-12-22T14:59:59Z",u:"https://myrealt.rip/1HzJe1f"},
+ {c:"dad",t:"다낭 미카즈키 에어텔 특가",b:"미카즈키 리조트 3박 5일 · 공항 단독 픽업, 체크아웃 투어, 조식 포함",p:"589,230원~",d:"특가 진행 중",until:"12월 23일(수) 자정까지",end:"2026-12-23T14:59:59Z",u:"https://myrealt.rip/1HzLydc"}
+];
+const dealBox=L=>{L=L.filter(x=>Date.now()<Date.parse(x.end));return L.length?`<!--deal--><div class="deals"><p class="dh">마이리얼트립 기간 한정 특가</p>${L.map(x=>`<a class="deal" data-end="${x.end}" href="${x.u}" target="_blank" rel="sponsored noopener"><img src="photos/${CPH[x.c]}.webp" alt="" loading="lazy"><span class="dt"><small>${x.until}</small><b>${x.t} ↗</b><span>${x.b}</span><em>${x.p} · ${x.d}</em></span></a>`).join("")}</div><!--/deal-->`:""};
 const RATED="2026년 12월 12일";
 const plabel=p=>p[2]?`마이리얼트립 · ★${p[2].toFixed(1)} · 후기 ${p[3].toLocaleString()}개`:"마이리얼트립 · 추천 투어";
 const BANLBL={"명소":"입장권 · 시내 투어","자연":"투어 · 크루즈","체험":"티켓 · 체험 예약","시장·쇼핑":"시티 투어","야경":"야경 투어"};
@@ -613,6 +619,7 @@ function home(){
  <div class="wxgrid">${cs.map(c=>{const k=WX[c.id][month];return `<button type="button" class="wxc" data-city="${c.id}"><b>${c.n}</b><span class="vi">${esc(c.vi)}</span><br><span class="tag t-${k}">${WXL[k]}</span></button>`}).join("")}</div>
  <div class="evt"><b>${month+1}월 메모</b> · ${EVT[month]}${best.length?` 이 달 여행 적기: <b>${best.join(", ")}</b>.`:""}</div></div>
 
+ ${dealBox(DEALS.filter(x=>inReg(x.c)))}
  ${(()=>{const L=(Object.keys(P).length?Object.values(P):Object.values(TPROD).filter(t=>t[3]>=20).map(t=>[tdUrl(t),t[1],t[2],t[3],t[4]])).filter(p=>p[3]>0&&inReg(p[4]));if(!L.length)return "";const fit=p=>WX[p[4]][month]==="d"?1:0;const top=L.sort((x,y)=>fit(y)-fit(x)||y[3]-x[3]).slice(0,6);return `<div class="sechead"><div><h2>${month+1}월 인기 투어</h2><p>이 달 날씨가 좋은 도시를 먼저, 후기가 많은 순으로 골랐어요. 평점·후기 수는 ${RATED} 마이리얼트립 기준이에요.</p></div></div>
  <div class="hot">${top.map((p,i)=>`<a class="hc" href="${p[0]}" ${SP_REL}><span class="hr">${i+1}</span><span class="hcity">${CITY[p[4]].n}${fit(p)?' · 여행 적기':''}</span><b>${p[1]}</b><span class="hs">★${p[2].toFixed(1)} · 후기 ${p[3].toLocaleString()}개</span><span class="hgo">상품 보기 ↗</span></a>`).join("")}</div><p class="note">광고 · 마이리얼트립 제휴 링크예요. 예약 시 운영자가 수수료를 받을 수 있어요.</p>`})()}
  <div class="sechead"><div><h2>출국 전 필독</h2><p>2026년에 바뀐 규정부터 확인하세요.</p></div><a class="btn" href="#prep">준비물 체크리스트 →</a></div>

@@ -63,6 +63,7 @@ def overrides(name, s, L, c):
         s = re.sub(r'const MRT=\{[^}]*\};', 'const MRT={' + ",".join(f'{k}:' + td(v.replace(" ", "%20")) for k, v in CITYKW.items()) + '};', s, count=1)
         s = re.sub(r'const PROD=\{[^}]*\};', 'const PROD={};', s, count=1)
         s = re.sub(r'const P=\{.*?\]\};', 'const P={};', s, count=1, flags=re.S)
+        s = re.sub(r'const DEALS=\[.*?\n\];', 'const DEALS=[];', s, count=1, flags=re.S)
         s = rep(s, "/* state */", "/* state */\nconst MONTHS=" + c["months"] + ";")
         s = rep(s, 'store.get("goviet-rate",5048)', f'store.get("goviet-rate-{L}",{c["rate"]})')
         s = rep(s, 'store.set("goviet-rate",rate)', f'store.set("goviet-rate-{L}",rate)')

@@ -1,6 +1,16 @@
 body{word-break:keep-all;overflow-wrap:anywhere}
 a[rel~="sponsored"][style]{white-space:nowrap}
 .dish{overflow:hidden}
+.deals{margin:18px 0 6px;display:grid;gap:10px}
+.deals .dh{margin:0;font-size:13px;font-weight:700;color:#c2410c}
+.deal{display:flex;gap:12px;align-items:stretch;background:#fff7ed;border:1px solid #fdba74;border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.deal img{width:132px;min-height:100%;object-fit:cover;flex:none;background:#fed7aa}
+.deal .dt{display:flex;flex-direction:column;gap:3px;padding:10px 12px 10px 0;min-width:0}
+.deal small{font-size:12px;font-weight:700;color:#c2410c}
+.deal b{font-size:15.5px;color:var(--ink)}
+.deal .dt>span{font-size:13px;color:var(--ink-2);line-height:1.45}
+.deal em{font-style:normal;font-weight:700;font-size:14px;color:#c2410c}
+@media(max-width:480px){.deal img{width:96px}}
 .dimg{position:relative;margin:-13px -15px 10px}
 .dimg img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#e8ece9}
 .dimg figcaption{position:absolute;right:6px;bottom:5px;font-size:10px;line-height:1.3;color:#fff;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:99px;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
