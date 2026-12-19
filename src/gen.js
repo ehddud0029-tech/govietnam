@@ -6,8 +6,8 @@ const html = fs.readFileSync(src, "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 const body = scripts[scripts.length - 1][1];
 const dataPart = body.slice(body.indexOf("{") + 1, body.indexOf("/* state */"));
-const D = new Function(dataPart + "\nreturn {PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox};")();
-const {PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox} = D;
+const D = new Function(dataPart + "\nreturn {PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox,sbox};")();
+const {PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox, sbox} = D;
 const fileUrl = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
 const cred = id => { const x = PH[id]; return `사진: <a href="${fileUrl(x[0])}" target="_blank" rel="noopener">${esc(x[1])}</a> · ${x[3] ? `<a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a>` : x[2]} · Wikimedia Commons`; };
 const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
@@ -171,6 +171,7 @@ footer p{margin:4px 0}.clinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bo
 </section>
 
 <main class="wrap">
+${sbox(c.id)}
 <p class="disc">이 페이지의 마이리얼트립·트립닷컴 파트너 링크로 예약이 이루어지면 운영자가 소정의 수수료를 받아요. 예약자가 내는 금액은 같아요.</p>
 ${dealBox(DEALS.filter(x => x.c === c.id))}
 
