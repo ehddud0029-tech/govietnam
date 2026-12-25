@@ -3,6 +3,8 @@ import re, sys, shutil, pathlib, html
 OUT = pathlib.Path(sys.argv[1]); here = pathlib.Path(__file__).parent
 BASE = "https://govietnam.org"
 shutil.copy(here / "og-image.jpg", OUT / "og-image.jpg")
+for fn in ("favicon.svg", "favicon.ico", "apple-touch-icon.png"): shutil.copy(here / fn, OUT / fn)
+ICON = '<link rel="icon" href="/favicon.ico" sizes="32x32">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">'
 LOC = {"": "ko_KR", "en": "en_US", "ja": "ja_JP", "zh": "zh_CN", "zh-tw": "zh_TW"}
 def get(p, s):
     m = re.search(p, s); return m.group(1) if m else ""
@@ -20,5 +22,6 @@ for f in OUT.rglob("*.html"):
     if u: tags.append(f'<meta property="og:url" content="{u}">')
     tags += [f'<meta property="og:image" content="{BASE}/og-image.jpg">', '<meta property="og:image:width" content="1200">',
              '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">']
-    s = s.replace("</head>", "\n".join(tags) + "\n</head>", 1); f.write_text(s, encoding="utf-8"); n += 1
+    s = re.sub(r'\s*<link rel="(?:icon|apple-touch-icon)"[^>]*>', "", s)
+    s = s.replace("</head>", ICON + "\n" + "\n".join(tags) + "\n</head>", 1); f.write_text(s, encoding="utf-8"); n += 1
 print("og tags", n)
