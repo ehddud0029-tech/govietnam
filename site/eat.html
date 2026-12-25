@@ -404,10 +404,22 @@ sgn:[[26885189,"로젤랜드 스위트 호텔","Roseland Sweet Hotel",9.1,2777],
 pqc:[[25873380,"프리미어 레지던스 푸꾸옥 에메랄드 베이","Premier Residences Phu Quoc Emerald Bay",8.9,2556],[60148818,"뫼벤픽 리조트 웨이벌리 푸꾸옥","Movenpick Resort Waverly Phu Quoc",8.6,1329],[12283496,"윈덤 그랜드 푸꾸옥","Wyndham Grand Phu Quoc",8.8,1250]]};
 const POPKO=1;
 const hUrl=h=>"https://kr.trip.com/hotels/detail/?hotelId="+h[0]+"&"+TRIP;
-const PL={hs:"많이 찾는 숙소",ts:"많이 찾는 투어",rv:"후기 %s개",trip:"트립닷컴",mrt:"마이리얼트립",all:"도시별 많이 찾는 숙소",note:"숙소는 트립닷컴 인기순 상위권 중 후기가 많은 곳, 투어는 마이리얼트립에서 많이 본 상품이에요. 2026년 12월 25일 기준이며 평점·후기 수는 바뀔 수 있어요."};
+const PL={hs:"많이 찾는 숙소",ts:"많이 찾는 투어",rv:"후기 %s개",trip:"트립닷컴",mrt:"마이리얼트립",klook:"클룩",ks:"클룩 인기 상품",kt:"클룩 베트남 인기 상품",knote:"클룩 제휴 링크예요. 예약 시 운영자가 수수료를 받을 수 있어요. 평점·후기 수는 2026년 12월 25일 클룩 기준이에요.",all:"도시별 많이 찾는 숙소",note:"숙소는 트립닷컴 인기순 상위권 중 후기가 많은 곳, 투어는 마이리얼트립에서 많이 본 상품이에요. 2026년 12월 25일 기준이며 평점·후기 수는 바뀔 수 있어요."};
+const KLL="ko",KAID=150227;
+const KL={dad:[[13283,"썬월드 바나힐 티켓","Sun World Ba Na Hills Ticket",4.6,37000],[4808,"랑코 베이 & 후에 시티 일일 투어","Lang Co Bay & Hue City Full Day Tour",4.4,1800]],
+hoi:[[24274,"호이안 코코넛숲 바구니 배 탑승 체험","Coconut Forest Basket Boat Ride in Hoi An",4.7,7500],[4808,"랑코 베이 & 후에 시티 일일 투어","Lang Co Bay & Hue City Full Day Tour",4.4,1800]],
+hue:[[4808,"랑코 베이 & 후에 시티 일일 투어","Lang Co Bay & Hue City Full Day Tour",4.4,1800]],
+cxr:[[11988,"나트랑 빈원더스 입장권","VinWonders Nha Trang Ticket",4.5,7000]],
+han:[[145586,"닌빈 베스트 일일 투어 (호아루·짱안·땀꼭·항무아)","Best of Ninh Binh Day Tour",4.8,4100],[34034,"코지 베이 하롱베이 일일 크루즈","Cozy Bay Day Cruise: Ha Long Bay",4.9,6300],[35653,"하노이 탕롱 수상 인형극 관람권","Thang Long Water Puppet Show Ticket",4.5,3700]],
+hlb:[[34034,"코지 베이 하롱베이 일일 크루즈","Cozy Bay Day Cruise: Ha Long Bay",4.9,6300]],
+sgn:[[29887,"메콩 델타 당일 투어 (럭셔리 리무진 옵션)","Mekong Delta Day Tour with Luxury Limousine",4.9,9900],[1471,"구찌 터널 반일 투어","Cu Chi Tunnels Half Day Tour",4.8,8200]],
+pqc:[[20750,"썬월드 혼똠 티켓","Sun World Hon Thom Ticket",4.6,7300],[11989,"빈원더스 푸꾸옥 입장권","VinWonders Phu Quoc Ticket",4.5,5800]]};
+const klUrl=k=>"https://www.klook.com/"+KLL+"/activity/"+k[0]+"/?aid="+KAID;
+const klMeta=k=>"★ "+k[3].toFixed(1)+"/5 · "+PL.rv.replace("%s",k[4].toLocaleString()+"+")+" · "+PL.klook;
+const klBox=ids=>{const seen=new Set(),L=[];for(const r of [0,1,2])ids.map(c=>[c,(KL[c]||[])[r]]).filter(x=>x[1]).sort((x,y)=>y[1][4]-x[1][4]).forEach(([c,k])=>{if(!seen.has(k[0])&&L.length<6){seen.add(k[0]);L.push([c,k])}});if(!L.length)return "";return `<!--klook--><div class="pop klb"><span class="adl">광고</span><h3>${PL.kt}</h3><div class="popg">${L.map(([c,k])=>popCard(CITY[c].n,klUrl(k),POPKO?k[1]:k[2],klMeta(k))).join("")}</div><p class="popn">${PL.knote}</p></div>`};
 const hMeta=h=>"★ "+h[3].toFixed(1)+"/10 · "+PL.rv.replace("%s",h[4].toLocaleString())+" · "+PL.trip;
 const popCard=(i,href,name,meta)=>`<a class="popc" href="${href}" target="_blank" rel="sponsored nofollow noopener"><i>${i}</i><span><b>${name} ↗</b><small>${meta}</small></span></a>`;
-const popBox=(cid,nm)=>{const H=POPH[cid]||[],T=(POPT[cid]||[]).map(k=>P[k]).filter(Boolean);if(!H.length&&!T.length)return "";return `<!--pop--><div class="pop"><span class="adl">광고</span>${H.length?`<h3>${nm} · ${PL.hs}</h3><div class="popl">${H.map((h,i)=>popCard(i+1,hUrl(h),POPKO?h[1]:h[2],hMeta(h))).join("")}</div>`:""}${T.length?`<h3>${nm} · ${PL.ts}</h3><div class="popl">${T.map((p,i)=>popCard(i+1,p[0],p[1],"★ "+p[2].toFixed(1)+" · "+PL.rv.replace("%s",p[3].toLocaleString())+" · "+PL.mrt)).join("")}</div>`:""}<p class="popn">${PL.note}</p></div>`};
+const popBox=(cid,nm)=>{const H=POPH[cid]||[],T=(POPT[cid]||[]).map(k=>P[k]).filter(Boolean),K=KL[cid]||[];if(!H.length&&!T.length&&!K.length)return "";return `<!--pop--><div class="pop"><span class="adl">광고</span>${H.length?`<h3>${nm} · ${PL.hs}</h3><div class="popl">${H.map((h,i)=>popCard(i+1,hUrl(h),POPKO?h[1]:h[2],hMeta(h))).join("")}</div>`:""}${T.length?`<h3>${nm} · ${PL.ts}</h3><div class="popl">${T.map((p,i)=>popCard(i+1,p[0],p[1],"★ "+p[2].toFixed(1)+" · "+PL.rv.replace("%s",p[3].toLocaleString())+" · "+PL.mrt)).join("")}</div>`:""}${K.length?`<h3>${nm} · ${PL.ks}</h3><div class="popl">${K.map((k,i)=>popCard(i+1,klUrl(k),POPKO?k[1]:k[2],klMeta(k))).join("")}</div>`:""}<p class="popn">${PL.note}${K.length?" "+PL.knote:""}</p></div>`};
 /* limited-time MRT deals (checked 2026-12-19); hidden automatically after end */
 const TCID={dad:1356,hoi:1775,hue:1776,cxr:1777,dli:5204,han:286,hlb:1390,sgn:301,pqc:5649};
 const TBOX="Allianceid=11318805&SID=338752065&trip_sub1=goviet_box";
@@ -723,6 +735,7 @@ function home(){
  <div class="hplans">${PLANS.filter(x=>reg==="all"||({cen:"central",ntd:"south",nor:"north",sou:"south",ntb:"south",mui:"south",pqd:"south"})[x.id]===reg).map(x=>`<a class="hpl" href="plans#${x.id}"><b>${x.n}</b><span>${x.sub}</span><small>${x.days.length}일 코스 →</small></a>`).join("")}</div>
  <div class="sechead"><div><h2>${PL.all}</h2><p>트립닷컴 인기순 상위권 중 후기가 많은 곳이에요.</p></div><a class="btn" href="#book">예약 모음 →</a></div>
  <div class="popg">${cs.map(c=>{const h=(POPH[c.id]||[])[0];return h?popCard(c.n,hUrl(h),POPKO?h[1]:h[2],hMeta(h)):""}).join("")}</div><p class="note">광고 · 트립닷컴 제휴 링크예요. 예약 시 운영자가 수수료를 받을 수 있어요.</p>
+ ${klBox(cs.map(c=>c.id))}
  <div class="sechead"><div><h2>출국 전 필독</h2><p>2026년에 바뀐 규정부터 확인하세요.</p></div><a class="btn" href="checklist">준비물 체크리스트 →</a></div>
  <div class="must">${MUST.map(m=>`<div class="mc${m.w?' warn':''}">${m.k?`<span class="k">${m.k}</span>`:""}<b>${m.t}</b><span>${m.d}</span></div>`).join("")}</div>
  <div class="sechead"><div><h2>환율 계산기</h2><p>기준 환율은 직접 고칠 수 있고, 이 브라우저에 저장돼요.</p></div></div>
@@ -790,8 +803,9 @@ function book(){
  return `<div class="sechead"><div><h2>예약하기</h2><p>항공·숙소·픽업·투어를 한곳에서. 가격과 취소 규정을 꼭 비교하세요.</p></div></div>
  ${sbox("dad")}
  ${mbox("booking")}
- <p class="disc">이 페이지의 마이리얼트립·트립닷컴 파트너 링크로 예약이 이루어지면 운영자가 소정의 수수료를 받아요. 예약자가 내는 금액은 같아요.</p>
+ <p class="disc">이 페이지의 마이리얼트립·트립닷컴·클룩 파트너 링크로 예약이 이루어지면 운영자가 소정의 수수료를 받아요. 예약자가 내는 금액은 같아요.</p>
  <div class="box" style="margin-top:14px"><h3>${PL.all}</h3><div class="popg">${CITIES.map(c=>{const h=(POPH[c.id]||[])[0];return h?popCard(c.n,hUrl(h),POPKO?h[1]:h[2],hMeta(h)):""}).join("")}</div></div>
+ <div style="margin-top:14px">${klBox(CITIES.map(c=>c.id))}</div>
  <div class="bk">${BOOK.map(b=>`<div class="bkc"><b>${b[0]}</b><p>${b[1]}</p><a class="btn primary" href="${AFF[b[2]]}" target="_blank" rel="sponsored nofollow noopener">${b[3]} ↗</a></div>`).join("")}</div>
  <div class="box" style="margin-top:14px"><h3>예약 전에 읽어 볼 가이드</h3><div class="chips"><a class="chip" style="text-decoration:none;color:var(--ink)" href="stay">숙소 지역 고르기</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="arrival">공항 도착·픽업·eSIM</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="massage">마사지 고르는 법</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="budget">예산 계산기</a></div></div>
  <div class="box" style="margin-top:14px"><h3>도시별 투어 바로가기</h3><div class="chips">${CITIES.map(c=>`<a class="chip" style="text-decoration:none;color:var(--ink)" href="${MRT[c.id]}" target="_blank" rel="sponsored nofollow noopener">${c.n} 투어 ↗</a>`).join("")}</div></div>

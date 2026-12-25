@@ -66,6 +66,7 @@ def overrides(name, s, L, c):
         s = rep(s, 'trip_sub1=goviet_box"', f'trip_sub1={c["sub"]}_box{c["loc"]}"')
         s = rep(s, 'const MRTB=926;', 'const MRTB=0;')
         s = rep(s, 'const POPKO=1;', 'const POPKO=0;')
+        s = rep(s, 'const KLL="ko"', 'const KLL="' + {"en":"en-US","ja":"ja","zh":"zh-CN","zh-tw":"zh-TW"}[L] + '"')
         s = re.sub(r'\[(\d+),"[^"]*","([^"]*)",', r'[\1,"\2","\2",', s)
         s = re.sub(r'const DEALS=\[.*?\n\];', 'const DEALS=[];', s, count=1, flags=re.S)
         s = rep(s, "/* state */", "/* state */\nconst MONTHS=" + c["months"] + ";")

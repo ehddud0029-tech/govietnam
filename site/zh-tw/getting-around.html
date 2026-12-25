@@ -358,10 +358,22 @@ sgn:[[26885189,"Roseland Sweet Hotel","Roseland Sweet Hotel",9.1,2777],[758766,"
 pqc:[[25873380,"Premier Residences Phu Quoc Emerald Bay","Premier Residences Phu Quoc Emerald Bay",8.9,2556],[60148818,"Movenpick Resort Waverly Phu Quoc","Movenpick Resort Waverly Phu Quoc",8.6,1329],[12283496,"Wyndham Grand Phu Quoc","Wyndham Grand Phu Quoc",8.8,1250]]};
 const POPKO=0;
 const hUrl=h=>"https://hk.trip.com/hotels/detail/?hotelId="+h[0]+"&"+TRIP;
-const PL={hs:"熱門酒店",ts:"熱門行程",rv:"%s條點評",trip:"Trip.com",mrt:"MyRealTrip",all:"各城市熱門酒店",note:"酒店為Trip.com人氣排名靠前且點評較多的選擇。資訊截至2026年12月25日，評分和點評數可能變化。"};
+const PL={hs:"熱門酒店",ts:"熱門行程",rv:"%s條點評",trip:"Trip.com",mrt:"MyRealTrip",klook:"Klook",ks:"Klook 熱門商品",kt:"Klook 越南熱門商品",knote:"這些是 Klook 聯盟連結，透過連結預訂時網站運營者可能獲得佣金。評分和評價數為 2026 年 12 月 25 日 Klook 資料。",all:"各城市熱門酒店",note:"酒店為Trip.com人氣排名靠前且點評較多的選擇。資訊截至2026年12月25日，評分和點評數可能變化。"};
+const KLL="zh-TW",KAID=150227;
+const KL={dad:[[13283,"Sun World Ba Na Hills Ticket","Sun World Ba Na Hills Ticket",4.6,37000],[4808,"Lang Co Bay & Hue City Full Day Tour","Lang Co Bay & Hue City Full Day Tour",4.4,1800]],
+hoi:[[24274,"Coconut Forest Basket Boat Ride in Hoi An","Coconut Forest Basket Boat Ride in Hoi An",4.7,7500],[4808,"Lang Co Bay & Hue City Full Day Tour","Lang Co Bay & Hue City Full Day Tour",4.4,1800]],
+hue:[[4808,"Lang Co Bay & Hue City Full Day Tour","Lang Co Bay & Hue City Full Day Tour",4.4,1800]],
+cxr:[[11988,"VinWonders Nha Trang Ticket","VinWonders Nha Trang Ticket",4.5,7000]],
+han:[[145586,"Best of Ninh Binh Day Tour","Best of Ninh Binh Day Tour",4.8,4100],[34034,"Cozy Bay Day Cruise: Ha Long Bay","Cozy Bay Day Cruise: Ha Long Bay",4.9,6300],[35653,"Thang Long Water Puppet Show Ticket","Thang Long Water Puppet Show Ticket",4.5,3700]],
+hlb:[[34034,"Cozy Bay Day Cruise: Ha Long Bay","Cozy Bay Day Cruise: Ha Long Bay",4.9,6300]],
+sgn:[[29887,"Mekong Delta Day Tour with Luxury Limousine","Mekong Delta Day Tour with Luxury Limousine",4.9,9900],[1471,"Cu Chi Tunnels Half Day Tour","Cu Chi Tunnels Half Day Tour",4.8,8200]],
+pqc:[[20750,"Sun World Hon Thom Ticket","Sun World Hon Thom Ticket",4.6,7300],[11989,"VinWonders Phu Quoc Ticket","VinWonders Phu Quoc Ticket",4.5,5800]]};
+const klUrl=k=>"https://www.klook.com/"+KLL+"/activity/"+k[0]+"/?aid="+KAID;
+const klMeta=k=>"★ "+k[3].toFixed(1)+"/5 · "+PL.rv.replace("%s",k[4].toLocaleString()+"+")+" · "+PL.klook;
+const klBox=ids=>{const seen=new Set(),L=[];for(const r of [0,1,2])ids.map(c=>[c,(KL[c]||[])[r]]).filter(x=>x[1]).sort((x,y)=>y[1][4]-x[1][4]).forEach(([c,k])=>{if(!seen.has(k[0])&&L.length<6){seen.add(k[0]);L.push([c,k])}});if(!L.length)return "";return `<!--klook--><div class="pop klb"><span class="adl">廣告</span><h3>${PL.kt}</h3><div class="popg">${L.map(([c,k])=>popCard(CITY[c].n,klUrl(k),POPKO?k[1]:k[2],klMeta(k))).join("")}</div><p class="popn">${PL.knote}</p></div>`};
 const hMeta=h=>"★ "+h[3].toFixed(1)+"/10 · "+PL.rv.replace("%s",h[4].toLocaleString())+" · "+PL.trip;
 const popCard=(i,href,name,meta)=>`<a class="popc" href="${href}" target="_blank" rel="sponsored nofollow noopener"><i>${i}</i><span><b>${name} ↗</b><small>${meta}</small></span></a>`;
-const popBox=(cid,nm)=>{const H=POPH[cid]||[],T=(POPT[cid]||[]).map(k=>P[k]).filter(Boolean);if(!H.length&&!T.length)return "";return `<!--pop--><div class="pop"><span class="adl">廣告</span>${H.length?`<h3>${nm} · ${PL.hs}</h3><div class="popl">${H.map((h,i)=>popCard(i+1,hUrl(h),POPKO?h[1]:h[2],hMeta(h))).join("")}</div>`:""}${T.length?`<h3>${nm} · ${PL.ts}</h3><div class="popl">${T.map((p,i)=>popCard(i+1,p[0],p[1],"★ "+p[2].toFixed(1)+" · "+PL.rv.replace("%s",p[3].toLocaleString())+" · "+PL.mrt)).join("")}</div>`:""}<p class="popn">${PL.note}</p></div>`};
+const popBox=(cid,nm)=>{const H=POPH[cid]||[],T=(POPT[cid]||[]).map(k=>P[k]).filter(Boolean),K=KL[cid]||[];if(!H.length&&!T.length&&!K.length)return "";return `<!--pop--><div class="pop"><span class="adl">廣告</span>${H.length?`<h3>${nm} · ${PL.hs}</h3><div class="popl">${H.map((h,i)=>popCard(i+1,hUrl(h),POPKO?h[1]:h[2],hMeta(h))).join("")}</div>`:""}${T.length?`<h3>${nm} · ${PL.ts}</h3><div class="popl">${T.map((p,i)=>popCard(i+1,p[0],p[1],"★ "+p[2].toFixed(1)+" · "+PL.rv.replace("%s",p[3].toLocaleString())+" · "+PL.mrt)).join("")}</div>`:""}${K.length?`<h3>${nm} · ${PL.ks}</h3><div class="popl">${K.map((k,i)=>popCard(i+1,klUrl(k),POPKO?k[1]:k[2],klMeta(k))).join("")}</div>`:""}<p class="popn">${PL.note}${K.length?" "+PL.knote:""}</p></div>`};
 /* limited-time MRT deals (checked 2026-12-19); hidden automatically after end */
 const TCID={dad:1356,hoi:1775,hue:1776,cxr:1777,dli:5204,han:286,hlb:1390,sgn:301,pqc:5649};
 const TBOX="Allianceid=11318805&SID=338752065&trip_sub1=goviet_tw_box&locale=zh-HK&curr=TWD";
@@ -674,6 +686,7 @@ function home(){
  <div class="hplans">${PLANS.filter(x=>reg==="all"||({cen:"central",ntd:"south",nor:"north",sou:"south",ntb:"south",mui:"south",pqd:"south"})[x.id]===reg).map(x=>`<a class="hpl" href="plans#${x.id}"><b>${x.n}</b><span>${x.sub}</span><small>${x.days.length}天路線 →</small></a>`).join("")}</div>
  <div class="sechead"><div><h2>${PL.all}</h2><p>Trip.com人氣靠前且點評較多的酒店。</p></div><a class="btn" href="#book">預訂彙總 →</a></div>
  <div class="popg">${cs.map(c=>{const h=(POPH[c.id]||[])[0];return h?popCard(c.n,hUrl(h),POPKO?h[1]:h[2],hMeta(h)):""}).join("")}</div><p class="note">廣告 · Trip.com推廣連結。預訂時運營者可能獲得佣金。</p>
+ ${klBox(cs.map(c=>c.id))}
  <div class="sechead"><div><h2>出發前必讀</h2><p>先看2026年有變化的規定。</p></div><a class="btn" href="checklist">行李清單 →</a></div>
  <div class="must">${MUST.map(m=>`<div class="mc${m.w?' warn':''}">${m.k?`<span class="k">${m.k}</span>`:""}<b>${m.t}</b><span>${m.d}</span></div>`).join("")}</div>
  <div class="sechead"><div><h2>匯率換算</h2><p>基準匯率可以自己修改,會儲存在此瀏覽器中。</p></div></div>
@@ -741,8 +754,9 @@ function book(){
  return `<div class="sechead"><div><h2>預訂</h2><p>機票、住宿、接送、行程一站搞定,務必比較價格和取消規則。</p></div></div>
  ${sbox("dad")}
  ${mbox("booking")}
- <p class="disc">透過本頁Trip.com合作連結預訂時,運營者可能獲得少量佣金,您支付的價格不變。</p>
+ <p class="disc">透過本頁的 Myrealtrip、Trip.com、Klook 合作連結預訂時，運營者會獲得少量佣金，您支付的價格不變。</p>
  <div class="box" style="margin-top:14px"><h3>${PL.all}</h3><div class="popg">${CITIES.map(c=>{const h=(POPH[c.id]||[])[0];return h?popCard(c.n,hUrl(h),POPKO?h[1]:h[2],hMeta(h)):""}).join("")}</div></div>
+ <div style="margin-top:14px">${klBox(CITIES.map(c=>c.id))}</div>
  <div class="bk">${BOOK.map(b=>`<div class="bkc"><b>${b[0]}</b><p>${b[1]}</p><a class="btn primary" href="${AFF[b[2]]}" target="_blank" rel="sponsored nofollow noopener">${b[3]} ↗</a></div>`).join("")}</div>
  <div class="box" style="margin-top:14px"><h3>預訂前推薦閱讀</h3><div class="chips"><a class="chip" style="text-decoration:none;color:var(--ink)" href="stay">選擇住宿區域</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="arrival">抵達機場 · 接送 · eSIM</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="massage">如何挑選按摩</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="budget">預算計算器</a></div></div>
  <div class="box" style="margin-top:14px"><h3>各城市行程入口</h3><div class="chips">${CITIES.map(c=>`<a class="chip" style="text-decoration:none;color:var(--ink)" href="${MRT[c.id]}" target="_blank" rel="sponsored nofollow noopener">${c.n}行程 ↗</a>`).join("")}</div></div>

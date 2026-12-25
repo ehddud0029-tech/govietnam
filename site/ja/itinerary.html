@@ -358,10 +358,22 @@ sgn:[[26885189,"Roseland Sweet Hotel","Roseland Sweet Hotel",9.1,2777],[758766,"
 pqc:[[25873380,"Premier Residences Phu Quoc Emerald Bay","Premier Residences Phu Quoc Emerald Bay",8.9,2556],[60148818,"Movenpick Resort Waverly Phu Quoc","Movenpick Resort Waverly Phu Quoc",8.6,1329],[12283496,"Wyndham Grand Phu Quoc","Wyndham Grand Phu Quoc",8.8,1250]]};
 const POPKO=0;
 const hUrl=h=>"https://jp.trip.com/hotels/detail/?hotelId="+h[0]+"&"+TRIP;
-const PL={hs:"人気ホテル",ts:"人気ツアー",rv:"口コミ%s件",trip:"Trip.com",mrt:"MyRealTrip",all:"都市別の人気ホテル",note:"ホテルはTrip.comの人気順上位のうち口コミが多い施設です。2026年12月25日時点の情報で、評価・口コミ数は変わる場合があります。"};
+const PL={hs:"人気ホテル",ts:"人気ツアー",rv:"口コミ%s件",trip:"Trip.com",mrt:"MyRealTrip",klook:"Klook",ks:"Klookの人気商品",kt:"Klookで人気のベトナム商品",knote:"Klookのアフィリエイトリンクです。予約されると運営者が手数料を受け取る場合があります。評価・口コミ数は2026年12月25日時点のKlookの情報です。",all:"都市別の人気ホテル",note:"ホテルはTrip.comの人気順上位のうち口コミが多い施設です。2026年12月25日時点の情報で、評価・口コミ数は変わる場合があります。"};
+const KLL="ja",KAID=150227;
+const KL={dad:[[13283,"Sun World Ba Na Hills Ticket","Sun World Ba Na Hills Ticket",4.6,37000],[4808,"Lang Co Bay & Hue City Full Day Tour","Lang Co Bay & Hue City Full Day Tour",4.4,1800]],
+hoi:[[24274,"Coconut Forest Basket Boat Ride in Hoi An","Coconut Forest Basket Boat Ride in Hoi An",4.7,7500],[4808,"Lang Co Bay & Hue City Full Day Tour","Lang Co Bay & Hue City Full Day Tour",4.4,1800]],
+hue:[[4808,"Lang Co Bay & Hue City Full Day Tour","Lang Co Bay & Hue City Full Day Tour",4.4,1800]],
+cxr:[[11988,"VinWonders Nha Trang Ticket","VinWonders Nha Trang Ticket",4.5,7000]],
+han:[[145586,"Best of Ninh Binh Day Tour","Best of Ninh Binh Day Tour",4.8,4100],[34034,"Cozy Bay Day Cruise: Ha Long Bay","Cozy Bay Day Cruise: Ha Long Bay",4.9,6300],[35653,"Thang Long Water Puppet Show Ticket","Thang Long Water Puppet Show Ticket",4.5,3700]],
+hlb:[[34034,"Cozy Bay Day Cruise: Ha Long Bay","Cozy Bay Day Cruise: Ha Long Bay",4.9,6300]],
+sgn:[[29887,"Mekong Delta Day Tour with Luxury Limousine","Mekong Delta Day Tour with Luxury Limousine",4.9,9900],[1471,"Cu Chi Tunnels Half Day Tour","Cu Chi Tunnels Half Day Tour",4.8,8200]],
+pqc:[[20750,"Sun World Hon Thom Ticket","Sun World Hon Thom Ticket",4.6,7300],[11989,"VinWonders Phu Quoc Ticket","VinWonders Phu Quoc Ticket",4.5,5800]]};
+const klUrl=k=>"https://www.klook.com/"+KLL+"/activity/"+k[0]+"/?aid="+KAID;
+const klMeta=k=>"★ "+k[3].toFixed(1)+"/5 · "+PL.rv.replace("%s",k[4].toLocaleString()+"+")+" · "+PL.klook;
+const klBox=ids=>{const seen=new Set(),L=[];for(const r of [0,1,2])ids.map(c=>[c,(KL[c]||[])[r]]).filter(x=>x[1]).sort((x,y)=>y[1][4]-x[1][4]).forEach(([c,k])=>{if(!seen.has(k[0])&&L.length<6){seen.add(k[0]);L.push([c,k])}});if(!L.length)return "";return `<!--klook--><div class="pop klb"><span class="adl">広告</span><h3>${PL.kt}</h3><div class="popg">${L.map(([c,k])=>popCard(CITY[c].n,klUrl(k),POPKO?k[1]:k[2],klMeta(k))).join("")}</div><p class="popn">${PL.knote}</p></div>`};
 const hMeta=h=>"★ "+h[3].toFixed(1)+"/10 · "+PL.rv.replace("%s",h[4].toLocaleString())+" · "+PL.trip;
 const popCard=(i,href,name,meta)=>`<a class="popc" href="${href}" target="_blank" rel="sponsored nofollow noopener"><i>${i}</i><span><b>${name} ↗</b><small>${meta}</small></span></a>`;
-const popBox=(cid,nm)=>{const H=POPH[cid]||[],T=(POPT[cid]||[]).map(k=>P[k]).filter(Boolean);if(!H.length&&!T.length)return "";return `<!--pop--><div class="pop"><span class="adl">広告</span>${H.length?`<h3>${nm} · ${PL.hs}</h3><div class="popl">${H.map((h,i)=>popCard(i+1,hUrl(h),POPKO?h[1]:h[2],hMeta(h))).join("")}</div>`:""}${T.length?`<h3>${nm} · ${PL.ts}</h3><div class="popl">${T.map((p,i)=>popCard(i+1,p[0],p[1],"★ "+p[2].toFixed(1)+" · "+PL.rv.replace("%s",p[3].toLocaleString())+" · "+PL.mrt)).join("")}</div>`:""}<p class="popn">${PL.note}</p></div>`};
+const popBox=(cid,nm)=>{const H=POPH[cid]||[],T=(POPT[cid]||[]).map(k=>P[k]).filter(Boolean),K=KL[cid]||[];if(!H.length&&!T.length&&!K.length)return "";return `<!--pop--><div class="pop"><span class="adl">広告</span>${H.length?`<h3>${nm} · ${PL.hs}</h3><div class="popl">${H.map((h,i)=>popCard(i+1,hUrl(h),POPKO?h[1]:h[2],hMeta(h))).join("")}</div>`:""}${T.length?`<h3>${nm} · ${PL.ts}</h3><div class="popl">${T.map((p,i)=>popCard(i+1,p[0],p[1],"★ "+p[2].toFixed(1)+" · "+PL.rv.replace("%s",p[3].toLocaleString())+" · "+PL.mrt)).join("")}</div>`:""}${K.length?`<h3>${nm} · ${PL.ks}</h3><div class="popl">${K.map((k,i)=>popCard(i+1,klUrl(k),POPKO?k[1]:k[2],klMeta(k))).join("")}</div>`:""}<p class="popn">${PL.note}${K.length?" "+PL.knote:""}</p></div>`};
 /* limited-time MRT deals (checked 2026-12-19); hidden automatically after end */
 const TCID={dad:1356,hoi:1775,hue:1776,cxr:1777,dli:5204,han:286,hlb:1390,sgn:301,pqc:5649};
 const TBOX="Allianceid=11318805&SID=338752065&trip_sub1=goviet_ja_box&locale=ja-JP&curr=JPY";
@@ -674,6 +686,7 @@ function home(){
  <div class="hplans">${PLANS.filter(x=>reg==="all"||({cen:"central",ntd:"south",nor:"north",sou:"south",ntb:"south",mui:"south",pqd:"south"})[x.id]===reg).map(x=>`<a class="hpl" href="plans#${x.id}"><b>${x.n}</b><span>${x.sub}</span><small>${x.days.length}日間コース →</small></a>`).join("")}</div>
  <div class="sechead"><div><h2>${PL.all}</h2><p>Trip.comの人気上位のうち口コミが多い施設です。</p></div><a class="btn" href="#book">予約まとめ →</a></div>
  <div class="popg">${cs.map(c=>{const h=(POPH[c.id]||[])[0];return h?popCard(c.n,hUrl(h),POPKO?h[1]:h[2],hMeta(h)):""}).join("")}</div><p class="note">広告 · Trip.comのアフィリエイトリンクです。予約時に運営者が手数料を受け取る場合があります。</p>
+ ${klBox(cs.map(c=>c.id))}
  <div class="sechead"><div><h2>出発前に必読</h2><p>2026年に変わったルールから確認しましょう。</p></div><a class="btn" href="checklist">持ち物チェックリスト→</a></div>
  <div class="must">${MUST.map(m=>`<div class="mc${m.w?' warn':''}">${m.k?`<span class="k">${m.k}</span>`:""}<b>${m.t}</b><span>${m.d}</span></div>`).join("")}</div>
  <div class="sechead"><div><h2>両替計算機</h2><p>基準レートは自分で変更でき、このブラウザに保存されます。</p></div></div>
@@ -741,8 +754,9 @@ function book(){
  return `<div class="sechead"><div><h2>予約する</h2><p>航空券・宿・送迎・ツアーを一か所で。料金とキャンセル規定を必ず比較しましょう。</p></div></div>
  ${sbox("dad")}
  ${mbox("booking")}
- <p class="disc">このページのTrip.comパートナーリンクから予約が成立すると、運営者が所定の手数料を受け取ります。予約者の支払額は変わりません。</p>
+ <p class="disc">このページのMyrealtrip・Trip.com・Klookのパートナーリンクから予約されると、運営者が少額の手数料を受け取ります。お支払い金額は変わりません。</p>
  <div class="box" style="margin-top:14px"><h3>${PL.all}</h3><div class="popg">${CITIES.map(c=>{const h=(POPH[c.id]||[])[0];return h?popCard(c.n,hUrl(h),POPKO?h[1]:h[2],hMeta(h)):""}).join("")}</div></div>
+ <div style="margin-top:14px">${klBox(CITIES.map(c=>c.id))}</div>
  <div class="bk">${BOOK.map(b=>`<div class="bkc"><b>${b[0]}</b><p>${b[1]}</p><a class="btn primary" href="${AFF[b[2]]}" target="_blank" rel="sponsored nofollow noopener">${b[3]} ↗</a></div>`).join("")}</div>
  <div class="box" style="margin-top:14px"><h3>予約前に読みたいガイド</h3><div class="chips"><a class="chip" style="text-decoration:none;color:var(--ink)" href="stay">宿泊エリアの選び方</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="arrival">空港到着・送迎・eSIM</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="massage">マッサージの選び方</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="budget">予算計算機</a></div></div>
  <div class="box" style="margin-top:14px"><h3>都市別ツアー</h3><div class="chips">${CITIES.map(c=>`<a class="chip" style="text-decoration:none;color:var(--ink)" href="${MRT[c.id]}" target="_blank" rel="sponsored nofollow noopener">${c.n}のツアー ↗</a>`).join("")}</div></div>
