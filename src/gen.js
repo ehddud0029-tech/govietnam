@@ -6,15 +6,15 @@ const html = fs.readFileSync(src, "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 const body = scripts[scripts.length - 1][1];
 const dataPart = body.slice(body.indexOf("{") + 1, body.indexOf("/* state */"));
-const D = new Function(dataPart + "\nreturn {PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox,sbox,mbox,popBox};")();
-const {PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox, sbox, mbox, popBox} = D;
+const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox,sbox,mbox,popBox};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox, sbox, mbox, popBox} = D;
 const fileUrl = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
 const cred = id => { const x = PH[id]; return `사진: <a href="${fileUrl(x[0])}" target="_blank" rel="noopener">${esc(x[1])}</a> · ${x[3] ? `<a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a>` : x[2]} · Wikimedia Commons`; };
 const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SPONS = 'target="_blank" rel="sponsored nofollow noopener"';
 
-const PLAN_OF = {dad:"cen", hoi:"cen", hue:"cen", cxr:"ntd", dli:"ntd", han:"nor", hlb:"nor", sgn:"sou", pqc:"sou"};
+const PLAN_OF = {dad:"cen", hoi:"cen", hue:"cen", cxr:"ntd", dli:"ntd", han:"nor", hlb:"nor", sgn:"sou", pqc:"pqd"};
 const NEAR = {dad:["hoi","hue"], hoi:["dad","hue"], hue:["dad","hoi"], cxr:["dli","sgn"], dli:["cxr","sgn"], han:["hlb"], hlb:["han"], sgn:["pqc","cxr"], pqc:["sgn"]};
 const FOOD_KEY = {dad:["다낭","중부","전국"], hoi:["호이안","중부","전국"], hue:["후에","중부","전국"], cxr:["나트랑","남부","전국"], dli:["달랏","남부","전국"], han:["하노이","전국"], hlb:["하노이","전국"], sgn:["호치민","남부","전국"], pqc:["남부","전국"]};
 const INTER = [["다낭 → 호이안","차·Grab","약 45분","저녁 방문 후 돌아오는 일정이 일반적",["dad","hoi"]],["다낭 → 후에","차·기차","약 2~2.5시간","기차로 가면 하이반 고개 해안 풍경",["dad","hue"]],["나트랑 → 달랏","차·버스","약 3~4시간","산길 굽이가 많아요. 멀미 주의",["cxr","dli"]],["하노이 → 하롱베이","리무진 버스·투어 차량","약 2.5~3시간","크루즈 상품에 왕복 차량이 포함된 경우가 많아요",["han","hlb"]],["하노이 → 닌빈","차·투어","약 2시간","당일치기 가능",["han"]],["하노이 → 사파","슬리핑버스·리무진","약 5~6시간","야간 기차(라오까이 경유)도 있어요",["han"]],["호치민 → 꾸찌","차·투어","약 1.5~2시간","오전 반일 투어",["sgn"]],["하노이 ↔ 호치민","국내선","약 2시간","베트남항공·비엣젯·뱀부항공",["han","sgn"]]];
@@ -193,7 +193,7 @@ ${c.id === "han" ? "" : ""}
 </section>
 
 ${plan ? `<section class="s" id="plan"><h2>추천 일정: ${plan.n}</h2><p class="lead">${plan.sub}</p>
-${plan.days.map((d, i) => `<div class="day"><h3><span>${i + 1}일차</span>${d[0]}</h3><ul>${d[1].map(s => `<li><em>${s[0]}</em><div>${s[1] ? `<b>${SP[s[1]].n}</b> — ` : ""}${s[2]}</div></li>`).join("")}</ul></div>`).join("")}
+${plan.days.map((d, i) => `<div class="day"><h3><span>${i + 1}일차</span>${d[0]}</h3><ul>${d[1].map(s => { const pr = (s[3] && P[s[3]]) || (s[1] && PROD[s[1]]); return `<li><em>${s[0]}</em><div>${s[1] ? `<b>${SP[s[1]].n}</b> — ` : ""}${s[2]}${pr ? ` <a href="${pr[0]}" ${SPONS} style="font-size:13.5px;font-weight:600">투어 보기 ↗</a>` : ""}</div></li>`; }).join("")}</ul></div>`).join("")}
 </section>` : ""}
 
 <section class="s" id="move"><h2>${c.n} 교통</h2>

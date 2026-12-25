@@ -152,12 +152,12 @@ PAGES["stay.html"] = shell({
 
 /* ---------- 추천 일정 (A) ---------- */
 PAGES["plans.html"] = shell({
-  file: "plans.html", h1: "베트남 추천 일정 4가지",
+  file: "plans.html", h1: "베트남 추천 일정 7가지",
   title: "베트남 여행 코스 추천 · 다낭·호이안 3박4일, 나트랑·달랏, 하노이·하롱베이, 호치민 | go.viet",
   desc: "다낭·호이안 3박 4일, 나트랑·달랏 4박 5일, 하노이·하롱베이·닌빈 4박 5일, 호치민·메콩 3박 4일 일정을 시간대별로 정리했어요.",
-  lead: "처음 가는 사람이 가장 많이 고르는 코스 4가지예요. 명소 이름을 누르면 도시 가이드로, 투어 버튼을 누르면 그 명소에 가는 상품으로 연결돼요.",
+  lead: "처음 가는 사람이 많이 고르는 코스 7가지예요. 명소 이름을 누르면 도시 가이드로, 투어 버튼을 누르면 그 명소에 가는 상품으로 연결돼요.",
   body: PLANS.map(p => sec(p.id, p.n, p.sub, p.days.map((d, i) => `<div class="day"><h3><span>${i + 1}일차</span>${d[0]}</h3><ul>${d[1].map(s => {
-      const sp = s[1] && SP[s[1]]; const pr = sp && PROD[sp.id];
+      const sp = s[1] && SP[s[1]]; const pr = (s[3] && P[s[3]]) || (sp && PROD[sp.id]);
       return `<li><em>${s[0]}</em><div>${sp ? `<b><a href="${PAGE[sp.c]}#spots" style="color:inherit">${sp.n}</a></b> — ` : ""}${s[2]}${pr ? ` <a href="${pr[0]}" ${SPONS} style="font-size:13.5px;font-weight:600">투어 보기 ↗</a>` : sp ? ` <a href="${tripKw(EN[sp.id])}" ${SPONS} style="font-size:13.5px;font-weight:600">상품 보기 ↗</a>` : ""}</div></li>`;
     }).join("")}</ul></div>`).join(""))).join("")
 });

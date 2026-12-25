@@ -503,13 +503,13 @@ const FOOD=[
 const PLANS=[
  {id:"cen",n:"Da Nang & Hoi An, 4 days / 3 nights",sub:"First Vietnam trip · families · traveling with parents",days:[
   ["Arrive in Da Nang · city",[["Afternoon","pinkch","See the Pink Church, then walk to Han Market."],["Afternoon","hanmkt","Browse coffee and souvenirs. Change money at banks or licensed exchanges."],["Evening","dragon","On weekends, catch the 9 pm fire show."]]],
-  ["Ba Na Hills day",[["Morning","banahill","Arrive for opening time to beat the crowds."],["Evening",null,"Dinner at a seafood restaurant near My Khe Beach."]]],
-  ["Marble Mountains → Hoi An",[["Morning","marble","Stop on the way to Hoi An."],["Afternoon","basket","Basket boats in the Cam Thanh coconut forest."],["Evening","hoiold","Stroll the Ancient Town as the lanterns come on."],["Evening","wishboat","Float a wish lantern on the river."]]],
+  ["Ba Na Hills day",[["Morning","banahill","Arrive for opening time to beat the crowds.","banaQR"],["Evening",null,"Dinner at a seafood restaurant near My Khe Beach."]]],
+  ["Marble Mountains → Hoi An",[["Morning","marble","Stop here on the way to Hoi An. Some tours bundle the Marble Mountains with a cooking class.","hoiEco"],["Afternoon","basket","Basket boats in the Cam Thanh coconut forest."],["Evening","hoiold","Stroll the Ancient Town as the lanterns come on."],["Evening","wishboat","Float a wish lantern on the river."]]],
   ["Son Tra Peninsula · departure",[["Morning","linhung","Coastal drive and the Lady Buddha."],["Afternoon","mykhe","Check out, relax at a beach café, then head to the airport."]]]
  ]},
  {id:"ntd",n:"Nha Trang & Da Lat, 5 days / 4 nights",sub:"Sea and highlands in one trip",days:[
   ["Arrive in Nha Trang",[["Evening",null,"About 40 min from Cam Ranh Airport to town. Beach walk and seafood."]]],
-  ["Islands & mud",[["Morning","hopping","Island hopping and snorkeling."],["Afternoon","mud","Unwind at the mud baths."],["Evening","ponagar","Sunset at the Cham towers."]]],
+  ["Islands & mud",[["Morning","hopping","Island hopping and snorkeling.","ntSoi"],["Afternoon","mud","Unwind at the mud baths."],["Evening","ponagar","Sunset at the Cham towers."]]],
   ["VinWonders",[["All day","vinnt","A day at the amusement park and water park."]]],
   ["Transfer to Da Lat",[["Morning",null,"About 3–4 h on mountain roads by car. Seasickness pills are a must."],["Afternoon","crazy","Crazy House."],["Evening","xuanhuong","Lake walk and banh trang nuong at the night market."]]],
   ["Da Lat · departure",[["Morning","datanla","Alpine coaster and waterfall."],["Afternoon",null,"Fly out from Da Lat, or return to Nha Trang to fly."]]]
@@ -517,7 +517,7 @@ const PLANS=[
  {id:"nor",n:"Hanoi, Ha Long & Ninh Binh, 5 days / 4 nights",sub:"History and natural scenery",days:[
   ["Arrive in Hanoi",[["Evening","hoankiem","Walk around the lake, bun cha in the Old Quarter."]]],
   ["Hanoi city",[["Morning","mausol","Open mornings only; check opening days."],["Morning","vanmieu","Within walking distance."],["Afternoon","train","Train Street café (check whether access is restricted)."],["Evening","puppet","Water puppet show."]]],
-  ["Ha Long Bay",[["Morning","halong","Day cruise or overnight cruise."],["Afternoon","sungsot","Explore caves on the cruise route."],["Afternoon","luon","Kayak into a lagoon."]]],
+  ["Ha Long Bay",[["Morning","halong","Day cruise or overnight cruise. Korean-guided cruises are also available.","hlKo"],["Afternoon","sungsot","Explore caves on the cruise route."],["Afternoon","luon","Kayak into a lagoon."]]],
   ["Ninh Binh",[["All day","ninhbinh","Trang An boats and the Hang Mua viewpoint."]]],
   ["Departure",[["Morning",null,"One last egg coffee, then to the airport: about 45 min–1 h to Noi Bai."]]]
  ]},
@@ -526,6 +526,26 @@ const PLANS=[
   ["History · markets",[["Morning","indep","Independence Palace."],["Morning","warmus","War Remnants Museum."],["Afternoon","benthanh","Ben Thanh Market and com tam for lunch."]]],
   ["Day trip",[["Morning","cuchi","Half day at the Cu Chi Tunnels."],["Afternoon",null,"Back in town to rest or get a massage."]]],
   ["Mekong · departure",[["All day","mekong","Mekong Delta day tour, then an evening flight."]]]
+ ]},
+{id:"ntb",n:"Nha Trang 3 nights / 5 days",sub:"Island hopping · Phan Rang dunes · mud baths, with night flights",days:[
+  ["Arrive in Nha Trang",[["Night",null,"Night arrival at Cam Ranh Airport. The city is about 40 minutes away, so booking an airport pickup in advance helps."]]],
+  ["Island hopping",[["Morning","hopping","Snorkeling hopping tour to Soi Mini Beach. Many tours include hotel pickup.","ntSoi"],["Evening","ntcath","See the Stone Church lit up at night, then head to a seafood restaurant by the beach."]]],
+  ["Phan Rang dunes",[["Early morning",null,"Phan Rang sand dune sunrise tour. It is about 2 hours by car from Nha Trang, so you leave very early.","ntDesert"],["Afternoon",null,"Back to the hotel to relax by the pool and get a massage."]]],
+  ["Mud baths · city",[["Morning","mud","Unwind at the mud baths."],["Afternoon","ponagar","Po Nagar Cham Towers."],["Afternoon","longson","View from the seated Buddha at Long Son Pagoda."],["Night",null,"Browse the night market, then head to the airport late at night."]]],
+  ["Fly home",[["Early morning",null,"Arrive back in Korea on an early-morning flight."]]]
+ ]},
+ {id:"mui",n:"Ho Chi Minh City · Mui Ne 3 nights / 4 days",sub:"City sights plus one day on a desert jeep tour",days:[
+  ["Arrive in Ho Chi Minh City",[["Afternoon","postoff","Central Post Office and Book Street."],["Evening","nguyenhue","Night views on Nguyen Hue walking street."]]],
+  ["Mui Ne dunes",[["All day",null,"Jeep tour of Mui Ne’s white and red sand dunes. It is about 4 hours each way from Ho Chi Minh City, so you leave before dawn and return at night.","muine"]]],
+  ["History · markets",[["Morning","indep","Independence Palace."],["Morning","warmus","War Remnants Museum."],["Afternoon","benthanh","Lunch at Ben Thanh Market."],["Evening","skydeck","Night view from the Saigon Skydeck."]]],
+  ["Cu Chi · departure",[["Morning","cuchi","Half-day Cu Chi Tunnels tour, then to the airport."]]]
+ ]},
+ {id:"pqd",n:"Phu Quoc 3 nights / 5 days",sub:"Island hopping · cable car · resort time",days:[
+  ["Arrive in Phu Quoc",[["Night",null,"Night arrival at Phu Quoc Airport, then by car to your resort."]]],
+  ["Southern islands hopping",[["Morning",null,"Southern islands hopping tour (snorkeling, seafood lunch).","pqTreasure"],["Afternoon","honthom","Cross over the islands on the Hon Thom sea cable car."],["Evening","sunset","Sunset at the Kiss Bridge in Sunset Town."]]],
+  ["VinWonders · Safari",[["All day","vinpq","Vinpearl Safari in the morning, VinWonders in the afternoon."],["Evening","dnmkt","Duong Dong night market."]]],
+  ["Sao Beach · relax",[["Morning","saobeach","Sao Beach and its white sand."],["Afternoon","pepper","Stop at a pepper farm, then rest at the resort."],["Night",null,"To the airport late at night."]]],
+  ["Fly home",[["Early morning",null,"Arrive back in Korea on an early-morning flight."]]]
  ]}
 ];
 const MUST=[
@@ -656,13 +676,13 @@ function food(){
  </tbody></table></div>`;
 }
 function plan(){
- const PREG={cen:"central",ntd:"south",nor:"north",sou:"south"},PL=PLANS.filter(x=>reg==="all"||PREG[x.id]===reg);
+ const PREG={cen:"central",ntd:"south",nor:"north",sou:"south",ntb:"south",mui:"south",pqd:"south"},PL=PLANS.filter(x=>reg==="all"||PREG[x.id]===reg);
  if(!PL.some(x=>x.id===planId))planId=PL[0].id;
  const p=PLANS.find(x=>x.id===planId);
  return `<div class="sechead"><div><h2>Itineraries</h2><p>Tap blue text to open the sight details.</p></div></div>
  <div class="itabs">${PL.map(x=>`<button type="button" class="chip" data-plan="${x.id}" aria-pressed="${x.id===planId}">${x.n}</button>`).join("")}</div>
  <p class="note" style="margin:-6px 0 12px">${p.sub}</p>
- ${p.days.map((d,i)=>`<div class="day"><h3><span class="d">Day ${i+1}</span>${d[0]}</h3><ul class="stops">${d[1].map(s=>`<li><span class="t">${s[0]}</span><div>${s[1]?`<button type="button" data-spot="${s[1]}">${SP[s[1]].n}</button>`:`<span class="s">Free time</span>`}<p>${s[2]}</p></div></li>`).join("")}</ul></div>`).join("")}`;
+ ${p.days.map((d,i)=>`<div class="day"><h3><span class="d">Day ${i+1}</span>${d[0]}</h3><ul class="stops">${d[1].map(s=>`<li><span class="t">${s[0]}</span><div>${s[1]?`<button type="button" data-spot="${s[1]}">${SP[s[1]].n}</button>`:`<span class="s">Free time</span>`}<p>${s[2]}${(()=>{const pr=(s[3]&&P[s[3]])||(s[1]&&PROD[s[1]]);return pr?` <a class="ptour" href="${pr[0]}" ${SP_REL}>See tours ↗</a>`:""})()}</p></div></li>`).join("")}</ul></div>`).join("")}`;
 }
 function move(){
  const inter=[["Da Nang → Hoi An","Car · Grab","About 45 min","Usually an evening visit and return"],["Da Nang → Hue","Car · train","About 2–2.5 h","By train you get the Hai Van Pass coastline"],["Nha Trang → Da Lat","Car · bus","About 3–4 h","Many mountain bends; watch for motion sickness"],["Hanoi → Ha Long Bay","Limousine bus · tour vehicle","About 2.5–3 h","Return transfers are often included in cruise packages"],["Hanoi → Ninh Binh","Car · tour","About 2 h","Doable as a day trip"],["Hanoi → Sapa","Sleeper bus · limousine","About 5–6 h","There’s also an overnight train (via Lao Cai)"],["Ho Chi Minh City → Cu Chi","Car · tour","About 1.5–2 h","Morning half-day tour"],["Hanoi ↔ Ho Chi Minh City","Domestic flight","About 2 h","Vietnam Airlines · Vietjet · Bamboo Airways"]];
