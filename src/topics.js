@@ -6,8 +6,8 @@ const BASE = "https://govietnam.org"; // ← 실제 도메인으로 바꾸면 ca
 const html = fs.readFileSync(src, "utf8");
 const body = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
 const D = new Function(body.slice(body.indexOf("{") + 1, body.indexOf("/* state */")) +
-  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH,FPH,dimg};")();
-const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH, FPH, dimg} = D;
+  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH,FPH,dimg,SEASON,SEAL,imgOf};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH, FPH, dimg, SEASON, SEAL, imgOf} = D;
 const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
 const SPONS = 'target="_blank" rel="sponsored nofollow noopener"';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -52,7 +52,7 @@ ol.steps b{display:block;font-size:16.5px}
 `;
 
 const TOPICS = [
-  ["stay.html", "숙소 지역"], ["plans.html", "추천 일정"], ["transport.html", "교통"], ["arrival.html", "공항 도착"],
+  ["stay.html", "숙소 지역"], ["seasons.html", "월별 추천"], ["plans.html", "추천 일정"], ["transport.html", "교통"], ["arrival.html", "공항 도착"],
   ["food.html", "음식"], ["massage.html", "마사지"], ["budget.html", "예산·환전"], ["prep.html", "여행 준비"], ["faq.html", "FAQ"]
 ];
 const DISC = `<p class="disc">이 페이지의 마이리얼트립·트립닷컴 파트너 링크로 예약이 이루어지면 운영자가 소정의 수수료를 받아요. 예약자가 내는 금액은 같아요.</p>`;
@@ -160,6 +160,15 @@ PAGES["plans.html"] = shell({
       const sp = s[1] && SP[s[1]]; const pr = (s[3] && P[s[3]]) || (sp && PROD[sp.id]);
       return `<li><em>${s[0]}</em><div>${sp ? `<b><a href="${PAGE[sp.c]}#spots" style="color:inherit">${sp.n}</a></b> — ` : ""}${s[2]}${pr ? ` <a href="${pr[0]}" ${SPONS} style="font-size:13.5px;font-weight:600">투어 보기 ↗</a>` : sp ? ` <a href="${tripKw(EN[sp.id])}" ${SPONS} style="font-size:13.5px;font-weight:600">상품 보기 ↗</a>` : ""}</div></li>`;
     }).join("")}</ul></div>`).join(""))).join("")
+});
+
+/* ---------- 월별 추천 명소 ---------- */
+PAGES["seasons.html"] = shell({
+  file: "seasons.html", h1: "월별 베트남 여행 추천 명소",
+  title: "베트남 월별 여행 추천 · 달 별로 가장 아름다운 명소와 축제 | go.viet",
+  desc: "1월 달랏 벚꽃, 5월 닌빈 황금 들판, 6월 다낭 불꽃축제, 9월 사파 계단식 논까지. 달마다 가면 좋은 명소와 가는 방법, 입장권 예약을 정리했어요.",
+  lead: "달마다 날씨가 좋거나 그때만 볼 수 있는 풍경이 있는 곳을 골랐어요. 개화·수확 시기는 해마다 1~2주씩 달라질 수 있고, 축제 날짜는 공식 발표를 다시 확인하세요.",
+  body: SEASON.map((L, i) => sec("m" + (i + 1), ["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"][i], "", `<div class="grid2">${L.map(x => { const sp = x.s && SP[x.s]; const im = sp && imgOf(sp); return `<div class="card">${im ? `<img src="photos/${im}.webp" alt="" loading="lazy" decoding="async" style="width:calc(100% + 36px);margin:-16px -18px 12px;aspect-ratio:16/9;object-fit:cover;border-radius:18px 18px 0 0;background:#e8ece9">` : ""}<span class="tag2">${CITY[x.c].n}</span><h3>${x.t}</h3><p>${x.w}</p><p class="note"><b>가는 방법</b> · ${x.h}</p><div class="bk2"><a class="p" href="${SEAL(x)}" ${SPONS}>입장권·투어 예약 ↗</a><a href="${PAGE[x.c]}${sp ? "#spots" : ""}">${CITY[x.c].n} 가이드 →</a></div></div>`; }).join("")}</div>`)).join("")
 });
 
 /* ---------- 교통 (A) ---------- */

@@ -119,7 +119,7 @@ def build(L, c):
         if name != "split.js":
             s, miss = apply(s, tr)
             miss = [m for m in miss if not m.startswith(("//", "/*"))]
-            if miss: print(L, name, "untranslated:", miss[:40])
+            if miss: print(L, name, "untranslated:", miss[:200])
         open(os.path.join(wd, name), "w", encoding="utf8").write(s)
     od = os.path.join(OUT, L); os.makedirs(od, exist_ok=True)
     run = lambda *a: subprocess.run(["node", *a], check=True, capture_output=True, text=True)

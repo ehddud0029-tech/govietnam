@@ -261,7 +261,7 @@ footer p{margin:4px 0}
 <aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-label="상세 정보"></aside>
 
 <footer><div class="wrap">
- <nav class="clinks" aria-label="주제별 가이드"><a href="stay.html">숙소 지역 가이드</a><a href="plans.html">추천 일정</a><a href="transport.html">교통 총정리</a><a href="arrival.html">공항 도착 준비</a><a href="food.html">베트남 음식</a><a href="massage.html">마사지·스파</a><a href="budget.html">예산 계산기</a><a href="prep.html">여행 준비</a><a href="faq.html">자주 묻는 질문</a><a href="credits.html">사진 출처</a></nav>
+ <nav class="clinks" aria-label="주제별 가이드"><a href="stay.html">숙소 지역 가이드</a><a href="seasons.html">월별 추천 명소</a><a href="plans.html">추천 일정</a><a href="transport.html">교통 총정리</a><a href="arrival.html">공항 도착 준비</a><a href="food.html">베트남 음식</a><a href="massage.html">마사지·스파</a><a href="budget.html">예산 계산기</a><a href="prep.html">여행 준비</a><a href="faq.html">자주 묻는 질문</a><a href="credits.html">사진 출처</a></nav>
  <nav class="clinks" aria-label="도시별 가이드"><a href="da-nang.html">다낭 여행 가이드</a><a href="hoi-an.html">호이안 여행 가이드</a><a href="hue.html">후에 여행 가이드</a><a href="nha-trang.html">나트랑 여행 가이드</a><a href="da-lat.html">달랏 여행 가이드</a><a href="ha-noi.html">하노이 여행 가이드</a><a href="ha-long.html">하롱베이 여행 가이드</a><a href="ho-chi-minh.html">호치민 여행 가이드</a><a href="phu-quoc.html">푸꾸옥 여행 가이드</a></nav>
  <p><b>go.viet</b> · 베트남 여행 가이드</p>
  <p>정보 기준일 2026년 12월 5일. 입국·환전·벌금 규정은 바뀔 수 있으니 출발 전 외교부 해외안전여행과 베트남 공식 사이트(evisa.gov.vn)를 다시 확인하세요.</p>
@@ -646,6 +646,34 @@ const imgOf=s=>PH[s.id]?s.id:(ALTIMG[s.id]||CATIMG[s.cat]);
 const phCred=id=>{const x=PH[id];if(!x)return'<p class="cred">알맞은 무료 사진이 없어 분류별 일러스트를 넣었어요. 실제 모습과 달라요.</p>';const f='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(x[0].replace(/ /g,'_'));return `<p class="cred">사진: <a href="${f}" target="_blank" rel="noopener">${esc(x[1])}</a> · ${x[3]?`<a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a>`:x[2]} · Wikimedia Commons (크기 조정·WebP 변환)</p>`};
 const CPH={dad:'banahill',hoi:'hoiold',hue:'huecit',cxr:'ponagar',dli:'xuanhuong',han:'hoankiem',hlb:'halong',sgn:'postoff',pqc:'saobeach'};
 const phImg=(id,eager)=>{const f=SP[id]?imgOf(SP[id]):id;return f?`<img class="ph" src="photos/${f}.webp" alt="" ${eager?'':'loading="lazy"'} decoding="async">`:''};
+/* monthly picks (checked 2026-12-25). Lantern nights = lunar 14th (2027). k = MyRealTrip P key, else PROD[spot], else Trip.com keyword */
+const SEASON=[
+ [{c:"dli",s:"xuanhuong",t:"달랏 벚꽃(마이안다오) 시즌",w:"달랏 벚꽃은 겨울에 피는 히말라야 벚나무예요. 보통 1월 하순부터 2월 중순까지가 절정이고, 해마다 1~2주씩 차이가 나요. 쑤언흐엉 호수와 쩐흥다오 거리가 대표 명소예요.",h:"나트랑에서 차로 3~4시간, 또는 달랏 리엔크엉 공항에서 시내까지 차로 약 40분이에요.",k:"dlDay"},
+  {c:"hoi",s:"hoiold",t:"호이안 보름 등불 밤 (1월 21일)",w:"매달 음력 14일 밤에는 구시가지 전등을 끄고 등불과 촛불만 켜요. 2027년 1월은 21일이에요.",h:"다낭 시내에서 차로 약 45분. 바구니배와 야경을 묶은 투어가 많아요.",k:"haNight"}],
+ [{c:"sgn",s:"nguyenhue",t:"응우옌후에 꽃길 (설 연휴)",w:"설(뗏) 직전부터 일주일쯤 호치민 중심가가 꽃 조형물로 꾸며지는 대표 설 행사예요. 2027년 설은 2월 6일이고, 꽃길 날짜는 설 전에 따로 발표돼요.",h:"시청 앞에서 사이공강 쪽으로 걸어서 둘러봐요. 설 당일 전후에는 쉬는 상점과 식당이 많아요.",k:"sgScoot"},
+  {c:"hoi",s:"wishboat",t:"호이안 정월 대보름 등불 (2월 19일)",w:"설 이후 첫 보름 등불 밤은 1년 중 가장 붐비고 화려해요. 2027년은 2월 19일이에요.",h:"해 지기 전에 도착해 투본강 소원배를 타 보세요.",k:"haNight"}],
+ [{c:"dad",s:"banahill",t:"바나힐 건기 시작",w:"다낭은 2~4월이 건기라 골든브릿지와 산 아래 풍경을 맑게 볼 가능성이 높고, 한여름보다 덜 더워요.",h:"다낭 시내에서 차로 약 40분. 케이블카가 포함된 입장권을 미리 사 두면 매표소 줄을 피할 수 있어요.",k:"banaQR"},
+  {c:"pqc",s:"honthom",t:"푸꾸옥 혼톰 해상 케이블카",w:"푸꾸옥은 11~3월이 건기예요. 바다가 잔잔하고 맑아 케이블카 위에서 남부 섬들이 또렷이 보여요.",h:"즈엉동 시내에서 남쪽 케이블카 역까지 차로 약 40분이에요.",k:"pqCable"}],
+ [{c:"cxr",s:"hopping",t:"나트랑 섬 호핑",w:"나트랑은 1~5월이 건기라 4월이면 바다가 잔잔하고 물이 맑아 스노클링하기 좋아요.",h:"시내 호텔 픽업이 포함된 투어가 대부분이에요.",k:"ntSoi"},
+  {c:"hlb",s:"halong",t:"하롱베이 봄 크루즈",w:"추운 겨울이 지나 선선한 봄이라 크루즈 타기 무난해요. 5월부터는 우기예요.",h:"하노이에서 리무진 버스로 약 2.5~3시간. 왕복 차량이 포함된 당일 투어가 편해요.",k:"halong"}],
+ [{c:"han",s:"ninhbinh",t:"닌빈 땀꼭 황금 들판",w:"땀꼭은 1년에 한 번 벼를 거둬요. 보통 5월 하순부터 6월 초까지 강 양쪽 논이 황금빛으로 물들어 석회암 봉우리와 어우러져요. 덥고 소나기가 올 수 있어요.",h:"하노이에서 차로 약 2시간. 응오동강 나룻배(약 2시간)를 타고 둘러봐요.",k:"ninhbinh"},
+  {c:"dad",s:"mykhe",t:"다낭 미케비치 해변",w:"다낭은 5~8월이 덥고 건조해 바다 수영하기 좋은 계절이에요.",h:"시내에서 Grab으로 10~15분이에요."}],
+ [{c:"dad",s:"hancruise",t:"다낭 국제 불꽃축제(DIFF)",w:"5월 말부터 7월 초까지 토요일 밤마다 한강 위에서 나라별 불꽃 경연이 열려요. 2026년은 5월 30일~7월 11일이었고, 2027년 일정은 아직 발표 전이에요.",h:"강변 관람석은 유료 티켓이 필요해요. 축제 기간 강변 호텔은 일찍 마감돼요.",k:"hanCruise"},
+  {c:"han",s:"ninhbinh",t:"닌빈 황금 들판 막바지",w:"6월 초까지는 땀꼭 논이 황금빛이에요. 중순부터는 수확이 끝나가요.",h:"하노이에서 차로 약 2시간이에요.",k:"ninhbinh"}],
+ [{c:"dad",s:"banahill",t:"바나힐 고원 피서",w:"한여름 다낭 시내가 무더울 때도 해발 약 1,400m 바나힐은 선선해요.",h:"다낭 시내에서 차로 약 40분이에요.",k:"bana"},
+  {c:"cxr",s:"vinnt",t:"나트랑 빈원더스",w:"나트랑은 8월까지 비가 적어 섬 안 놀이공원·워터파크를 즐기기 좋아요.",h:"시내 남쪽 선착장에서 케이블카나 배로 섬에 들어가요.",k:"vinNT"}],
+ [{c:"cxr",s:null,t:"판랑 사막 일출",w:"나트랑 남쪽 판랑의 모래언덕에서 일출을 봐요. 비가 적은 여름 막바지에 가기 좋아요.",h:"나트랑에서 차로 약 2시간이라 새벽에 출발하는 투어로 가요.",k:"ntDesert"},
+  {c:"han",s:"sapa",t:"사파 계단식 논 물들기 시작",w:"8월 하순부터 사파 계곡의 논이 노랗게 물들기 시작해요.",h:"하노이에서 슬리핑버스·리무진으로 약 5~6시간이에요.",k:"sapa"}],
+ [{c:"han",s:"sapa",t:"사파 황금 계단식 논",w:"9월 초부터 중순까지가 수확 직전 절정이에요. 무엉호아 계곡 일대가 대표 풍경이에요. 해마다 날씨에 따라 시기가 조금씩 달라요.",h:"하노이에서 슬리핑버스·리무진으로 약 5~6시간이에요.",k:"sapa"},
+  {c:"hoi",s:"hoiold",t:"호이안 중추절 등불 (9월 14~15일)",w:"보름 등불 밤(9월 14일)과 음력 8월 15일 중추절(2027년 9월 15일)이 이어져 등불 거리가 가장 화려해져요. 우기가 시작될 무렵이라 비 대비가 필요해요.",h:"다낭 시내에서 차로 약 45분이에요.",k:"haNight"}],
+ [{c:"han",s:"hoankiem",t:"하노이 가을 산책",w:"하노이는 10~11월이 덥지 않고 비가 적어 구시가지를 걸어 다니기 좋은 계절이에요.",h:"노이바이 공항에서 시내까지 차로 약 45분~1시간이에요.",k:"hnCity"},
+  {c:"hlb",s:"halong",t:"하롱베이 가을 크루즈",w:"우기가 끝나 맑은 날이 많은 시기예요.",h:"하노이에서 리무진 버스로 약 2.5~3시간이에요.",k:"hlKo"}],
+ [{c:"pqc",s:"saobeach",t:"푸꾸옥 사오비치",w:"11월부터 푸꾸옥 건기가 시작돼 하얀 모래와 옥빛 바다를 보기 좋아요.",h:"즈엉동 시내에서 차로 약 40분이에요.",k:"pqTreasure"},
+  {c:"hlb",s:"titop",t:"하롱베이 띠똡섬 전망대",w:"건기에 접어들어 전망대에서 섬들이 늘어선 풍경을 맑게 볼 가능성이 높아요.",h:"하롱베이 크루즈 코스에 포함된 경우가 많아요.",k:"halong"}],
+ [{c:"pqc",s:"sunset",t:"푸꾸옥 선셋타운 노을",w:"건기라 구름이 적어 키스브릿지 노을을 볼 가능성이 높아요.",h:"즈엉동 시내에서 차로 약 40분이에요.",k:"pqCable"},
+  {c:"sgn",s:"nguyenhue",t:"호치민 연말 야경",w:"12월부터 호치민 건기가 시작되고 연말에는 중심가가 조명으로 꾸며져요.",h:"떤선녓 공항에서 1군까지 차로 약 30~40분이에요.",k:"sgScoot"}]
+];
+const SEAL=(x)=>{const p=(x.k&&P[x.k])||(x.s&&PROD[x.s]);return p?p[0]:"https://kr.trip.com/things-to-do/list?keyword="+encodeURIComponent(x.s&&EN[x.s]?EN[x.s]:"Vietnam")+"&"+TRIP};
 /* state */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let saved=store.get("goviet-saved",[]),checked=store.get("goviet-check",[]),reg=store.get("goviet-reg","all"),rate=store.get("goviet-rate",5142);
@@ -672,7 +700,7 @@ function home(){
  return `${sbox(cs[0]?cs[0].id:"dad")}${mbox("home")}<div class="sechead"><div><h2>${month+1}월엔 어디가 좋을까</h2><p>월을 누르면 도시별 날씨가 바뀌어요. 빨간 점은 이번 달이에요.</p></div></div>
  <div class="board"><div class="months" role="group" aria-label="월 선택">${Array.from({length:12},(_,i)=>`<button type="button" class="month${i===new Date().getMonth()?' now':''}" data-m="${i}" aria-pressed="${i===month}">${i+1}월</button>`).join("")}</div>
  <div class="wxgrid">${cs.map(c=>{const k=WX[c.id][month];return `<button type="button" class="wxc" data-city="${c.id}"><b>${c.n}</b><span class="vi">${esc(c.vi)}</span><br><span class="tag t-${k}">${WXL[k]}</span></button>`}).join("")}</div>
- <div class="evt"><b>${month+1}월 메모</b> · ${EVT[month]}${best.length?` 이 달 여행 적기: <b>${best.join(", ")}</b>.`:""}</div></div>
+ <div class="evt"><b>${month+1}월 메모</b> · ${EVT[month]}${best.length?` 이 달 여행 적기: <b>${best.join(", ")}</b>.`:""}</div><div class="spick">${SEASON[month].map(x=>`<a href="seasons.html#m${month+1}"><small>${CITY[x.c].n}</small><b>${x.t}</b></a>`).join("")}<a class="more" href="seasons.html#m${month+1}">${month+1}월 추천 명소 더 보기 →</a></div></div>
 
  ${dealBox(DEALS.filter(x=>inReg(x.c)))}
  ${(()=>{const L=(Object.keys(P).length?Object.values(P):Object.values(TPROD).filter(t=>t[3]>=20).map(t=>[tdUrl(t),t[1],t[2],t[3],t[4]])).filter(p=>p[3]>0&&inReg(p[4]));if(!L.length)return "";const fit=p=>WX[p[4]][month]==="d"?1:0;const top=L.sort((x,y)=>fit(y)-fit(x)||y[3]-x[3]).slice(0,6);return `<div class="sechead"><div><h2>${month+1}월 인기 투어</h2><p>이 달 날씨가 좋은 도시를 먼저, 후기가 많은 순으로 골랐어요. 평점·후기 수는 ${RATED} 마이리얼트립 기준이에요.</p></div></div>
