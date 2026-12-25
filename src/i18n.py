@@ -56,9 +56,9 @@ def overrides(name, s, L, c):
         for k, v in {"en": {"plan": "Trips", "move": "Transit"}, "ja": {"plan": "コース"}}.get(L, {}).items():
             s = re.sub(r'\["' + k + r'","[^"]*",', '["' + k + '","' + v + '",', s, count=1)
         s = rep(s, 'trip_sub1=goviet&trip_sub3=D21831077"', f'trip_sub1={c["sub"]}&trip_sub3=D21831077{c["loc"]}"')
-        s = rep(s, 'tour:"https://myrealt.rip/1Bycb97"', 'tour:' + td("Vietnam"))
+        s = rep(s, 'tour:"https://myrealt.rip/1LCGI6f"', 'tour:' + td("Vietnam"))
         s = rep(s, 'esim:"https://myrealt.rip/1BydV12"', 'esim:' + td("Vietnam%20eSIM"))
-        s = rep(s, 'insure:"https://myrealt.rip/1Bycb97"', 'insure:""')
+        s = rep(s, 'insure:"https://myrealt.rip/1LCGYe9"', 'insure:""')
         s = rep(s, '\n ["여행자 보험","오토바이 사고·식중독 대비 해외 의료비 보장 확인.","insure","보험 보기"]', '')
         s = re.sub(r'const MRT=\{[^}]*\};', 'const MRT={' + ",".join(f'{k}:' + td(v.replace(" ", "%20")) for k, v in CITYKW.items()) + '};', s, count=1)
         s = re.sub(r'const PROD=\{[^}]*\};', 'const PROD={};', s, count=1)
