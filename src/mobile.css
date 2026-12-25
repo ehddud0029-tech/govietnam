@@ -2,6 +2,11 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 a[rel~="sponsored"][style]{white-space:nowrap}
 .dish{overflow:hidden}
 .deals{margin:18px 0 6px;display:grid;gap:10px}
+.mrtb{margin:14px 0 8px;max-width:680px}
+.mrtb .mrth{margin:0 0 6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mrtb .mrth b{font-size:15.5px}
+.mrtb .mrth span{font-size:12px;color:var(--ink-2)}
+.mrtf{display:block;border:0;width:100%;max-width:680px;height:200px;border-radius:12px;background:var(--surface)}
 .sbox{margin:18px 0 8px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .sbox .sbt{margin:0 0 10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .sbox .sbt b{font-size:15.5px}

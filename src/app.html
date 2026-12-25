@@ -372,6 +372,8 @@ const PROD={banahill:P.bana,dragon:P.hanCruise,hancruise:P.hanCruise,mikazuki:P.
 const TCID={dad:1356,hoi:1775,hue:1776,cxr:1777,dli:5204,han:286,hlb:1390,sgn:301,pqc:5649};
 const TBOX="Allianceid=11318805&SID=338752065&trip_sub1=goviet_box";
 const sbox=cid=>`<form class="sbox" data-base="https://kr.trip.com/hotels/list?" data-q="${TBOX}"><p class="sbt"><b>숙소 최저가 검색</b><span>트립닷컴 실시간 요금</span></p><div class="sbr"><label class="sbf sbc"><span>도시</span><select name="city">${CITIES.map(c=>`<option value="${TCID[c.id]}"${c.id===cid?" selected":""}>${c.n}</option>`).join("")}</select></label><label class="sbf"><span>체크인</span><input type="date" name="in" required></label><label class="sbf"><span>체크아웃</span><input type="date" name="out" required></label><label class="sbf sbg"><span>성인</span><select name="ad"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><button type="submit">검색 ↗</button></div></form>`;
+const MRTB=926;
+const mbox=sub=>MRTB?`<!--mrtb--><div class="mrtb"><p class="mrth"><b>베트남 인기 투어</b><span>광고 · 예약 시 운영자가 수수료를 받아요</span></p><iframe class="mrtf" src="https://ads-partners.myrealtrip.com/widgets.html?id=${MRTB}&trackingCode=MRTW-2b8d5cec2d30482bab7d9f9f56ead017&template=carousel&width=680&height=200&bordered=true&subId=${sub}" width="680" height="200" scrolling="no" referrerpolicy="origin" loading="lazy" title="마이리얼트립 베트남 인기 투어"></iframe></div>`:"";
 const DEALS=[
  {c:"cxr",t:"나트랑 멜리아 에어텔 특가",b:"멜리아 아우레아·그란 멜리아 러쉬 빌라 3박 5일 · 선착순 쿠폰과 구매인증 추첨",p:"586,130원~",d:"최대 10% 할인",until:"12월 22일(화) 자정까지",end:"2026-12-22T14:59:59Z",u:"https://myrealt.rip/1HzJe1f"},
  {c:"dad",t:"다낭 미카즈키 에어텔 특가",b:"미카즈키 리조트 3박 5일 · 공항 단독 픽업, 체크아웃 투어, 조식 포함",p:"589,230원~",d:"특가 진행 중",until:"12월 23일(수) 자정까지",end:"2026-12-23T14:59:59Z",u:"https://myrealt.rip/1HzLydc"}
@@ -618,7 +620,7 @@ function home(){
  const cs=CITIES.filter(c=>inReg(c.id));
  setTimeout(()=>window.sboxInit&&sboxInit(),0);
  const best=cs.filter(c=>WX[c.id][month]==="d").map(c=>c.n);
- return `${sbox(cs[0]?cs[0].id:"dad")}<div class="sechead"><div><h2>${month+1}월엔 어디가 좋을까</h2><p>월을 누르면 도시별 날씨가 바뀌어요. 빨간 점은 이번 달이에요.</p></div></div>
+ return `${sbox(cs[0]?cs[0].id:"dad")}${mbox("home")}<div class="sechead"><div><h2>${month+1}월엔 어디가 좋을까</h2><p>월을 누르면 도시별 날씨가 바뀌어요. 빨간 점은 이번 달이에요.</p></div></div>
  <div class="board"><div class="months" role="group" aria-label="월 선택">${Array.from({length:12},(_,i)=>`<button type="button" class="month${i===new Date().getMonth()?' now':''}" data-m="${i}" aria-pressed="${i===month}">${i+1}월</button>`).join("")}</div>
  <div class="wxgrid">${cs.map(c=>{const k=WX[c.id][month];return `<button type="button" class="wxc" data-city="${c.id}"><b>${c.n}</b><span class="vi">${esc(c.vi)}</span><br><span class="tag t-${k}">${WXL[k]}</span></button>`}).join("")}</div>
  <div class="evt"><b>${month+1}월 메모</b> · ${EVT[month]}${best.length?` 이 달 여행 적기: <b>${best.join(", ")}</b>.`:""}</div></div>
@@ -692,6 +694,7 @@ function book(){
  setTimeout(()=>window.sboxInit&&sboxInit(),0);
  return `<div class="sechead"><div><h2>예약하기</h2><p>항공·숙소·픽업·투어를 한곳에서. 가격과 취소 규정을 꼭 비교하세요.</p></div></div>
  ${sbox("dad")}
+ ${mbox("booking")}
  <p class="disc">이 페이지의 마이리얼트립·트립닷컴 파트너 링크로 예약이 이루어지면 운영자가 소정의 수수료를 받아요. 예약자가 내는 금액은 같아요.</p>
  <div class="bk">${BOOK.map(b=>`<div class="bkc"><b>${b[0]}</b><p>${b[1]}</p><a class="btn primary" href="${AFF[b[2]]}" target="_blank" rel="sponsored nofollow noopener">${b[3]} ↗</a></div>`).join("")}</div>
  <div class="box" style="margin-top:14px"><h3>예약 전에 읽어 볼 가이드</h3><div class="chips"><a class="chip" style="text-decoration:none;color:var(--ink)" href="stay.html">숙소 지역 고르기</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="arrival.html">공항 도착·픽업·eSIM</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="massage.html">마사지 고르는 법</a><a class="chip" style="text-decoration:none;color:var(--ink)" href="budget.html">예산 계산기</a></div></div>
