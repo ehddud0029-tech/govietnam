@@ -1,6 +1,6 @@
 (function(){
 var main=document.querySelector("main");if(!main)return;
-var head=document.querySelector("header.top");
+var head=document.querySelector(".ctabs")||document.querySelector("header.top");
 var toc=document.querySelector("nav.toc");
 var links=toc?[].slice.call(toc.querySelectorAll('a[href^="#"]')):[];
 var bar=toc,panels=[];

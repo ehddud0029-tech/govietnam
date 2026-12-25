@@ -153,9 +153,8 @@ footer p{margin:4px 0}.clinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bo
 </style>
 </head>
 <body>
-<header class="top">
+<header class="top cityh">
  <div class="wrap bar"><a class="brand" href="index.html">go<i>.</i>viet</a><a class="btn" href="cities.html">다른 도시</a></div>
- <nav class="toc wrap" aria-label="목차"><a href="#weather">날씨</a><a href="#spots">명소</a><a href="#food">음식</a>${plan ? '<a href="#plan">추천 일정</a>' : ""}<a href="#move">교통</a><a href="#prep">입국·환전</a><a href="#book">예약</a><a href="#faq">FAQ</a></nav>
 </header>
 
 <section class="hero hasph">
@@ -171,6 +170,7 @@ footer p{margin:4px 0}.clinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bo
  </div>
  <p class="hcred">${cred(CPH[c.id])}</p>
 </section>
+<div class="ctabs"><nav class="toc wrap" aria-label="목차"><a href="#weather">날씨</a><a href="#spots">명소</a><a href="#food">음식</a>${plan ? '<a href="#plan">추천 일정</a>' : ""}<a href="#move">교통</a><a href="#prep">입국·환전</a><a href="#book">예약</a><a href="#faq">FAQ</a></nav></div>
 
 <main class="wrap">
 ${sbox(c.id)}
