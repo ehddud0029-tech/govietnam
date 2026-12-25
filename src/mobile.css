@@ -81,3 +81,4 @@ html:not([lang="ko"]) .ban .b1 b{display:block!important;-webkit-line-clamp:unse
 .cred td:nth-child(3)::after{content:" · "!important}
 }
 .klw{margin:12px 0 4px;min-height:60px}.klw iframe{max-width:100%}
+@media(min-width:760px){.toc.wrap{max-width:1080px;width:100%}}
