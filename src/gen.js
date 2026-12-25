@@ -8,6 +8,8 @@ const body = scripts[scripts.length - 1][1];
 const dataPart = body.slice(body.indexOf("{") + 1, body.indexOf("/* state */"));
 const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox,sbox,mbox,popBox,klA};")();
 const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox, sbox, mbox, popBox, klA} = D;
+const HSLUG={dad:"da-nang-1356",hoi:"hoi-an-1775",hue:"hue-1776",cxr:"nha-trang-1777",dli:"dalat-5204",han:"hanoi-286",hlb:"halong-bay-1390",sgn:"ho-chi-minh-city-301",pqc:"phu-quoc-island-5649"};
+const hotelList=id=>{const [sl,n]=HSLUG[id].split(/-(?=\d+$)/);return `https://kr.trip.com/hotels/${sl}-hotels-list-${n}/?${TRIP}`};
 const fileUrl = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
 const cred = id => { const x = PH[id]; return `사진: <a href="${fileUrl(x[0])}" target="_blank" rel="noopener">${esc(x[1])}</a> · ${x[3] ? `<a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a>` : x[2]} · Wikimedia Commons`; };
 const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
@@ -165,7 +167,7 @@ footer p{margin:4px 0}.clinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bo
   <span class="vi" style="color:#fff;opacity:.85;font-size:15px">${esc(c.vi)}</span>
   <p>${c.d}</p>
   <div class="qf"><div><small>인천 출발 비행</small><b>${c.fly}</b></div><div><small>공항 → 시내</small><b>${c.air}</b></div><div><small>추천 시기</small><b>${c.best}</b></div><div><small>명소</small><b>${spots.length}곳 정리</b></div></div>
-  <div class="cta"><a class="btn primary" href="${MRT[c.id]}" ${SPONS}>${c.n} 투어·입장권 보기 ↗</a><a class="btn" href="${AFF.hotel}" ${SPONS}>숙소 ↗</a><a class="btn" href="${AFF.flight}" ${SPONS}>항공권 ↗</a></div>
+  <div class="cta"><a class="btn primary" href="${MRT[c.id]}" ${SPONS}>${c.n} 투어·입장권 보기 ↗</a><a class="btn" href="${hotelList(c.id)}" ${SPONS}>숙소 ↗</a><a class="btn" href="${AFF.flight}" ${SPONS}>항공권 ↗</a></div>
  </div>
  <p class="hcred">${cred(CPH[c.id])}</p>
 </section>
@@ -211,7 +213,7 @@ ${inter.length ? `<table class="stack"><thead><tr><th>구간</th><th>수단</th>
 ${popBox(c.id, c.n)}
 <div class="bk">
  <a href="${MRT[c.id]}" ${SPONS}><b>${c.n} 투어 · 입장권 ↗</b><span>마이리얼트립 ${c.n} 상품 모아보기</span></a>
- <a href="https://kr.trip.com/hotels/list?city=${({dad:1356,hoi:1775,hue:1776,cxr:1777,dli:5204,han:286,hlb:1390,sgn:301,pqc:5649})[c.id]}&${TRIP}" ${SPONS}><b>${c.n} 숙소 ↗</b><span>트립닷컴 ${c.n} 호텔·리조트 목록</span></a>
+ <a href="${hotelList(c.id)}" ${SPONS}><b>${c.n} 숙소 ↗</b><span>트립닷컴 ${c.n} 호텔·리조트 목록</span></a>
  <a href="stay.html#${c.id}"><b>숙소 지역 고르기 →</b><span>${c.n} 어디에 묵을까</span></a>
  <a href="${AFF.flight}" ${SPONS}><b>항공권 ↗</b><span>트립닷컴 직항 비교</span></a>
  <a href="${AFF.pickup}" ${SPONS}><b>공항 픽업 ↗</b><span>트립닷컴 공항 이동</span></a>
