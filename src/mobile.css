@@ -82,3 +82,5 @@ html:not([lang="ko"]) .ban .b1 b{display:block!important;-webkit-line-clamp:unse
 }
 .klw{margin:12px 0 4px;min-height:60px}.klw iframe{max-width:100%}
 @media(min-width:760px){.toc.wrap{max-width:1080px;width:100%}}
+@media(min-width:600px){figure.spf figcaption{min-height:37px}article.sp>a[href*="google.com/maps"]{margin-top:auto!important;padding-top:10px}article.sp>a[href*="google.com/maps"]+.ban{margin-top:0}}
+.dish{display:flex;flex-direction:column}.dish>p:last-child{margin-top:auto;padding-top:6px}
