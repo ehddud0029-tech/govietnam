@@ -6,8 +6,8 @@ const html = fs.readFileSync(src, "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 const body = scripts[scripts.length - 1][1];
 const dataPart = body.slice(body.indexOf("{") + 1, body.indexOf("/* state */"));
-const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox,sbox,mbox,popBox};")();
-const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox, sbox, mbox, popBox} = D;
+const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox,sbox,mbox,popBox,klA};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox, sbox, mbox, popBox, klA} = D;
 const fileUrl = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
 const cred = id => { const x = PH[id]; return `사진: <a href="${fileUrl(x[0])}" target="_blank" rel="noopener">${esc(x[1])}</a> · ${x[3] ? `<a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a>` : x[2]} · Wikimedia Commons`; };
 const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
@@ -193,7 +193,7 @@ ${c.id === "han" ? "" : ""}
 </section>
 
 ${plan ? `<section class="s" id="plan"><h2>추천 일정: ${plan.n}</h2><p class="lead">${plan.sub}</p>
-${plan.days.map((d, i) => `<div class="day"><h3><span>${i + 1}일차</span>${d[0]}</h3><ul>${d[1].map(s => { const pr = (s[3] && P[s[3]]) || (s[1] && PROD[s[1]]); return `<li><em>${s[0]}</em><div>${s[1] ? `<b>${SP[s[1]].n}</b> — ` : ""}${s[2]}${pr ? ` <a href="${pr[0]}" ${SPONS} style="font-size:13.5px;font-weight:600">투어 보기 ↗</a>` : ""}</div></li>`; }).join("")}</ul></div>`).join("")}
+${plan.days.map((d, i) => `<div class="day"><h3><span>${i + 1}일차</span>${d[0]}</h3><ul>${d[1].map(s => { const pr = (s[3] && P[s[3]]) || (s[1] && PROD[s[1]]); return `<li><em>${s[0]}</em><div>${s[1] ? `<b>${SP[s[1]].n}</b> — ` : ""}${s[2]}${pr ? ` <a href="${pr[0]}" ${SPONS} style="font-size:13.5px;font-weight:600">투어 보기 ↗</a>` : ""}${klA(s[1], ' style="font-size:13.5px;font-weight:600"')}</div></li>`; }).join("")}</ul></div>`).join("")}
 </section>` : ""}
 
 <section class="s" id="move"><h2>${c.n} 교통</h2>

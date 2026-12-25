@@ -372,6 +372,9 @@ han:[[145586,"Best of Ninh Binh Day Tour","Best of Ninh Binh Day Tour",4.8,4100]
 hlb:[[34034,"Cozy Bay Day Cruise: Ha Long Bay","Cozy Bay Day Cruise: Ha Long Bay",4.9,6300]],
 sgn:[[29887,"Mekong Delta Day Tour with Luxury Limousine","Mekong Delta Day Tour with Luxury Limousine",4.9,9900],[1471,"Cu Chi Tunnels Half Day Tour","Cu Chi Tunnels Half Day Tour",4.8,8200]],
 pqc:[[20750,"Sun World Hon Thom Ticket","Sun World Hon Thom Ticket",4.6,7300],[11989,"VinWonders Phu Quoc Ticket","VinWonders Phu Quoc Ticket",4.5,5800]]};
+const KLS={datanla:10072,truclam:19697,banahill:13283,basket:24274,cuchi:1471,mekong:29887,halong:34034,ninhbinh:145586,puppet:35653,vinnt:11988,honthom:20750,vinpq:11989};
+const klSU=sid=>KLS[sid]?"https://www.klook.com/"+KLL+"/activity/"+KLS[sid]+"/?aid="+KAID:"";
+const klA=(sid,st)=>{const u=klSU(sid);return u?` <a class="ptour" href="${u}" target="_blank" rel="sponsored nofollow noopener"${st||""}>Klook ↗</a>`:""};
 const klUrl=k=>"https://www.klook.com/"+KLL+"/activity/"+k[0]+"/?aid="+KAID;
 const klMeta=k=>"★ "+k[3].toFixed(1)+"/5 · "+PL.rv.replace("%s",k[4].toLocaleString()+"+")+" · "+PL.klook;
 const klBox=ids=>{const seen=new Set(),L=[];for(const r of [0,1,2])ids.map(c=>[c,(KL[c]||[])[r]]).filter(x=>x[1]).sort((x,y)=>y[1][4]-x[1][4]).forEach(([c,k])=>{if(!seen.has(k[0])&&L.length<6){seen.add(k[0]);L.push([c,k])}});if(!L.length)return "";return `<!--klook--><div class="pop klb"><span class="adl">広告</span><h3>${PL.kt}</h3><div class="popg">${L.map(([c,k])=>popCard(CITY[c].n,klUrl(k),POPKO?k[1]:k[2],klMeta(k))).join("")}</div><div class="klw"><ins class="klk-aff-widget" data-wid="150227" data-height="340px" data-adid="1705136" data-lang="" data-prod="search_vertical" data-currency=""><a href="https://www.klook.com/?aid=150227" target="_blank" rel="sponsored nofollow noopener">Klook.com</a></ins></div><p class="popn">${PL.knote}</p></div>`};
@@ -731,7 +734,7 @@ function plan(){
  return `<div class="sechead"><div><h2>モデルコース</h2><p>青い文字を押すと観光地の情報が開きます。</p></div></div>
  <div class="itabs">${PL.map(x=>`<button type="button" class="chip" data-plan="${x.id}" aria-pressed="${x.id===planId}">${x.n}</button>`).join("")}</div>
  <p class="note" style="margin:-6px 0 12px">${p.sub}</p>
- ${p.days.map((d,i)=>`<div class="day"><h3><span class="d">${i+1}日目</span>${d[0]}</h3><ul class="stops">${d[1].map(s=>`<li><span class="t">${s[0]}</span><div>${s[1]?`<button type="button" data-spot="${s[1]}">${SP[s[1]].n}</button>`:`<span class="s">自由行動</span>`}<p>${s[2]}${(()=>{const pr=(s[3]&&P[s[3]])||(s[1]&&PROD[s[1]]);return pr?` <a class="ptour" href="${pr[0]}" ${SP_REL}>ツアーを見る ↗</a>`:""})()}</p></div></li>`).join("")}</ul></div>`).join("")}`;
+ ${p.days.map((d,i)=>`<div class="day"><h3><span class="d">${i+1}日目</span>${d[0]}</h3><ul class="stops">${d[1].map(s=>`<li><span class="t">${s[0]}</span><div>${s[1]?`<button type="button" data-spot="${s[1]}">${SP[s[1]].n}</button>`:`<span class="s">自由行動</span>`}<p>${s[2]}${(()=>{const pr=(s[3]&&P[s[3]])||(s[1]&&PROD[s[1]]);return pr?` <a class="ptour" href="${pr[0]}" ${SP_REL}>ツアーを見る ↗</a>`:""})()}${klA(s[1])}</p></div></li>`).join("")}</ul></div>`).join("")}`;
 }
 function move(){
  const inter=[["ダナン→ホイアン","車・Grab","約45分","夕方訪れて戻る日程が一般的"],["ダナン→フエ","車・列車","約2〜2.5時間","列車ならハイヴァン峠の海岸の景色"],["ニャチャン→ダラット","車・バス","約3〜4時間","山道のカーブが多いので車酔いに注意"],["ハノイ→ハロン湾","リムジンバス・ツアー車両","約2.5〜3時間","クルーズ商品に往復送迎が含まれることが多いです"],["ハノイ→ニンビン","車・ツアー","約2時間","日帰り可能"],["ハノイ→サパ","寝台バス・リムジン","約5〜6時間","夜行列車(ラオカイ経由)もあります"],["ホーチミン→クチ","車・ツアー","約1.5〜2時間","午前の半日ツアー"],["ハノイ⇔ホーチミン","国内線","約2時間","ベトナム航空・ベトジェット・バンブー・エアウェイズ"]];

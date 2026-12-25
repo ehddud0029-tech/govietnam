@@ -418,6 +418,9 @@ han:[[145586,"닌빈 베스트 일일 투어 (호아루·짱안·땀꼭·항무�
 hlb:[[34034,"코지 베이 하롱베이 일일 크루즈","Cozy Bay Day Cruise: Ha Long Bay",4.9,6300]],
 sgn:[[29887,"메콩 델타 당일 투어 (럭셔리 리무진 옵션)","Mekong Delta Day Tour with Luxury Limousine",4.9,9900],[1471,"구찌 터널 반일 투어","Cu Chi Tunnels Half Day Tour",4.8,8200]],
 pqc:[[20750,"썬월드 혼똠 티켓","Sun World Hon Thom Ticket",4.6,7300],[11989,"빈원더스 푸꾸옥 입장권","VinWonders Phu Quoc Ticket",4.5,5800]]};
+const KLS={datanla:10072,truclam:19697,banahill:13283,basket:24274,cuchi:1471,mekong:29887,halong:34034,ninhbinh:145586,puppet:35653,vinnt:11988,honthom:20750,vinpq:11989};
+const klSU=sid=>KLS[sid]?"https://www.klook.com/"+KLL+"/activity/"+KLS[sid]+"/?aid="+KAID:"";
+const klA=(sid,st)=>{const u=klSU(sid);return u?` <a class="ptour" href="${u}" target="_blank" rel="sponsored nofollow noopener"${st||""}>클룩 ↗</a>`:""};
 const klUrl=k=>"https://www.klook.com/"+KLL+"/activity/"+k[0]+"/?aid="+KAID;
 const klMeta=k=>"★ "+k[3].toFixed(1)+"/5 · "+PL.rv.replace("%s",k[4].toLocaleString()+"+")+" · "+PL.klook;
 const klBox=ids=>{const seen=new Set(),L=[];for(const r of [0,1,2])ids.map(c=>[c,(KL[c]||[])[r]]).filter(x=>x[1]).sort((x,y)=>y[1][4]-x[1][4]).forEach(([c,k])=>{if(!seen.has(k[0])&&L.length<6){seen.add(k[0]);L.push([c,k])}});if(!L.length)return "";return `<!--klook--><div class="pop klb"><span class="adl">광고</span><h3>${PL.kt}</h3><div class="popg">${L.map(([c,k])=>popCard(CITY[c].n,klUrl(k),POPKO?k[1]:k[2],klMeta(k))).join("")}</div><div class="klw"><ins class="klk-aff-widget" data-wid="150227" data-height="340px" data-adid="1705136" data-lang="" data-prod="search_vertical" data-currency=""><a href="https://www.klook.com/?aid=150227" target="_blank" rel="sponsored nofollow noopener">Klook.com</a></ins></div><p class="popn">${PL.knote}</p></div>`};
@@ -780,7 +783,7 @@ function plan(){
  return `<div class="sechead"><div><h2>추천 일정</h2><p>파란 글씨를 누르면 명소 정보가 열려요.</p></div></div>
  <div class="itabs">${PL.map(x=>`<button type="button" class="chip" data-plan="${x.id}" aria-pressed="${x.id===planId}">${x.n}</button>`).join("")}</div>
  <p class="note" style="margin:-6px 0 12px">${p.sub}</p>
- ${p.days.map((d,i)=>`<div class="day"><h3><span class="d">${i+1}일차</span>${d[0]}</h3><ul class="stops">${d[1].map(s=>`<li><span class="t">${s[0]}</span><div>${s[1]?`<button type="button" data-spot="${s[1]}">${SP[s[1]].n}</button>`:`<span class="s">자유 일정</span>`}<p>${s[2]}${(()=>{const pr=(s[3]&&P[s[3]])||(s[1]&&PROD[s[1]]);return pr?` <a class="ptour" href="${pr[0]}" ${SP_REL}>투어 보기 ↗</a>`:""})()}</p></div></li>`).join("")}</ul></div>`).join("")}`;
+ ${p.days.map((d,i)=>`<div class="day"><h3><span class="d">${i+1}일차</span>${d[0]}</h3><ul class="stops">${d[1].map(s=>`<li><span class="t">${s[0]}</span><div>${s[1]?`<button type="button" data-spot="${s[1]}">${SP[s[1]].n}</button>`:`<span class="s">자유 일정</span>`}<p>${s[2]}${(()=>{const pr=(s[3]&&P[s[3]])||(s[1]&&PROD[s[1]]);return pr?` <a class="ptour" href="${pr[0]}" ${SP_REL}>투어 보기 ↗</a>`:""})()}${klA(s[1])}</p></div></li>`).join("")}</ul></div>`).join("")}`;
 }
 function move(){
  const inter=[["다낭 → 호이안","차·Grab","약 45분","저녁 방문 후 돌아오는 일정이 일반적"],["다낭 → 후에","차·기차","약 2~2.5시간","기차로 가면 하이반 고개 해안 풍경"],["나트랑 → 달랏","차·버스","약 3~4시간","산길 굽이가 많아요. 멀미 주의"],["하노이 → 하롱베이","리무진 버스·투어 차량","약 2.5~3시간","크루즈 상품에 왕복 차량이 포함된 경우가 많아요"],["하노이 → 닌빈","차·투어","약 2시간","당일치기 가능"],["하노이 → 사파","슬리핑버스·리무진","약 5~6시간","야간 기차(라오까이 경유)도 있어요"],["호치민 → 꾸찌","차·투어","약 1.5~2시간","오전 반일 투어"],["하노이 ↔ 호치민","국내선","약 2시간","베트남항공·비엣젯·뱀부항공"]];

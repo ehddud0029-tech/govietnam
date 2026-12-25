@@ -372,6 +372,9 @@ han:[[145586,"Best of Ninh Binh Day Tour","Best of Ninh Binh Day Tour",4.8,4100]
 hlb:[[34034,"Cozy Bay Day Cruise: Ha Long Bay","Cozy Bay Day Cruise: Ha Long Bay",4.9,6300]],
 sgn:[[29887,"Mekong Delta Day Tour with Luxury Limousine","Mekong Delta Day Tour with Luxury Limousine",4.9,9900],[1471,"Cu Chi Tunnels Half Day Tour","Cu Chi Tunnels Half Day Tour",4.8,8200]],
 pqc:[[20750,"Sun World Hon Thom Ticket","Sun World Hon Thom Ticket",4.6,7300],[11989,"VinWonders Phu Quoc Ticket","VinWonders Phu Quoc Ticket",4.5,5800]]};
+const KLS={datanla:10072,truclam:19697,banahill:13283,basket:24274,cuchi:1471,mekong:29887,halong:34034,ninhbinh:145586,puppet:35653,vinnt:11988,honthom:20750,vinpq:11989};
+const klSU=sid=>KLS[sid]?"https://www.klook.com/"+KLL+"/activity/"+KLS[sid]+"/?aid="+KAID:"";
+const klA=(sid,st)=>{const u=klSU(sid);return u?` <a class="ptour" href="${u}" target="_blank" rel="sponsored nofollow noopener"${st||""}>Klook ↗</a>`:""};
 const klUrl=k=>"https://www.klook.com/"+KLL+"/activity/"+k[0]+"/?aid="+KAID;
 const klMeta=k=>"★ "+k[3].toFixed(1)+"/5 · "+PL.rv.replace("%s",k[4].toLocaleString()+"+")+" · "+PL.klook;
 const klBox=ids=>{const seen=new Set(),L=[];for(const r of [0,1,2])ids.map(c=>[c,(KL[c]||[])[r]]).filter(x=>x[1]).sort((x,y)=>y[1][4]-x[1][4]).forEach(([c,k])=>{if(!seen.has(k[0])&&L.length<6){seen.add(k[0]);L.push([c,k])}});if(!L.length)return "";return `<!--klook--><div class="pop klb"><span class="adl">廣告</span><h3>${PL.kt}</h3><div class="popg">${L.map(([c,k])=>popCard(CITY[c].n,klUrl(k),POPKO?k[1]:k[2],klMeta(k))).join("")}</div><div class="klw"><ins class="klk-aff-widget" data-wid="150227" data-height="340px" data-adid="1705136" data-lang="" data-prod="search_vertical" data-currency=""><a href="https://www.klook.com/?aid=150227" target="_blank" rel="sponsored nofollow noopener">Klook.com</a></ins></div><p class="popn">${PL.knote}</p></div>`};
@@ -731,7 +734,7 @@ function plan(){
  return `<div class="sechead"><div><h2>推薦行程</h2><p>點選藍色文字可開啟景點資訊。</p></div></div>
  <div class="itabs">${PL.map(x=>`<button type="button" class="chip" data-plan="${x.id}" aria-pressed="${x.id===planId}">${x.n}</button>`).join("")}</div>
  <p class="note" style="margin:-6px 0 12px">${p.sub}</p>
- ${p.days.map((d,i)=>`<div class="day"><h3><span class="d">第${i+1}天</span>${d[0]}</h3><ul class="stops">${d[1].map(s=>`<li><span class="t">${s[0]}</span><div>${s[1]?`<button type="button" data-spot="${s[1]}">${SP[s[1]].n}</button>`:`<span class="s">自由活動</span>`}<p>${s[2]}${(()=>{const pr=(s[3]&&P[s[3]])||(s[1]&&PROD[s[1]]);return pr?` <a class="ptour" href="${pr[0]}" ${SP_REL}>檢視行程 ↗</a>`:""})()}</p></div></li>`).join("")}</ul></div>`).join("")}`;
+ ${p.days.map((d,i)=>`<div class="day"><h3><span class="d">第${i+1}天</span>${d[0]}</h3><ul class="stops">${d[1].map(s=>`<li><span class="t">${s[0]}</span><div>${s[1]?`<button type="button" data-spot="${s[1]}">${SP[s[1]].n}</button>`:`<span class="s">自由活動</span>`}<p>${s[2]}${(()=>{const pr=(s[3]&&P[s[3]])||(s[1]&&PROD[s[1]]);return pr?` <a class="ptour" href="${pr[0]}" ${SP_REL}>檢視行程 ↗</a>`:""})()}${klA(s[1])}</p></div></li>`).join("")}</ul></div>`).join("")}`;
 }
 function move(){
  const inter=[["峴港 → 會安","汽車 · Grab","約45分鐘","一般傍晚前往再返回"],["峴港 → 順化","汽車 · 火車","約2–2.5小時","坐火車可欣賞海雲嶺海岸風光"],["芽莊 → 大叻","汽車 · 大巴","約3–4小時","山路彎道多,注意暈車"],["河內 → 下龍灣","豪華巴士 · 旅遊車","約2.5–3小時","遊船套餐通常包含往返接送"],["河內 → 寧平","汽車 · 跟團","約2小時","可當天往返"],["河內 → 沙壩","臥鋪大巴 · 豪華巴士","約5–6小時","也有夜班火車(經老街)"],["胡志明市 → 古芝","汽車 · 跟團","約1.5–2小時","上午半日遊"],["河內 ↔ 胡志明市","國內航班","約2小時","越南航空 · 越捷航空 · 越竹航空"]];
