@@ -648,7 +648,7 @@ const CPH={dad:'banahill',hoi:'hoiold',hue:'huecit',cxr:'ponagar',dli:'xuanhuong
 const phImg=(id,eager)=>{const f=SP[id]?imgOf(SP[id]):id;return f?`<img class="ph" src="photos/${f}.webp" alt="" ${eager?'':'loading="lazy"'} decoding="async">`:''};
 /* state */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let saved=store.get("goviet-saved",[]),checked=store.get("goviet-check",[]),reg=store.get("goviet-reg","all"),rate=store.get("goviet-rate",5048);
+let saved=store.get("goviet-saved",[]),checked=store.get("goviet-check",[]),reg=store.get("goviet-reg","all"),rate=store.get("goviet-rate",5142);
 let month=new Date().getMonth(),cat="전체",cityF="all",q="",planId="cen",showSaved=false;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
@@ -677,15 +677,19 @@ function home(){
  ${dealBox(DEALS.filter(x=>inReg(x.c)))}
  ${(()=>{const L=(Object.keys(P).length?Object.values(P):Object.values(TPROD).filter(t=>t[3]>=20).map(t=>[tdUrl(t),t[1],t[2],t[3],t[4]])).filter(p=>p[3]>0&&inReg(p[4]));if(!L.length)return "";const fit=p=>WX[p[4]][month]==="d"?1:0;const top=L.sort((x,y)=>fit(y)-fit(x)||y[3]-x[3]).slice(0,6);return `<div class="sechead"><div><h2>${month+1}월 인기 투어</h2><p>이 달 날씨가 좋은 도시를 먼저, 후기가 많은 순으로 골랐어요. 평점·후기 수는 ${RATED} 마이리얼트립 기준이에요.</p></div></div>
  <div class="hot">${top.map((p,i)=>`<a class="hc" href="${p[0]}" ${SP_REL}><span class="hr">${i+1}</span><span class="hcity">${CITY[p[4]].n}${fit(p)?' · 여행 적기':''}</span><b>${p[1]}</b><span class="hs">★${p[2].toFixed(1)} · 후기 ${p[3].toLocaleString()}개</span><span class="hgo">상품 보기 ↗</span></a>`).join("")}</div><p class="note">광고 · 마이리얼트립 제휴 링크예요. 예약 시 운영자가 수수료를 받을 수 있어요.</p>`})()}
+ <div class="sechead"><div><h2>추천 일정</h2><p>처음 가는 사람이 많이 고르는 코스예요.</p></div><a class="btn" href="plans.html">전체 일정 →</a></div>
+ <div class="hplans">${PLANS.filter(x=>reg==="all"||({cen:"central",ntd:"south",nor:"north",sou:"south",ntb:"south",mui:"south",pqd:"south"})[x.id]===reg).map(x=>`<a class="hpl" href="plans.html#${x.id}"><b>${x.n}</b><span>${x.sub}</span><small>${x.days.length}일 코스 →</small></a>`).join("")}</div>
+ <div class="sechead"><div><h2>${PL.all}</h2><p>트립닷컴 인기순 상위권 중 후기가 많은 곳이에요.</p></div><a class="btn" href="#book">예약 모음 →</a></div>
+ <div class="popg">${cs.map(c=>{const h=(POPH[c.id]||[])[0];return h?popCard(c.n,hUrl(h),POPKO?h[1]:h[2],hMeta(h)):""}).join("")}</div><p class="note">광고 · 트립닷컴 제휴 링크예요. 예약 시 운영자가 수수료를 받을 수 있어요.</p>
  <div class="sechead"><div><h2>출국 전 필독</h2><p>2026년에 바뀐 규정부터 확인하세요.</p></div><a class="btn" href="#prep">준비물 체크리스트 →</a></div>
  <div class="must">${MUST.map(m=>`<div class="mc${m.w?' warn':''}">${m.k?`<span class="k">${m.k}</span>`:""}<b>${m.t}</b><span>${m.d}</span></div>`).join("")}</div>
  <div class="sechead"><div><h2>환율 계산기</h2><p>기준 환율은 직접 고칠 수 있고, 이 브라우저에 저장돼요.</p></div></div>
  <div class="box"><div class="fx"><div><label for="rate">100,000동 = 몇 원?</label><input id="rate" type="number" inputmode="decimal" value="${rate}"></div><div><label for="vnd">베트남 동(₫)</label><input id="vnd" type="number" inputmode="numeric" value="500000"></div></div>
  <p style="margin:12px 0 0">≈ <span class="fxout" id="fxout"></span></p>
  <div class="chips">${[20000,50000,100000,200000,500000].map(v=>`<button type="button" class="chip" data-vnd="${v}">${v.toLocaleString()}₫</button>`).join("")}</div>
- <p class="note">기본값 5,048원은 2026년 12월 5일 한 여행 정보 사이트에 게시된 '살 때' 환율이에요. 실제 환율은 은행 앱에서 확인하세요.</p></div>
+ <p class="note">기본값 5,142원은 2026년 12월 25일 시장 중간 환율이에요. 은행·환전소에서 살 때는 이보다 조금 비싸요. 실제 환율은 은행 앱에서 확인하세요.</p></div>
  <div class="sechead"><div><h2>인기 명소</h2><p>${reg==="all"?"전국":REG.find(r=>r[0]===reg)[1]} 대표 코스</p></div><a class="btn" href="#spots">전체 보기 →</a></div>
- <div class="grid">${SPOTS.filter(s=>inReg(s.c)).slice(0,8).map(spotCard).join("")}</div>`;
+ <div class="grid">${["banahill","hoiold","hopping","crazy","hoankiem","halong","cuchi","honthom","huecit"].map(id=>SPOTS.find(s=>s.id===id)).filter(s=>s&&inReg(s.c)).slice(0,8).map(spotCard).join("")}</div>`;
 }
 function cities(){
  return `<div class="sechead"><div><h2>도시 고르기</h2><p>인천 출발 직항 기준 대략적인 비행시간이에요. 항공편마다 달라요.</p></div></div>

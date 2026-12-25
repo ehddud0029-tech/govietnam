@@ -8,32 +8,32 @@ G = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1])
 BASE = "https://govietnam.org"
 LANGS = {
- "en": dict(host="www.trip.com", loc="&locale=en-US&curr=USD", sub="goviet_en", rate="3.88",
+ "en": dict(host="www.trip.com", loc="&locale=en-US&curr=USD", sub="goviet_en", rate="3.80",
    months='["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]',
    fx='"US$"+(v/100000*r).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})',
    money='x=>"US$"+Math.round(x).toLocaleString("en-US")',
-   fxnote="The default (US$3.88 per 100,000 dong) is the mid-market rate of 24 November 2026, about 25,800 dong to the dollar. Check your bank app for the real rate.",
+   fxnote="The default (US$3.80 per 100,000 dong) is the mid-market rate of 25 December 2026, about 26,300 dong to the dollar. Check your bank app for the real rate.",
    fxlabel="100,000 dong = US$",
    budget=[2,3,450,60,20,80,25,15,60], label="English"),
- "ja": dict(host="jp.trip.com", loc="&locale=ja-JP&curr=JPY", sub="goviet_ja", rate="604",
+ "ja": dict(host="jp.trip.com", loc="&locale=ja-JP&curr=JPY", sub="goviet_ja", rate="623",
    months='["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"]',
    fx='Math.round(v/100000*r).toLocaleString()+"円"',
    money='x=>Math.round(x).toLocaleString()+"円"',
-   fxnote="初期値の604円は2026年8月時点のおおよその市場レート(1円≒約165.7ドン)です。実際のレートは銀行アプリで確認してください。",
+   fxnote="初期値の623円は2026年12月25日の市場仲値(1円≒約160.5ドン)です。実際のレートは銀行アプリで確認してください。",
    fxlabel="10万ドン=(円)",
    budget=[2,3,60000,9000,3000,10000,4000,2000,8000], label="日本語"),
  "zh": dict(host="hk.trip.com", loc="&locale=zh-HK&curr=CNY", sub="goviet_zh", rate="25.7", hl="zh-Hans", font="SC",
    months='["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"]',
    fx='(v/100000*r).toLocaleString("zh-CN",{maximumFractionDigits:1})+"元"',
    money='x=>Math.round(x).toLocaleString()+"元"',
-   fxnote="默认值25.7元是2026年7月底的市场中间价(约1元≈3,890越南盾),实际汇率请在银行App中确认。",
+   fxnote="默认值25.7元是2026年12月25日的市场中间价(约1元≈3,890越南盾),实际汇率请在银行App中确认。",
    fxlabel="100,000越南盾 =(元)",
    budget=[2,3,3000,450,150,600,180,100,400], label="简体中文"),
  "zh-tw": dict(host="hk.trip.com", loc="&locale=zh-HK&curr=TWD", sub="goviet_tw", rate="127", hl="zh-Hant", font="TC",
    months='["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"]',
    fx='Math.round(v/100000*r).toLocaleString()+"元"',
    money='x=>Math.round(x).toLocaleString()+"元"',
-   fxnote="預設值127元是2026年11月24日的市場中間匯率(約1元新台幣≈786越南盾),實際匯率請在銀行App中確認。",
+   fxnote="預設值127元是2026年12月25日的市場中間匯率(約1元新台幣≈786越南盾),實際匯率請在銀行App中確認。",
    fxlabel="100,000越南盾 =(新台幣)",
    budget=[2,3,12000,2000,600,2500,800,400,1800], label="繁體中文"),
 }
@@ -69,10 +69,10 @@ def overrides(name, s, L, c):
         s = re.sub(r'\[(\d+),"[^"]*","([^"]*)",', r'[\1,"\2","\2",', s)
         s = re.sub(r'const DEALS=\[.*?\n\];', 'const DEALS=[];', s, count=1, flags=re.S)
         s = rep(s, "/* state */", "/* state */\nconst MONTHS=" + c["months"] + ";")
-        s = rep(s, 'store.get("goviet-rate",5048)', f'store.get("goviet-rate-{L}",{c["rate"]})')
+        s = rep(s, 'store.get("goviet-rate",5142)', f'store.get("goviet-rate-{L}",{c["rate"]})')
         s = rep(s, 'store.set("goviet-rate",rate)', f'store.set("goviet-rate-{L}",rate)')
         s = rep(s, 'Math.round(v/100000*r).toLocaleString()+"원"', c["fx"])
-        s = re.sub(r'<p class="note">기본값 5,048원[^<]*</p>', f'<p class="note">{c["fxnote"]}</p>', s, count=1)
+        s = re.sub(r'<p class="note">기본값 5,142원[^<]*</p>', f'<p class="note">{c["fxnote"]}</p>', s, count=1)
     if name == "gen.js":
         if L in ("ja", "zh", "zh-tw"):
             s = rep(s, '.join(", ") : "없음"', '.join("、") : "없음"')
@@ -86,8 +86,8 @@ def overrides(name, s, L, c):
             s = re.sub(r'(\["' + k + r'","[^"]*",)\d+\]', lambda m: m.group(1) + str(v) + "]", s, count=1)
         s = rep(s, 'const won=x=>Math.round(x).toLocaleString()+"원";', 'const won=' + c["money"] + ';')
         s = rep(s, 'const K="goviet-budget";', f'const K="goviet-budget-{L}";')
-        s = rep(s, 'id="rate" value="5048"', f'id="rate" value="{c["rate"]}"')
-        s = re.sub(r'<p class="note">기본값 5,048원[^<]*</p>', f'<p class="note">{c["fxnote"]}</p>', s, count=1)
+        s = rep(s, 'id="rate" value="5142"', f'id="rate" value="{c["rate"]}"')
+        s = re.sub(r'<p class="note">기본값 5,142원[^<]*</p>', f'<p class="note">{c["fxnote"]}</p>', s, count=1)
         s = rep(s, '100,000동 = (원)<input', c["fxlabel"] + '<input')
     return s
 
