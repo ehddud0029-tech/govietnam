@@ -6,8 +6,8 @@ const html = fs.readFileSync(src, "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 const body = scripts[scripts.length - 1][1];
 const dataPart = body.slice(body.indexOf("{") + 1, body.indexOf("/* state */"));
-const D = new Function(dataPart + "\nreturn {PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox,sbox,mbox};")();
-const {PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox, sbox, mbox} = D;
+const D = new Function(dataPart + "\nreturn {PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox,sbox,mbox,popBox};")();
+const {PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox, sbox, mbox, popBox} = D;
 const fileUrl = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
 const cred = id => { const x = PH[id]; return `사진: <a href="${fileUrl(x[0])}" target="_blank" rel="noopener">${esc(x[1])}</a> · ${x[3] ? `<a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a>` : x[2]} · Wikimedia Commons`; };
 const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
@@ -208,6 +208,7 @@ ${inter.length ? `<table class="stack"><thead><tr><th>구간</th><th>수단</th>
 </section>
 
 <section class="s" id="book"><h2>${c.n} 예약 바로가기</h2>
+${popBox(c.id, c.n)}
 <div class="bk">
  <a href="${MRT[c.id]}" ${SPONS}><b>${c.n} 투어 · 입장권 ↗</b><span>마이리얼트립 ${c.n} 상품 모아보기</span></a>
  <a href="https://kr.trip.com/hotels/list?city=${({dad:1356,hoi:1775,hue:1776,cxr:1777,dli:5204,han:286,hlb:1390,sgn:301,pqc:5649})[c.id]}&${TRIP}" ${SPONS}><b>${c.n} 숙소 ↗</b><span>트립닷컴 ${c.n} 호텔·리조트 목록</span></a>

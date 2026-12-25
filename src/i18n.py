@@ -65,6 +65,8 @@ def overrides(name, s, L, c):
         s = re.sub(r'const P=\{.*?\]\};', 'const P={};', s, count=1, flags=re.S)
         s = rep(s, 'trip_sub1=goviet_box"', f'trip_sub1={c["sub"]}_box{c["loc"]}"')
         s = rep(s, 'const MRTB=926;', 'const MRTB=0;')
+        s = rep(s, 'const POPKO=1;', 'const POPKO=0;')
+        s = re.sub(r'\[(\d+),"[^"]*","([^"]*)",', r'[\1,"\2","\2",', s)
         s = re.sub(r'const DEALS=\[.*?\n\];', 'const DEALS=[];', s, count=1, flags=re.S)
         s = rep(s, "/* state */", "/* state */\nconst MONTHS=" + c["months"] + ";")
         s = rep(s, 'store.get("goviet-rate",5048)', f'store.get("goviet-rate-{L}",{c["rate"]})')
@@ -117,7 +119,7 @@ def build(L, c):
         if name != "split.js":
             s, miss = apply(s, tr)
             miss = [m for m in miss if not m.startswith(("//", "/*"))]
-            if miss: print(L, name, "untranslated:", miss[:5])
+            if miss: print(L, name, "untranslated:", miss[:40])
         open(os.path.join(wd, name), "w", encoding="utf8").write(s)
     od = os.path.join(OUT, L); os.makedirs(od, exist_ok=True)
     run = lambda *a: subprocess.run(["node", *a], check=True, capture_output=True, text=True)
