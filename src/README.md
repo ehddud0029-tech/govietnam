@@ -50,3 +50,11 @@ bana 5009871, hanCruise 5542181, mika 4901286, haNight 3795284, haDay 4901275, m
 hueTombs 3441351, ntHop 3510284, vinNT 4447805, ntMud 5541563, ntCity 3510254, sand 3442880, dlDay 4393889,
 coaster 5541509, hnCity 5820635, puppet 5905287, ninhbinh 3880869, sapa 5905488, halong 3880867, cuchi 5836245,
 mekong 5541477, sgScoot 5541437, pqCable 3443012, pqSafari 3885297, pqHop 4773048, pqPepper 5029231
+banaQR 6079649, banaHoi 3520244, hoiFull 3795277, hoiEco 3520254, ntSoi 3159964, ntDesert 3510271, dlFromNT 3441446,
+hlKo 3888147, muine 4901366, muineSun 3442887, pqTreasure 3888053, pqSmall 5541928 (added 2026-12-25 for POPT)
+
+## Popular picks (POPT / POPH in app.html)
+- POPT: per-city MyRealTrip tours, chosen by "many viewed" count on `https://www.myrealtrip.com/search?tab=tour&q=<city>`.
+- POPH: per-city Trip.com hotels `[hotelId, Korean name, English name, score/10, reviews]`, chosen from
+  `https://kr.trip.com/hotels/<city>-hotels-list-<id>/` (popularity order, first 30) by most reviews with score 8.5+.
+  Links: `https://kr.trip.com/hotels/detail/?hotelId=<id>&` + TRIP. Non-Korean pages show the English name.
