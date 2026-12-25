@@ -667,7 +667,7 @@ function spotCard(s){
 }
 function home(){
  const cs=CITIES.filter(c=>inReg(c.id));
- setTimeout(()=>{window.sboxInit&&sboxInit();window.mrtInit&&mrtInit()},0);
+ setTimeout(()=>{window.sboxInit&&sboxInit();window.mrtInit&&mrtInit();window.fxLive&&fxLive()},0);
  const best=cs.filter(c=>WX[c.id][month]==="d").map(c=>c.n);
  return `${sbox(cs[0]?cs[0].id:"dad")}${mbox("home")}<div class="sechead"><div><h2>${month+1}월엔 어디가 좋을까</h2><p>월을 누르면 도시별 날씨가 바뀌어요. 빨간 점은 이번 달이에요.</p></div></div>
  <div class="board"><div class="months" role="group" aria-label="월 선택">${Array.from({length:12},(_,i)=>`<button type="button" class="month${i===new Date().getMonth()?' now':''}" data-m="${i}" aria-pressed="${i===month}">${i+1}월</button>`).join("")}</div>
@@ -687,7 +687,7 @@ function home(){
  <div class="box"><div class="fx"><div><label for="rate">100,000동 = 몇 원?</label><input id="rate" type="number" inputmode="decimal" value="${rate}"></div><div><label for="vnd">베트남 동(₫)</label><input id="vnd" type="number" inputmode="numeric" value="500000"></div></div>
  <p style="margin:12px 0 0">≈ <span class="fxout" id="fxout"></span></p>
  <div class="chips">${[20000,50000,100000,200000,500000].map(v=>`<button type="button" class="chip" data-vnd="${v}">${v.toLocaleString()}₫</button>`).join("")}</div>
- <p class="note">기본값 5,142원은 2026년 12월 25일 시장 중간 환율이에요. 은행·환전소에서 살 때는 이보다 조금 비싸요. 실제 환율은 은행 앱에서 확인하세요.</p></div>
+ <p class="note fxnote">기본값 5,142원은 2026년 12월 25일 시장 중간 환율이에요. 은행·환전소에서 살 때는 이보다 조금 비싸요. 실제 환율은 은행 앱에서 확인하세요.</p></div>
  <div class="sechead"><div><h2>인기 명소</h2><p>${reg==="all"?"전국":REG.find(r=>r[0]===reg)[1]} 대표 코스</p></div><a class="btn" href="#spots">전체 보기 →</a></div>
  <div class="grid">${["banahill","hoiold","hopping","crazy","hoankiem","halong","cuchi","honthom","huecit"].map(id=>SPOTS.find(s=>s.id===id)).filter(s=>s&&inReg(s.c)).slice(0,8).map(spotCard).join("")}</div>`;
 }

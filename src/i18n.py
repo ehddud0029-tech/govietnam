@@ -72,7 +72,7 @@ def overrides(name, s, L, c):
         s = rep(s, 'store.get("goviet-rate",5142)', f'store.get("goviet-rate-{L}",{c["rate"]})')
         s = rep(s, 'store.set("goviet-rate",rate)', f'store.set("goviet-rate-{L}",rate)')
         s = rep(s, 'Math.round(v/100000*r).toLocaleString()+"원"', c["fx"])
-        s = re.sub(r'<p class="note">기본값 5,142원[^<]*</p>', f'<p class="note">{c["fxnote"]}</p>', s, count=1)
+        s = re.sub(r'<p class="note fxnote">기본값 5,142원[^<]*</p>', f'<p class="note fxnote">{c["fxnote"]}</p>', s, count=1)
     if name == "gen.js":
         if L in ("ja", "zh", "zh-tw"):
             s = rep(s, '.join(", ") : "없음"', '.join("、") : "없음"')
@@ -87,7 +87,7 @@ def overrides(name, s, L, c):
         s = rep(s, 'const won=x=>Math.round(x).toLocaleString()+"원";', 'const won=' + c["money"] + ';')
         s = rep(s, 'const K="goviet-budget";', f'const K="goviet-budget-{L}";')
         s = rep(s, 'id="rate" value="5142"', f'id="rate" value="{c["rate"]}"')
-        s = re.sub(r'<p class="note">기본값 5,142원[^<]*</p>', f'<p class="note">{c["fxnote"]}</p>', s, count=1)
+        s = re.sub(r'<p class="note fxnote">기본값 5,142원[^<]*</p>', f'<p class="note fxnote">{c["fxnote"]}</p>', s, count=1)
         s = rep(s, '100,000동 = (원)<input', c["fxlabel"] + '<input')
     return s
 
