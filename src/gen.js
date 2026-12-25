@@ -172,7 +172,7 @@ footer p{margin:4px 0}.clinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bo
 
 <main class="wrap">
 ${sbox(c.id)}
-<p class="disc">이 페이지의 마이리얼트립·트립닷컴 파트너 링크로 예약이 이루어지면 운영자가 소정의 수수료를 받아요. 예약자가 내는 금액은 같아요.</p>
+<p class="disc">이 페이지의 마이리얼트립·트립닷컴·클룩 파트너 링크로 예약이 이루어지면 운영자가 소정의 수수료를 받아요. 예약자가 내는 금액은 같아요.</p>
 ${dealBox(DEALS.filter(x => x.c === c.id))}
 ${mbox(c.id)}
 
@@ -232,7 +232,7 @@ ${faq.map(f => `<details><summary>${f[0]}</summary><div>${f[1]}</div></details>`
  <nav class="clinks" aria-label="주제별 가이드"><a href="stay.html">숙소 지역</a><a href="plans.html">추천 일정</a><a href="transport.html">교통</a><a href="arrival.html">공항 도착</a><a href="food.html">음식</a><a href="massage.html">마사지</a><a href="budget.html">예산·환전</a><a href="prep.html">여행 준비</a><a href="faq.html">FAQ</a><a href="credits.html">사진 출처</a></nav>
  <nav class="clinks" aria-label="도시별 가이드">${CITIES.map(x => `<a href="${PAGE[x.id]}">${x.n} 여행 가이드</a>`).join("")}</nav>
  <p><b>go.viet</b> · 정보 기준일 2026년 12월 5일. 입국·환전·벌금 규정은 바뀔 수 있으니 출발 전 외교부 해외안전여행과 evisa.gov.vn에서 다시 확인하세요.</p>
- <p>이 사이트의 마이리얼트립·트립닷컴 파트너 링크로 예약이 이루어지면 운영자가 소정의 수수료를 받습니다.</p>
+ <p>이 사이트의 마이리얼트립·트립닷컴·클룩 파트너 링크로 예약이 이루어지면 운영자가 소정의 수수료를 받습니다.</p>
 </div></footer>
 </body>
 </html>

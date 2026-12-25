@@ -277,7 +277,7 @@ footer p{margin:4px 0}
  <p><b>go.viet</b> · ベトナム旅行ガイド</p>
  <p>情報は2026年12月5日時点。入国・両替・罰金のルールは変わることがあるため、出発前に外務省 海外安全ホームページとベトナム公式サイト(evisa.gov.vn)で再確認してください。</p>
  <p>観光地の写真はウィキメディア・コモンズの自由ライセンス(CC BY・CC BY-SA・CC0・パブリックドメイン)画像をリサイズして使用しています。作者とライセンスは <a href="credits" style="color:#fff">写真クレジット</a>に掲載しています。</p>
- <p>このサイトのTrip.comパートナーリンクから予約が成立すると、運営者が所定の手数料を受け取ります。予約者の追加負担はありません。</p>
+ <p>このサイトのTrip.com・Klookパートナーリンクから予約が成立すると、運営者が所定の手数料を受け取ります。予約者の追加負担はありません。</p>
 </div></footer>
 
 <script>
@@ -754,7 +754,7 @@ function book(){
  return `<div class="sechead"><div><h2>予約する</h2><p>航空券・宿・送迎・ツアーを一か所で。料金とキャンセル規定を必ず比較しましょう。</p></div></div>
  ${sbox("dad")}
  ${mbox("booking")}
- <p class="disc">このページのMyrealtrip・Trip.com・Klookのパートナーリンクから予約されると、運営者が少額の手数料を受け取ります。お支払い金額は変わりません。</p>
+ <p class="disc">このページのTrip.com・Klookのパートナーリンクから予約されると、運営者が少額の手数料を受け取ります。お支払い金額は変わりません。</p>
  <div class="box" style="margin-top:14px"><h3>${PL.all}</h3><div class="popg">${CITIES.map(c=>{const h=(POPH[c.id]||[])[0];return h?popCard(c.n,hUrl(h),POPKO?h[1]:h[2],hMeta(h)):""}).join("")}</div></div>
  <div style="margin-top:14px">${klBox(CITIES.map(c=>c.id))}</div>
  <div class="bk">${BOOK.map(b=>`<div class="bkc"><b>${b[0]}</b><p>${b[1]}</p><a class="btn primary" href="${AFF[b[2]]}" target="_blank" rel="sponsored nofollow noopener">${b[3]} ↗</a></div>`).join("")}</div>

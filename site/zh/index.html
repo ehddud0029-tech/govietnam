@@ -277,7 +277,7 @@ footer p{margin:4px 0}
  <p><b>go.viet</b> · 越南旅行指南</p>
  <p>信息更新于2026年12月5日。入境、换汇与罚款规定可能变化,出发前请再到越南官方电子签证网站(evisa.gov.vn)和本国外交部门的旅行提示确认。</p>
  <p>景点图片为维基共享资源(Wikimedia Commons)上采用自由许可(CC BY、CC BY-SA、CC0、公有领域)的图片,经缩放后使用。作者与许可信息见 <a href="credits" style="color:#fff">图片来源</a>。</p>
- <p>通过本站Trip.com合作链接预订时,运营者可能获得少量佣金,您支付的价格不变。</p>
+ <p>通过本站Trip.com、Klook合作链接预订时,运营者可能获得少量佣金,您支付的价格不变。</p>
 </div></footer>
 
 <script>
@@ -754,7 +754,7 @@ function book(){
  return `<div class="sechead"><div><h2>预订</h2><p>机票、住宿、接送、行程一站搞定,务必比较价格和取消规则。</p></div></div>
  ${sbox("dad")}
  ${mbox("booking")}
- <p class="disc">通过本页的 Myrealtrip、Trip.com、Klook 合作链接预订时，运营者会获得少量佣金，您支付的价格不变。</p>
+ <p class="disc">通过本页的 Trip.com、Klook 合作链接预订时，运营者会获得少量佣金，您支付的价格不变。</p>
  <div class="box" style="margin-top:14px"><h3>${PL.all}</h3><div class="popg">${CITIES.map(c=>{const h=(POPH[c.id]||[])[0];return h?popCard(c.n,hUrl(h),POPKO?h[1]:h[2],hMeta(h)):""}).join("")}</div></div>
  <div style="margin-top:14px">${klBox(CITIES.map(c=>c.id))}</div>
  <div class="bk">${BOOK.map(b=>`<div class="bkc"><b>${b[0]}</b><p>${b[1]}</p><a class="btn primary" href="${AFF[b[2]]}" target="_blank" rel="sponsored nofollow noopener">${b[3]} ↗</a></div>`).join("")}</div>

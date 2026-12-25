@@ -277,7 +277,7 @@ footer p{margin:4px 0}
  <p><b>go.viet</b> · Vietnam Travel Guide</p>
  <p>Information as of 5 December 2026. Entry, currency and fine rules can change, so check your government’s travel advice and Vietnam’s official e-visa site (evisa.gov.vn) before you go.</p>
  <p>Spot photos are free-licensed images (CC BY, CC BY-SA, CC0, public domain) from Wikimedia Commons, resized. Authors and licenses are listed on <a href="credits" style="color:#fff">Photo credits</a>.</p>
- <p>If you book through the Trip.com partner links on this site, the operator may earn a small commission. You pay the same price.</p>
+ <p>If you book through the Trip.com and Klook partner links on this site, the operator may earn a small commission. You pay the same price.</p>
 </div></footer>
 
 <script>
@@ -754,7 +754,7 @@ function book(){
  return `<div class="sechead"><div><h2>Book</h2><p>Flights, stays, transfers and tours in one place. Always compare prices and cancellation rules.</p></div></div>
  ${sbox("dad")}
  ${mbox("booking")}
- <p class="disc">If you book through the Myrealtrip, Trip.com or Klook partner links on this page, the site owner earns a small commission. You pay the same price.</p>
+ <p class="disc">If you book through the Trip.com or Klook partner links on this page, the site owner earns a small commission. You pay the same price.</p>
  <div class="box" style="margin-top:14px"><h3>${PL.all}</h3><div class="popg">${CITIES.map(c=>{const h=(POPH[c.id]||[])[0];return h?popCard(c.n,hUrl(h),POPKO?h[1]:h[2],hMeta(h)):""}).join("")}</div></div>
  <div style="margin-top:14px">${klBox(CITIES.map(c=>c.id))}</div>
  <div class="bk">${BOOK.map(b=>`<div class="bkc"><b>${b[0]}</b><p>${b[1]}</p><a class="btn primary" href="${AFF[b[2]]}" target="_blank" rel="sponsored nofollow noopener">${b[3]} ↗</a></div>`).join("")}</div>
