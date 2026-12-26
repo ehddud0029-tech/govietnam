@@ -6,8 +6,8 @@ const html = fs.readFileSync(src, "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 const body = scripts[scripts.length - 1][1];
 const dataPart = body.slice(body.indexOf("{") + 1, body.indexOf("/* state */"));
-const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox,sbox,mbox,popBox,klA};")();
-const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox, sbox, mbox, popBox, klA} = D;
+const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox,sbox,mbox,popBox,klA,KL,KLS,POPT,POPKO,SEASON,SEAL,KLL};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox, sbox, mbox, popBox, klA, KL, KLS, POPT, POPKO, SEASON, SEAL, KLL} = D;
 const HSLUG={dad:"da-nang-1356",hoi:"hoi-an-1775",hue:"hue-1776",cxr:"nha-trang-1777",dli:"dalat-5204",han:"hanoi-286",hlb:"halong-bay-1390",sgn:"ho-chi-minh-city-301",pqc:"phu-quoc-island-5649"};
 const hotelList=id=>{const [sl,n]=HSLUG[id].split(/-(?=\d+$)/);return `https://kr.trip.com/hotels/${sl}-hotels-list-${n}/?${TRIP}`};
 const fileUrl = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
@@ -24,9 +24,36 @@ const BANLBL = {"명소":"입장권 · 시내 투어","자연":"투어 · 크루
 const tpOf = s => TPROD[TSPOT[s.id] || TCITY[s.c]];
 const tripUrl = s => `https://kr.trip.com/things-to-do/detail/${tpOf(s)[0]}/?${TRIP}`;
 const tlab = t => t[2] ? `트립닷컴 · ★${t[2].toFixed(1)} · 후기 ${t[3].toLocaleString()}개` : "트립닷컴 · 추천 상품";
-const banner = (s, c) => PROD[s.id]
-  ? `<div class="ban"><span class="adl">광고</span><a class="b1" href="${PROD[s.id][0]}" ${SPONS}><small>${PROD[s.id][2] ? `마이리얼트립 · ★${PROD[s.id][2].toFixed(1)} · 후기 ${PROD[s.id][3].toLocaleString()}개` : "마이리얼트립 · 추천 투어"}</small><b>${PROD[s.id][1]} ↗</b></a><a class="b2" href="${tripUrl(s)}" ${SPONS}>트립닷컴 인기 상품 비교 ↗</a></div>`
-  : `<div class="ban"><span class="adl">광고</span><a class="b1" href="${tripUrl(s)}" ${SPONS}><small>${tlab(tpOf(s))}</small><b>${tpOf(s)[1]} ↗</b></a><a class="b2" href="${MRT[c.id]}" ${SPONS}>마이리얼트립 ${c.n} 상품 ↗</a></div>`;
+const KLID = Object.fromEntries(Object.values(KL).flat().map(k => [k[0], k]));
+const KLURL = k => `https://www.klook.com/${KLL}/activity/${k[0]}/?aid=150227`;
+// 같은 도시 페이지에서 같은 상품이 반복되지 않도록 카드마다 다른 후보를 고른다
+const bannersFor = (spots, c) => {
+  const used = new Set();
+  const kItem = k => ({t:"kl", u:KLURL(k), ti:POPKO ? k[1] : k[2], r:k[3], n:k[4]});
+  const tItem = t => ({t:"trip", u:`https://kr.trip.com/things-to-do/detail/${t[0]}/?${TRIP}`, ti:t[1], r:t[2], n:t[3]});
+  // 1) 그 명소에 딱 맞는 상품 (마이리얼트립 지정 상품 → 클룩 지정 상품 → 트립닷컴 지정 상품)
+  const own = s => {
+    const C = [];
+    if (PROD[s.id]) C.push({t:"mrt", u:PROD[s.id][0], ti:PROD[s.id][1], r:PROD[s.id][2], n:PROD[s.id][3]});
+    if (KLS[s.id] && KLID[KLS[s.id]]) C.push(kItem(KLID[KLS[s.id]]));
+    if (TSPOT[s.id] && TPROD[TSPOT[s.id]]) C.push(tItem(TPROD[TSPOT[s.id]]));
+    return C;
+  };
+  // 2) 남는 카드에는 같은 도시의 다른 인기 상품
+  const pool = [...(KL[c.id] || []).map(kItem), ...(POPT[c.id] || []).map(k => P[k]).filter(Boolean).map(q => ({t:"mrt", u:q[0], ti:q[1], r:q[2], n:q[3]})),
+    ...Object.values(TPROD).filter(t => t[4] === c.id).sort((x, y) => (y[3] || 0) - (x[3] || 0)).map(tItem)];
+  const picks = spots.map(s => { const p = own(s).find(x => !used.has(x.u)); if (p) used.add(p.u); return p; });
+  spots.forEach((s, i) => { if (picks[i]) return; const p = pool.find(x => !used.has(x.u)) || own(s)[0] || (tpOf(s) && tItem(tpOf(s))); if (p) { used.add(p.u); picks[i] = p; } });
+  return spots.map((s, i) => {
+    const pick = picks[i];
+    if (!pick) return "";
+    const lab = pick.t === "mrt" ? (pick.r ? `마이리얼트립 · ★${pick.r.toFixed(1)} · 후기 ${pick.n.toLocaleString()}개` : "마이리얼트립 · 추천 투어")
+      : pick.t === "kl" ? `클룩 · ★${pick.r.toFixed(1)} · 후기 ${pick.n.toLocaleString()}+개` : tlab([0, pick.ti, pick.r, pick.n]);
+    const b2 = pick.t === "trip" ? `<a class="b2" href="${MRT[c.id]}" ${SPONS}>마이리얼트립 ${c.n} 상품 ↗</a>` : `<a class="b2" href="${tripUrl(s)}" ${SPONS}>트립닷컴 인기 상품 비교 ↗</a>`;
+    return `<div class="ban"><span class="adl">광고</span><a class="b1" href="${pick.u}" ${SPONS}><small>${lab}</small><b>${pick.ti} ↗</b></a>${b2}</div>`;
+  });
+};
+
 const MON = Array.from({length:12}, (_, i) => i + 1 + "월");
 
 function page(c) {
@@ -35,12 +62,13 @@ function page(c) {
   const wx = WX[c.id];
   const goodM = [...wx].map((k, i) => k === "d" ? i + 1 : 0).filter(Boolean);
   const rainM = [...wx].map((k, i) => k === "r" ? i + 1 : 0).filter(Boolean);
+  const ga = w => { const ch = w.trim().slice(-1).charCodeAt(0); const bat = ch >= 0xAC00 && ch <= 0xD7A3 ? (ch - 0xAC00) % 28 > 0 : /[013678]$/.test(w.trim()); return String.fromCharCode(bat ? 0xC774 : 0xAC00); };
   const range = a => a.length ? a.map(m => m + "월").join(", ") : "없음";
   const foods = FOOD.filter(f => FOOD_KEY[c.id].some(k => f[3].includes(k)));
   const plan = PLANS.find(p => p.id === PLAN_OF[c.id]);
   const inter = INTER.filter(r => r[4].includes(c.id));
   const faq = [
-    [`${c.n} 여행은 몇 월이 가장 좋아요?`, `${c.best}가 가장 무난해요. 건기(여행 적기)는 ${range(goodM)}, 우기는 ${range(rainM)}예요.`],
+    [`${c.n} 여행은 몇 월이 가장 좋아요?`, `${c.best}${ga(c.best)} 가장 무난해요. 건기(여행 적기)는 ${range(goodM)}, 우기는 ${range(rainM)}이에요.`],
     [`인천에서 ${c.n}까지 비행시간은?`, `${c.fly}. 직항 편수와 시간은 항공사·시즌마다 달라요.`],
     [`${c.n} 공항에서 시내까지 어떻게 가요?`, `${c.air}. Grab이나 미리 예약한 픽업 차량이 편해요.`],
     [`${c.n}에서 꼭 가 볼 곳은?`, spots.length ? spots.slice(0, 4).map(s => s.n).join(", ") + "부터 시작하세요." : `${c.n} 일대 명소를 둘러보세요.`],
@@ -179,13 +207,14 @@ ${dealBox(DEALS.filter(x => x.c === c.id))}
 ${mbox(c.id)}
 
 <section class="s" id="weather"><h2>${c.n} 월별 날씨와 여행 적기</h2>
-<p class="lead">건기(여행 적기)는 ${range(goodM)}, 우기는 ${range(rainM)}예요. 같은 달이라도 해마다 차이가 있어요.</p>
+<p class="lead">건기(여행 적기)는 ${range(goodM)}, 우기는 ${range(rainM)}이에요. 같은 달이라도 해마다 차이가 있어요.</p>
 <div class="wx">${[...wx].map((k, i) => `<div class="k-${k}"><b>${MON[i]}</b>${WXL[k]}</div>`).join("")}</div>
+${((mp) => mp.length ? `<h3 class="smh">${c.n} 월별 추천 명소</h3><div class="smo">${mp.map(([m, x]) => `<a href="seasons.html#m${m}"><b>${MON[m - 1]}</b><span>${x.t}</span></a>`).join("")}</div>` : "")(SEASON.flatMap((m, i) => m.filter(x => x.c === c.id).map(x => [i + 1, x])))}
 </section>
 
 <section class="s" id="spots"><h2>${c.n} 가볼 만한 곳 ${spots.length}곳</h2>
 <p class="lead">소요 시간과 현지에서 알아 두면 좋은 팁을 함께 정리했어요.</p>
-<div class="spots">${spots.map(s => `<article class="sp"><figure class="spf"><img src="photos/${PH[s.id] ? s.id : (ALTIMG[s.id] || CATIMG[s.cat])}.webp" alt="${PH[s.id] ? esc(s.n) : ""}" loading="lazy" decoding="async"><figcaption>${PH[s.id] ? cred(s.id) : "분류별 일러스트 이미지예요. 실제 모습과 달라요."}</figcaption></figure><span class="m">${s.cat} · 소요 ${s.t}</span><h3>${s.n}</h3><span class="vi">${esc(s.vi)}</span><p>${s.d}</p><div class="tip">${s.tip}</div><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.vi + " " + c.vi)}" target="_blank" rel="noopener" style="font-size:14px;margin-top:6px">구글 지도에서 보기 ↗</a>${banner(s, c)}</article>`).join("")}</div>
+<div class="spots">${((B) => spots.map((s, si) => `<article class="sp"><figure class="spf"><img src="photos/${PH[s.id] ? s.id : (ALTIMG[s.id] || CATIMG[s.cat])}.webp" alt="${PH[s.id] ? esc(s.n) : ""}" loading="lazy" decoding="async"><figcaption>${PH[s.id] ? cred(s.id) : "분류별 일러스트 이미지예요. 실제 모습과 달라요."}</figcaption></figure><span class="m">${s.cat} · 소요 ${s.t}</span><h3>${s.n}</h3><span class="vi">${esc(s.vi)}</span><p>${s.d}</p><div class="tip">${s.tip}</div><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.vi + " " + c.vi)}" target="_blank" rel="noopener" style="font-size:14px;margin-top:6px">구글 지도에서 보기 ↗</a>${B[si]}</article>`).join(""))(bannersFor(spots, c))}</div>
 ${c.id === "han" ? "" : ""}
 </section>
 
@@ -233,7 +262,7 @@ ${faq.map(f => `<details><summary>${f[0]}</summary><div>${f[1]}</div></details>`
 <footer><div class="wrap">
  <nav class="clinks" aria-label="주제별 가이드"><a href="stay.html">숙소 지역</a><a href="plans.html">추천 일정</a><a href="transport.html">교통</a><a href="arrival.html">공항 도착</a><a href="food.html">음식</a><a href="massage.html">마사지</a><a href="budget.html">예산·환전</a><a href="prep.html">여행 준비</a><a href="faq.html">FAQ</a><a href="credits.html">사진 출처</a></nav>
  <nav class="clinks" aria-label="도시별 가이드">${CITIES.map(x => `<a href="${PAGE[x.id]}">${x.n} 여행 가이드</a>`).join("")}</nav>
- <p><b>go.viet</b> · 정보 기준일 2026년 12월 5일. 입국·환전·벌금 규정은 바뀔 수 있으니 출발 전 외교부 해외안전여행과 evisa.gov.vn에서 다시 확인하세요.</p>
+ <p><b>go.viet</b> · 정보 기준일 2026년 12월 26일. 입국·환전·벌금 규정은 바뀔 수 있으니 출발 전 외교부 해외안전여행과 evisa.gov.vn에서 다시 확인하세요.</p>
  <p>이 사이트의 마이리얼트립·트립닷컴·클룩 파트너 링크로 예약이 이루어지면 운영자가 소정의 수수료를 받습니다.</p>
 </div></footer>
 </body>

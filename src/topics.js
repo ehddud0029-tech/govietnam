@@ -95,7 +95,7 @@ ${body}
 <footer><div class="wrap">
  <nav class="clinks" aria-label="주제별 가이드">${TOPICS.map(([f, n]) => `<a href="${f}">${n}</a>`).join("")}<a href="credits.html">사진 출처</a></nav>
  <nav class="clinks" aria-label="도시별 가이드">${CITIES.map(x => `<a href="${PAGE[x.id]}">${x.n} 여행 가이드</a>`).join("")}</nav>
- <p><b>go.viet</b> · 정보 기준일 2026년 12월 5일. 입국·환전·벌금 규정은 바뀔 수 있으니 출발 전 외교부 해외안전여행과 evisa.gov.vn에서 다시 확인하세요.</p>
+ <p><b>go.viet</b> · 정보 기준일 2026년 12월 26일. 입국·환전·벌금 규정은 바뀔 수 있으니 출발 전 외교부 해외안전여행과 evisa.gov.vn에서 다시 확인하세요.</p>
  <p>이 사이트의 마이리얼트립·트립닷컴 파트너 링크로 예약이 이루어지면 운영자가 소정의 수수료를 받습니다.</p>
 </div></footer>
 ${script ? `<script>{${script}}</script>` : ""}
