@@ -309,6 +309,23 @@ hoankiem:"Hanoi city tour",vanmieu:"Hanoi city tour",mausol:"Hanoi city tour",tr
 benthanh:"Ho Chi Minh city tour",postoff:"Ho Chi Minh city tour",warmus:"War Remnants Museum",indep:"Independence Palace",cuchi:"Cu Chi Tunnels",mekong:"Mekong Delta tour",nguyenhue:"Saigon night tour",skydeck:"Saigon Skydeck",thienhau:"Cho Lon tour",
 honthom:"Hon Thom cable car",vinpq:"VinWonders Phu Quoc",sunset:"Sunset Town Phu Quoc",saobeach:"Phu Quoc island tour",dnmkt:"Phu Quoc night market tour",hoquoc:"Phu Quoc south island tour",pepper:"Phu Quoc north island tour"};
 const TPROD={
+ hanNight:[61838007,"峴港瀚江夜遊船",4.3,172,"dad"],
+ dnNight:[48248900,"峴港夜遊（五行山、山茶半島日落、瀚江遊船）",0,0,"dad"],
+ hoiLantern:[98302572,"會安夜間遊船+放河燈",0,0,"hoi"],
+ hoiEvening:[35012052,"會安傍晚徒步遊+燈籠船+夜市",0,0,"hoi"],
+ hoiCoco:[36568727,"椰林村簸箕船+會安徒步遊+夜市",0,0,"hoi"],
+ hueDragon:[98428957,"順化私人龍舟日落遊船",0,0,"hue"],
+ huePriv:[47466232,"峴港/會安出發順化私人一日遊（皇城、寺廟、皇陵）",5.0,4,"hue"],
+ hueHalf:[16079584,"順化市區半日遊（皇城、天姥寺、龍舟、皇陵）",0,0,"hue"],
+ hueGroup:[47475404,"順化皇城一日跟團遊（峴港/會安出發）",4.6,106,"hue"],
+ sgnAM:[115767376,"胡志明市上午遊（獨立宮、大教堂、中央郵局、戰爭遺蹟博物館）",0,0,"sgn"],
+ sgnFood:[101113040,"胡志明市摩托車街頭美食之旅",4.8,24,"sgn"],
+ hnCity:[96571795,"河內市區一日遊（文廟、胡志明陵、火車街）",0,0,"han"],
+ ntCity:[107084250,"芽莊市區遊+巴霍瀑布（龍山寺、婆那加、洪宗）",0,0,"cxr"],
+ hlPort:[104596270,"下龍港出發下龍灣一日遊船（驚訝洞、天堂洞、迪託普島）",0,0,"hlb"],
+ hl5:[61297997,"下龍灣五星遊船一日遊（皮划艇、竹筏）",4.0,7,"hlb"],
+ dlLang:[103677109,"大叻下午半日遊：朗邊山與卡丁車",0,0,"dli"],
+ dlCulture:[31237418,"大叻文化一日遊（金谷、拉村、火車站）",0,0,"dli"],
  bana:[47314327,"巴拿山·黃金橋全天導覽遊(峴港·會安出發)",4.5,408,"dad"],
  hanCruise:[100303595,"峴港瀚江夜景遊船(美山號)",4.8,107,"dad"],
  marbleHoi:[47501050,"五行山+會安古鎮導覽遊(酒店接送)",4.4,97,"dad"],
@@ -335,12 +352,13 @@ const TPROD={
  pqCable:[58936447,"富國島南部海島浮潛+跨海纜車",4.5,10,"pqc"],
  pqVin:[55284796,"富國島珍珠樂園·野生動物園一日(門票·接送)",5.0,2,"pqc"]};
 const TCITY={dad:"bana",hoi:"basket",hue:"hueWalk",cxr:"ntHop",dli:"dlFalls",han:"hnFood",hlb:"halongDay",sgn:"cuchiMekong",pqc:"pqHop"};
-const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"marbleHoi",linhung:"marbleHoi",dragon:"hanCruise",hancruise:"hanCruise",mykhe:"cham",mikazuki:"mika",
- hoiold:"basket",chuacau:"basket",hoinight:"basket",wishboat:"basket",basket:"basket",anbang:"cham",myson:"myson",
- huecit:"hueWalk",thienmu:"hueWalk",dongba:"hueWalk",dragonboat:"hueWalk",khaidinh:"hueDay",tuduc:"hueDay",minhmang:"hueDay",
+const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"dnNight",linhung:"marbleHoi",dragon:"hanCruise",hancruise:"hanNight",mykhe:"cham",mikazuki:"mika",
+ hoiold:"basket",chuacau:"hoiCoco",hoinight:"hoiEvening",wishboat:"hoiLantern",basket:"basket",anbang:"cham",myson:"myson",
+ huecit:"hueWalk",thienmu:"hueWalk",dongba:"hueGroup",dragonboat:"hueDragon",khaidinh:"hueDay",tuduc:"huePriv",minhmang:"hueHalf",
  hopping:"ntHop",mud:"ntMud",datanla:"dlCoaster",crazy:"dlCoaster",ninhbinh:"ninhbinh",sapa:"sapa",train:"hnFood",
- halong:"halongDay",sungsot:"halongDay",titop:"halongDay",luon:"halongDay",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
- honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin"};
+ halong:"halongDay",sungsot:"halongDay",titop:"hlPort",luon:"hl5",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
+ honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin",
+ indep:"sgnAM",nguyenhue:"sgnFood",vanmieu:"hnCity",ponagar:"ntCity",langbiang:"dlLang",xuanhuong:"dlCulture"};
 const tpOf=s=>TPROD[TSPOT[s.id]||TCITY[s.c]];
 const tdUrl=t=>"https://hk.trip.com/things-to-do/detail/"+t[0]+"/?"+TRIP;
 const tlabel=t=>t[2]?`Trip.com · ★${t[2].toFixed(1)} · ${t[3].toLocaleString()}條評價`:"Trip.com · 推薦";
@@ -418,7 +436,7 @@ const EVT=[
  "中部(峴港、會安)進入旱季,是最舒適的時候。",
  "4月30日(南方解放日)至5月1日(勞動節)假期前夕,國內遊客開始增多。",
  "4月30日至5月1日假期期間,海濱度假區的住宿很緊張。",
- "峴港國際煙花節(DIFF)通常在6–7月舉辦,具體日期以每年公佈為準。",
+ "峴港國際煙花節(DIFF)通常在5月底至7月初的週六晚舉行。2027年日程尚未公佈。",
  "中部進入盛夏旺季。北部和南部是雨季,注意午後陣雨。",
  "北部(河內、下龍灣)可能受颱風影響,遊船有時停航。",
  "9月2日是國慶假期。2027年中秋節(農曆八月十五)是9月15日。",
@@ -630,7 +648,7 @@ const phImg=(id,eager)=>{const f=SP[id]?imgOf(SP[id]):id;return f?`<img class="p
 const SEASON=[
  [{c:"dli",s:"xuanhuong",t:"大叻櫻花(梅櫻桃)季",w:"大叻的櫻花是冬季開花的喜馬拉雅野櫻。盛開期通常在1月下旬至2月中旬,每年會相差一兩週。春香湖和陳興道街是最有名的賞花點。",h:"從芽莊開車3~4小時,或從連姜機場開車約40分鐘到市區。",k:"dlDay"},
   {c:"hoi",s:"hoiold",t:"會安滿月燈籠夜(1月21日)",w:"每個農曆十四的晚上,古城會關掉電燈,只點燈籠和蠟燭。2027年1月是21日。",h:"從峴港市區開車約45分鐘。很多行程把簸箕船和夜景安排在一起。",k:"haNight"}],
- [{c:"sgn",s:"nguyenhue",t:"阮惠花街(春節)",w:"胡志明市最有代表性的春節活動:春節前約一週,市中心大道會佈置花卉造景。2027年春節是2月6日,花街日期會在節前另行公佈。",h:"從市政廳前往西貢河方向步行遊覽。春節前後很多商店和餐廳休息。",k:"sgScoot"},
+ [{c:"sgn",s:"nguyenhue",t:"阮惠花街(2月2日至10日)",w:"胡志明市最有代表性的春節活動,市中心大道佈滿花卉造景。2027年於春節(2月6日)前四天、2月2日晚開幕,持續9天至2月10日晚。",h:"從市政廳前往西貢河方向步行遊覽。春節前後很多商店和餐廳休息。",k:"sgScoot"},
   {c:"hoi",s:"wishboat",t:"會安元宵滿月燈籠(2月19日)",w:"春節後的第一個滿月燈籠夜是一年中最熱鬧、最華麗的。2027年是2月19日。",h:"日落前到達,在秋盆河坐放燈船。",k:"haNight"}],
  [{c:"dad",s:"banahill",t:"巴拿山旱季",w:"峴港2~4月是旱季,更有機會清楚看到金橋和山下風景,也沒有盛夏那麼熱。",h:"從峴港市區開車約40分鐘。提前買含纜車的門票可以避開售票處排隊。",k:"banaQR"},
   {c:"pqc",s:"honthom",t:"富國島香島跨海纜車",w:"富國島11~3月是旱季。海面平靜清澈,從纜車上能清楚看到南部諸島。",h:"從陽東市區開車約40分鐘到南部纜車站。",k:"pqCable"}],

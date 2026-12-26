@@ -309,6 +309,23 @@ hoankiem:"Hanoi city tour",vanmieu:"Hanoi city tour",mausol:"Hanoi city tour",tr
 benthanh:"Ho Chi Minh city tour",postoff:"Ho Chi Minh city tour",warmus:"War Remnants Museum",indep:"Independence Palace",cuchi:"Cu Chi Tunnels",mekong:"Mekong Delta tour",nguyenhue:"Saigon night tour",skydeck:"Saigon Skydeck",thienhau:"Cho Lon tour",
 honthom:"Hon Thom cable car",vinpq:"VinWonders Phu Quoc",sunset:"Sunset Town Phu Quoc",saobeach:"Phu Quoc island tour",dnmkt:"Phu Quoc night market tour",hoquoc:"Phu Quoc south island tour",pepper:"Phu Quoc north island tour"};
 const TPROD={
+ hanNight:[61838007,"岘港瀚江夜游船",4.3,172,"dad"],
+ dnNight:[48248900,"岘港夜游（五行山、山茶半岛日落、瀚江游船）",0,0,"dad"],
+ hoiLantern:[98302572,"会安夜间游船+放河灯",0,0,"hoi"],
+ hoiEvening:[35012052,"会安傍晚徒步游+灯笼船+夜市",0,0,"hoi"],
+ hoiCoco:[36568727,"椰林村簸箕船+会安徒步游+夜市",0,0,"hoi"],
+ hueDragon:[98428957,"顺化私人龙舟日落游船",0,0,"hue"],
+ huePriv:[47466232,"岘港/会安出发顺化私人一日游（皇城、寺庙、皇陵）",5.0,4,"hue"],
+ hueHalf:[16079584,"顺化市区半日游（皇城、天姥寺、龙舟、皇陵）",0,0,"hue"],
+ hueGroup:[47475404,"顺化皇城一日跟团游（岘港/会安出发）",4.6,106,"hue"],
+ sgnAM:[115767376,"胡志明市上午游（独立宫、大教堂、中央邮局、战争遗迹博物馆）",0,0,"sgn"],
+ sgnFood:[101113040,"胡志明市摩托车街头美食之旅",4.8,24,"sgn"],
+ hnCity:[96571795,"河内市区一日游（文庙、胡志明陵、火车街）",0,0,"han"],
+ ntCity:[107084250,"芽庄市区游+巴霍瀑布（龙山寺、婆那加、洪宗）",0,0,"cxr"],
+ hlPort:[104596270,"下龙港出发下龙湾一日游船（惊讶洞、天堂洞、迪托普岛）",0,0,"hlb"],
+ hl5:[61297997,"下龙湾五星游船一日游（皮划艇、竹筏）",4.0,7,"hlb"],
+ dlLang:[103677109,"大叻下午半日游：朗边山与卡丁车",0,0,"dli"],
+ dlCulture:[31237418,"大叻文化一日游（金谷、拉村、火车站）",0,0,"dli"],
  bana:[47314327,"巴拿山·黄金桥全天导览游(岘港·会安出发)",4.5,408,"dad"],
  hanCruise:[100303595,"岘港瀚江夜景游船(美山号)",4.8,107,"dad"],
  marbleHoi:[47501050,"五行山+会安古镇导览游(酒店接送)",4.4,97,"dad"],
@@ -335,12 +352,13 @@ const TPROD={
  pqCable:[58936447,"富国岛南部海岛浮潜+跨海缆车",4.5,10,"pqc"],
  pqVin:[55284796,"富国岛珍珠乐园·野生动物园一日(门票·接送)",5.0,2,"pqc"]};
 const TCITY={dad:"bana",hoi:"basket",hue:"hueWalk",cxr:"ntHop",dli:"dlFalls",han:"hnFood",hlb:"halongDay",sgn:"cuchiMekong",pqc:"pqHop"};
-const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"marbleHoi",linhung:"marbleHoi",dragon:"hanCruise",hancruise:"hanCruise",mykhe:"cham",mikazuki:"mika",
- hoiold:"basket",chuacau:"basket",hoinight:"basket",wishboat:"basket",basket:"basket",anbang:"cham",myson:"myson",
- huecit:"hueWalk",thienmu:"hueWalk",dongba:"hueWalk",dragonboat:"hueWalk",khaidinh:"hueDay",tuduc:"hueDay",minhmang:"hueDay",
+const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"dnNight",linhung:"marbleHoi",dragon:"hanCruise",hancruise:"hanNight",mykhe:"cham",mikazuki:"mika",
+ hoiold:"basket",chuacau:"hoiCoco",hoinight:"hoiEvening",wishboat:"hoiLantern",basket:"basket",anbang:"cham",myson:"myson",
+ huecit:"hueWalk",thienmu:"hueWalk",dongba:"hueGroup",dragonboat:"hueDragon",khaidinh:"hueDay",tuduc:"huePriv",minhmang:"hueHalf",
  hopping:"ntHop",mud:"ntMud",datanla:"dlCoaster",crazy:"dlCoaster",ninhbinh:"ninhbinh",sapa:"sapa",train:"hnFood",
- halong:"halongDay",sungsot:"halongDay",titop:"halongDay",luon:"halongDay",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
- honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin"};
+ halong:"halongDay",sungsot:"halongDay",titop:"hlPort",luon:"hl5",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
+ honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin",
+ indep:"sgnAM",nguyenhue:"sgnFood",vanmieu:"hnCity",ponagar:"ntCity",langbiang:"dlLang",xuanhuong:"dlCulture"};
 const tpOf=s=>TPROD[TSPOT[s.id]||TCITY[s.c]];
 const tdUrl=t=>"https://hk.trip.com/things-to-do/detail/"+t[0]+"/?"+TRIP;
 const tlabel=t=>t[2]?`Trip.com · ★${t[2].toFixed(1)} · ${t[3].toLocaleString()}条评价`:"Trip.com · 推荐";
@@ -418,7 +436,7 @@ const EVT=[
  "中部(岘港、会安)进入旱季,是最舒适的时候。",
  "4月30日(南方解放日)至5月1日(劳动节)假期前夕,国内游客开始增多。",
  "4月30日至5月1日假期期间,海滨度假区的住宿很紧张。",
- "岘港国际烟花节(DIFF)通常在6–7月举办,具体日期以每年公布为准。",
+ "岘港国际烟花节(DIFF)通常在5月底至7月初的周六晚举行。2027年日程尚未公布。",
  "中部进入盛夏旺季。北部和南部是雨季,注意午后阵雨。",
  "北部(河内、下龙湾)可能受台风影响,游船有时停航。",
  "9月2日是国庆假期。2027年中秋节(农历八月十五)是9月15日。",
@@ -630,7 +648,7 @@ const phImg=(id,eager)=>{const f=SP[id]?imgOf(SP[id]):id;return f?`<img class="p
 const SEASON=[
  [{c:"dli",s:"xuanhuong",t:"大叻樱花(梅樱桃)季",w:"大叻的樱花是冬季开花的喜马拉雅野樱。盛开期通常在1月下旬至2月中旬,每年会相差一两周。春香湖和陈兴道街是最有名的赏花点。",h:"从芽庄开车3~4小时,或从连姜机场开车约40分钟到市区。",k:"dlDay"},
   {c:"hoi",s:"hoiold",t:"会安满月灯笼夜(1月21日)",w:"每个农历十四的晚上,古城会关掉电灯,只点灯笼和蜡烛。2027年1月是21日。",h:"从岘港市区开车约45分钟。很多行程把簸箕船和夜景安排在一起。",k:"haNight"}],
- [{c:"sgn",s:"nguyenhue",t:"阮惠花街(春节)",w:"胡志明市最有代表性的春节活动:春节前约一周,市中心大道会布置花卉造景。2027年春节是2月6日,花街日期会在节前另行公布。",h:"从市政厅前往西贡河方向步行游览。春节前后很多商店和餐厅休息。",k:"sgScoot"},
+ [{c:"sgn",s:"nguyenhue",t:"阮惠花街(2月2日至10日)",w:"胡志明市最有代表性的春节活动,市中心大道布满花卉造景。2027年于春节(2月6日)前四天、2月2日晚开幕,持续9天至2月10日晚。",h:"从市政厅前往西贡河方向步行游览。春节前后很多商店和餐厅休息。",k:"sgScoot"},
   {c:"hoi",s:"wishboat",t:"会安元宵满月灯笼(2月19日)",w:"春节后的第一个满月灯笼夜是一年中最热闹、最华丽的。2027年是2月19日。",h:"日落前到达,在秋盆河坐放灯船。",k:"haNight"}],
  [{c:"dad",s:"banahill",t:"巴拿山旱季",w:"岘港2~4月是旱季,更有机会清楚看到金桥和山下风景,也没有盛夏那么热。",h:"从岘港市区开车约40分钟。提前买含缆车的门票可以避开售票处排队。",k:"banaQR"},
   {c:"pqc",s:"honthom",t:"富国岛香岛跨海缆车",w:"富国岛11~3月是旱季。海面平静清澈,从缆车上能清楚看到南部诸岛。",h:"从阳东市区开车约40分钟到南部缆车站。",k:"pqCable"}],

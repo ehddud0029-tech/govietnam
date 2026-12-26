@@ -309,6 +309,23 @@ hoankiem:"Hanoi city tour",vanmieu:"Hanoi city tour",mausol:"Hanoi city tour",tr
 benthanh:"Ho Chi Minh city tour",postoff:"Ho Chi Minh city tour",warmus:"War Remnants Museum",indep:"Independence Palace",cuchi:"Cu Chi Tunnels",mekong:"Mekong Delta tour",nguyenhue:"Saigon night tour",skydeck:"Saigon Skydeck",thienhau:"Cho Lon tour",
 honthom:"Hon Thom cable car",vinpq:"VinWonders Phu Quoc",sunset:"Sunset Town Phu Quoc",saobeach:"Phu Quoc island tour",dnmkt:"Phu Quoc night market tour",hoquoc:"Phu Quoc south island tour",pepper:"Phu Quoc north island tour"};
 const TPROD={
+ hanNight:[61838007,"Han River night boat cruise, Da Nang",4.3,172,"dad"],
+ dnNight:[48248900,"Da Nang night tour (Marble Mountains, Son Tra sunset, Han River cruise)",0,0,"dad"],
+ hoiLantern:[98302572,"Hoi An night boat ride + floating lantern",0,0,"hoi"],
+ hoiEvening:[35012052,"Hoi An evening walking tour + lantern boat + night market",0,0,"hoi"],
+ hoiCoco:[36568727,"Coconut village basket boat + Hoi An walking tour + night market",0,0,"hoi"],
+ hueDragon:[98428957,"Hue private dragon boat sunset cruise",0,0,"hue"],
+ huePriv:[47466232,"Hue private day tour from Da Nang/Hoi An (citadel, pagoda, royal tombs)",5.0,4,"hue"],
+ hueHalf:[16079584,"Hue half-day city tour (citadel, Thien Mu, dragon boat, royal tomb)",0,0,"hue"],
+ hueGroup:[47475404,"Hue Imperial City full-day group tour (from Da Nang/Hoi An)",4.6,106,"hue"],
+ sgnAM:[115767376,"Ho Chi Minh City morning tour (Independence Palace, cathedral, post office, War Remnants Museum)",0,0,"sgn"],
+ sgnFood:[101113040,"Ho Chi Minh City street food tour by motorbike",4.8,24,"sgn"],
+ hnCity:[96571795,"Hanoi city day tour (Temple of Literature, Ho Chi Minh Mausoleum, Train Street)",0,0,"han"],
+ ntCity:[107084250,"Nha Trang city tour + Ba Ho waterfalls (Long Son, Po Nagar, Hon Chong)",0,0,"cxr"],
+ hlPort:[104596270,"Ha Long Bay day cruise from Ha Long port (Sung Sot, Luon, Ti Top)",0,0,"hlb"],
+ hl5:[61297997,"Ha Long Bay 5-star full-day cruise (kayak, bamboo boat)",4.0,7,"hlb"],
+ dlLang:[103677109,"Da Lat afternoon half-day: Langbiang Mountain & go-kart",0,0,"dli"],
+ dlCulture:[31237418,"Da Lat full-day culture tour (Golden Valley, Lat village, train station)",0,0,"dli"],
  bana:[47314327,"Ba Na Hills & Golden Bridge full-day guided tour (from Da Nang/Hoi An)",4.5,408,"dad"],
  hanCruise:[100303595,"Da Nang Han River night cruise (My Son cruise)",4.8,107,"dad"],
  marbleHoi:[47501050,"Marble Mountains + Hoi An Ancient Town guided tour (hotel pickup)",4.4,97,"dad"],
@@ -335,12 +352,13 @@ const TPROD={
  pqCable:[58936447,"Phu Quoc southern islands snorkeling + sea cable car",4.5,10,"pqc"],
  pqVin:[55284796,"VinWonders & Safari Phu Quoc day (tickets + pickup)",5.0,2,"pqc"]};
 const TCITY={dad:"bana",hoi:"basket",hue:"hueWalk",cxr:"ntHop",dli:"dlFalls",han:"hnFood",hlb:"halongDay",sgn:"cuchiMekong",pqc:"pqHop"};
-const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"marbleHoi",linhung:"marbleHoi",dragon:"hanCruise",hancruise:"hanCruise",mykhe:"cham",mikazuki:"mika",
- hoiold:"basket",chuacau:"basket",hoinight:"basket",wishboat:"basket",basket:"basket",anbang:"cham",myson:"myson",
- huecit:"hueWalk",thienmu:"hueWalk",dongba:"hueWalk",dragonboat:"hueWalk",khaidinh:"hueDay",tuduc:"hueDay",minhmang:"hueDay",
+const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"dnNight",linhung:"marbleHoi",dragon:"hanCruise",hancruise:"hanNight",mykhe:"cham",mikazuki:"mika",
+ hoiold:"basket",chuacau:"hoiCoco",hoinight:"hoiEvening",wishboat:"hoiLantern",basket:"basket",anbang:"cham",myson:"myson",
+ huecit:"hueWalk",thienmu:"hueWalk",dongba:"hueGroup",dragonboat:"hueDragon",khaidinh:"hueDay",tuduc:"huePriv",minhmang:"hueHalf",
  hopping:"ntHop",mud:"ntMud",datanla:"dlCoaster",crazy:"dlCoaster",ninhbinh:"ninhbinh",sapa:"sapa",train:"hnFood",
- halong:"halongDay",sungsot:"halongDay",titop:"halongDay",luon:"halongDay",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
- honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin"};
+ halong:"halongDay",sungsot:"halongDay",titop:"hlPort",luon:"hl5",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
+ honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin",
+ indep:"sgnAM",nguyenhue:"sgnFood",vanmieu:"hnCity",ponagar:"ntCity",langbiang:"dlLang",xuanhuong:"dlCulture"};
 const tpOf=s=>TPROD[TSPOT[s.id]||TCITY[s.c]];
 const tdUrl=t=>"https://www.trip.com/things-to-do/detail/"+t[0]+"/?"+TRIP;
 const tlabel=t=>t[2]?`Trip.com · ★${t[2].toFixed(1)} · ${t[3].toLocaleString()} reviews`:"Trip.com · recommended";
@@ -418,7 +436,7 @@ const EVT=[
  "Central Vietnam (Da Nang, Hoi An) is entering the dry season and at its most pleasant.",
  "Just before the 30 April (Reunification Day) to 1 May (Labor Day) holiday, domestic travel starts to pick up.",
  "The 30 April–1 May holiday fills up beach-town hotels.",
- "The Da Nang International Fireworks Festival (DIFF) usually runs in June–July. Check each year’s schedule.",
+ "The Da Nang International Fireworks Festival (DIFF) usually runs on Saturday nights from late May to early July. The 2027 dates have not been announced yet.",
  "Peak summer season in the center. The north and south are rainy, so plan for afternoon showers.",
  "The north (Hanoi, Ha Long Bay) can be hit by typhoons, and cruises are sometimes canceled.",
  "National Day holiday on 2 September. Mid-Autumn Festival 2027 (15th day of the 8th lunar month) falls on 15 September.",
@@ -630,7 +648,7 @@ const phImg=(id,eager)=>{const f=SP[id]?imgOf(SP[id]):id;return f?`<img class="p
 const SEASON=[
  [{c:"dli",s:"xuanhuong",t:"Da Lat cherry blossom season",w:"Da Lat’s cherry trees are a Himalayan wild cherry that blooms in winter. Peak bloom is usually late January to mid-February and shifts by a week or two each year. Xuan Huong Lake and Tran Hung Dao Street are the best-known spots.",h:"3–4 hours by car from Nha Trang, or about 40 minutes by car from Lien Khuong Airport to the city.",k:"dlDay"},
   {c:"hoi",s:"hoiold",t:"Hoi An full-moon lantern night (21 Jan)",w:"On the 14th night of every lunar month the old town switches off its electric lights and glows with lanterns and candles. In January 2027 it falls on the 21st.",h:"About 45 minutes by car from central Da Nang. Many tours combine a basket boat ride with the night view.",k:"haNight"}],
- [{c:"sgn",s:"nguyenhue",t:"Nguyen Hue Flower Street (Tet)",w:"Ho Chi Minh City’s signature Tet event: the downtown boulevard is decorated with flower displays for about a week before the new year. Tet 2027 is on 6 February; the flower street dates are announced separately beforehand.",h:"Walk from City Hall toward the Saigon River. Many shops and restaurants close around Tet itself.",k:"sgScoot"},
+ [{c:"sgn",s:"nguyenhue",t:"Nguyen Hue Flower Street (2–10 Feb)",w:"Ho Chi Minh City’s signature Tet event, with the downtown boulevard decorated in flower displays. In 2027 it opens on the evening of 2 February, four days before Tet (6 February), and runs for nine days until the night of 10 February.",h:"Walk from City Hall toward the Saigon River. Many shops and restaurants close around Tet itself.",k:"sgScoot"},
   {c:"hoi",s:"wishboat",t:"Hoi An first full moon of the year (19 Feb)",w:"The first full-moon lantern night after Tet is the busiest and brightest of the year. In 2027 it is on 19 February.",h:"Arrive before sunset and take a wish-lantern boat on the Thu Bon River.",k:"haNight"}],
  [{c:"dad",s:"banahill",t:"Ba Na Hills in the dry season",w:"Da Nang’s dry season runs February to April, so you have a better chance of clear views of the Golden Bridge, and it is cooler than midsummer.",h:"About 40 minutes by car from central Da Nang. Buying a ticket with the cable car included in advance saves queueing at the counter.",k:"banaQR"},
   {c:"pqc",s:"honthom",t:"Phu Quoc Hon Thom sea cable car",w:"Phu Quoc’s dry season runs November to March. The sea is calm and clear, so the southern islands look sharp from the cable car.",h:"About 40 minutes by car from Duong Dong to the cable car station in the south.",k:"pqCable"}],

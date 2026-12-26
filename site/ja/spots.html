@@ -309,6 +309,23 @@ hoankiem:"Hanoi city tour",vanmieu:"Hanoi city tour",mausol:"Hanoi city tour",tr
 benthanh:"Ho Chi Minh city tour",postoff:"Ho Chi Minh city tour",warmus:"War Remnants Museum",indep:"Independence Palace",cuchi:"Cu Chi Tunnels",mekong:"Mekong Delta tour",nguyenhue:"Saigon night tour",skydeck:"Saigon Skydeck",thienhau:"Cho Lon tour",
 honthom:"Hon Thom cable car",vinpq:"VinWonders Phu Quoc",sunset:"Sunset Town Phu Quoc",saobeach:"Phu Quoc island tour",dnmkt:"Phu Quoc night market tour",hoquoc:"Phu Quoc south island tour",pepper:"Phu Quoc north island tour"};
 const TPROD={
+ hanNight:[61838007,"ダナン ハン川ナイトボートクルーズ",4.3,172,"dad"],
+ dnNight:[48248900,"ダナン ナイトツアー（五行山・ソンチャ半島の夕日・ハン川クルーズ）",0,0,"dad"],
+ hoiLantern:[98302572,"ホイアン夜のボート＋灯籠流し",0,0,"hoi"],
+ hoiEvening:[35012052,"ホイアン夕方ウォーキングツアー＋灯籠ボート＋ナイトマーケット",0,0,"hoi"],
+ hoiCoco:[36568727,"ココナッツ村バスケットボート＋ホイアン散策＋ナイトマーケット",0,0,"hoi"],
+ hueDragon:[98428957,"フエ 貸切ドラゴンボート サンセットクルーズ",0,0,"hue"],
+ huePriv:[47466232,"ダナン・ホイアン発 フエ貸切ツアー（王宮・寺院・皇帝廟）",5.0,4,"hue"],
+ hueHalf:[16079584,"フエ市内半日ツアー（王宮・ティエンムー寺・ドラゴンボート・皇帝廟）",0,0,"hue"],
+ hueGroup:[47475404,"フエ王宮 終日グループツアー（ダナン・ホイアン発）",4.6,106,"hue"],
+ sgnAM:[115767376,"ホーチミン午前ツアー（統一会堂・大聖堂・中央郵便局・戦争証跡博物館）",0,0,"sgn"],
+ sgnFood:[101113040,"ホーチミン バイクで巡る屋台グルメツアー",4.8,24,"sgn"],
+ hnCity:[96571795,"ハノイ市内1日ツアー（文廟・ホーチミン廟・トレインストリート）",0,0,"han"],
+ ntCity:[107084250,"ニャチャン市内ツアー＋バーホー滝（ロンソン寺・ポーナガル・ホンチョン）",0,0,"cxr"],
+ hlPort:[104596270,"ハロン港発 ハロン湾日帰りクルーズ（スンソット・ルオン・ティートップ）",0,0,"hlb"],
+ hl5:[61297997,"ハロン湾5つ星クルーズ終日ツアー（カヤック・竹ボート）",4.0,7,"hlb"],
+ dlLang:[103677109,"ダラット午後半日：ランビアン山＆ゴーカート",0,0,"dli"],
+ dlCulture:[31237418,"ダラット文化1日ツアー（ゴールデンバレー・ラット村・駅）",0,0,"dli"],
  bana:[47314327,"バーナーヒルズ&ゴールデンブリッジ1日ガイドツアー(ダナン・ホイアン発)",4.5,408,"dad"],
  hanCruise:[100303595,"ダナン ハン川夜景クルーズ(ミーソンクルーズ)",4.8,107,"dad"],
  marbleHoi:[47501050,"五行山+ホイアン旧市街ガイドツアー(ホテル送迎)",4.4,97,"dad"],
@@ -335,12 +352,13 @@ const TPROD={
  pqCable:[58936447,"フーコック南部の島シュノーケリング+海上ロープウェイ",4.5,10,"pqc"],
  pqVin:[55284796,"ヴィンワンダーズ&サファリ フーコック1日(入場券・送迎)",5.0,2,"pqc"]};
 const TCITY={dad:"bana",hoi:"basket",hue:"hueWalk",cxr:"ntHop",dli:"dlFalls",han:"hnFood",hlb:"halongDay",sgn:"cuchiMekong",pqc:"pqHop"};
-const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"marbleHoi",linhung:"marbleHoi",dragon:"hanCruise",hancruise:"hanCruise",mykhe:"cham",mikazuki:"mika",
- hoiold:"basket",chuacau:"basket",hoinight:"basket",wishboat:"basket",basket:"basket",anbang:"cham",myson:"myson",
- huecit:"hueWalk",thienmu:"hueWalk",dongba:"hueWalk",dragonboat:"hueWalk",khaidinh:"hueDay",tuduc:"hueDay",minhmang:"hueDay",
+const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"dnNight",linhung:"marbleHoi",dragon:"hanCruise",hancruise:"hanNight",mykhe:"cham",mikazuki:"mika",
+ hoiold:"basket",chuacau:"hoiCoco",hoinight:"hoiEvening",wishboat:"hoiLantern",basket:"basket",anbang:"cham",myson:"myson",
+ huecit:"hueWalk",thienmu:"hueWalk",dongba:"hueGroup",dragonboat:"hueDragon",khaidinh:"hueDay",tuduc:"huePriv",minhmang:"hueHalf",
  hopping:"ntHop",mud:"ntMud",datanla:"dlCoaster",crazy:"dlCoaster",ninhbinh:"ninhbinh",sapa:"sapa",train:"hnFood",
- halong:"halongDay",sungsot:"halongDay",titop:"halongDay",luon:"halongDay",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
- honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin"};
+ halong:"halongDay",sungsot:"halongDay",titop:"hlPort",luon:"hl5",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
+ honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin",
+ indep:"sgnAM",nguyenhue:"sgnFood",vanmieu:"hnCity",ponagar:"ntCity",langbiang:"dlLang",xuanhuong:"dlCulture"};
 const tpOf=s=>TPROD[TSPOT[s.id]||TCITY[s.c]];
 const tdUrl=t=>"https://jp.trip.com/things-to-do/detail/"+t[0]+"/?"+TRIP;
 const tlabel=t=>t[2]?`Trip.com・★${t[2].toFixed(1)}・口コミ${t[3].toLocaleString()}件`:"Trip.com・おすすめ";
@@ -418,7 +436,7 @@ const EVT=[
  "乾季に入った中部(ダナン・ホイアン)が最も快適な時期です。",
  "4月30日(南部解放記念日)〜5月1日(メーデー)の連休直前で、国内旅行者が増え始めます。",
  "4月30日〜5月1日の連休でビーチリゾートの宿が混みます。",
- "ダナン国際花火大会(DIFF)は例年6〜7月に開催。日程は毎年の発表を確認してください。",
+ "ダナン国際花火大会(DIFF)は例年5月末〜7月初めの土曜夜に開かれます。2027年の日程はまだ発表されていません。",
  "中部は真夏の繁忙期。北部・南部は雨季なので午後のスコールに備えましょう。",
  "北部(ハノイ・ハロン湾)は台風の影響でクルーズが欠航することもあります。",
  "9月2日は国慶節の連休。2027年の中秋節(旧暦8月15日)は9月15日です。",
@@ -630,7 +648,7 @@ const phImg=(id,eager)=>{const f=SP[id]?imgOf(SP[id]):id;return f?`<img class="p
 const SEASON=[
  [{c:"dli",s:"xuanhuong",t:"ダラットの桜(マイアンダオ)シーズン",w:"ダラットの桜は冬に咲くヒマラヤザクラです。見頃は例年1月下旬〜2月中旬で、年によって1〜2週間前後します。スアンフーン湖とチャンフンダオ通りが代表的な名所です。",h:"ニャチャンから車で3〜4時間、またはリエンクオン空港から市内まで車で約40分です。",k:"dlDay"},
   {c:"hoi",s:"hoiold",t:"ホイアン満月のランタンの夜(1月21日)",w:"毎月旧暦14日の夜は旧市街の電灯を消し、ランタンとろうそくだけが灯ります。2027年1月は21日です。",h:"ダナン市内から車で約45分。バスケットボートと夜景をセットにしたツアーが多いです。",k:"haNight"}],
- [{c:"sgn",s:"nguyenhue",t:"グエンフエ花通り(テト)",w:"テト(旧正月)の直前から1週間ほど、ホーチミン中心部が花のオブジェで彩られる代表的な正月行事です。2027年のテトは2月6日で、花通りの日程はテト前に別途発表されます。",h:"市庁舎前からサイゴン川に向かって歩いて見て回ります。テト当日前後は休む店や飲食店が多いです。",k:"sgScoot"},
+ [{c:"sgn",s:"nguyenhue",t:"グエンフエ花通り(2月2〜10日)",w:"ホーチミン中心部が花のオブジェで彩られる代表的な正月行事です。2027年はテト(2月6日)の4日前、2月2日の夜に始まり、2月10日の夜まで9日間開かれます。",h:"市庁舎前からサイゴン川に向かって歩いて見て回ります。テト当日前後は休む店や飲食店が多いです。",k:"sgScoot"},
   {c:"hoi",s:"wishboat",t:"ホイアン元宵の満月ランタン(2月19日)",w:"テト後最初の満月のランタンの夜は1年で最もにぎやかで華やかです。2027年は2月19日です。",h:"日没前に着いて、トゥボン川の灯籠流しボートに乗ってみてください。",k:"haNight"}],
  [{c:"dad",s:"banahill",t:"乾季のバーナーヒルズ",w:"ダナンは2〜4月が乾季なので、ゴールデンブリッジや山麓の景色をきれいに見られる可能性が高く、真夏ほど暑くありません。",h:"ダナン市内から車で約40分。ケーブルカー込みの入場券を事前に買えば窓口の列を避けられます。",k:"banaQR"},
   {c:"pqc",s:"honthom",t:"フーコック・ホントム海上ケーブルカー",w:"フーコックは11〜3月が乾季です。海が穏やかで澄んでいて、ケーブルカーから南部の島々がはっきり見えます。",h:"ズオンドン市内から南のケーブルカー駅まで車で約40分です。",k:"pqCable"}],

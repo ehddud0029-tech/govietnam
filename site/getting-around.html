@@ -309,6 +309,23 @@ hoankiem:"Hanoi city tour",vanmieu:"Hanoi city tour",mausol:"Hanoi city tour",tr
 benthanh:"Ho Chi Minh city tour",postoff:"Ho Chi Minh city tour",warmus:"War Remnants Museum",indep:"Independence Palace",cuchi:"Cu Chi Tunnels",mekong:"Mekong Delta tour",nguyenhue:"Saigon night tour",skydeck:"Saigon Skydeck",thienhau:"Cho Lon tour",
 honthom:"Hon Thom cable car",vinpq:"VinWonders Phu Quoc",sunset:"Sunset Town Phu Quoc",saobeach:"Phu Quoc island tour",dnmkt:"Phu Quoc night market tour",hoquoc:"Phu Quoc south island tour",pepper:"Phu Quoc north island tour"};
 const TPROD={
+ hanNight:[61838007,"다낭 한강 야간 보트 크루즈",4.3,172,"dad"],
+ dnNight:[48248900,"다낭 야간 투어 (오행산·선짜반도 노을·한강 크루즈)",0,0,"dad"],
+ hoiLantern:[98302572,"호이안 야간 보트 + 소원등 띄우기",0,0,"hoi"],
+ hoiEvening:[35012052,"호이안 저녁 워킹 투어 + 등불 보트 + 야시장",0,0,"hoi"],
+ hoiCoco:[36568727,"코코넛 마을 바구니배 + 호이안 워킹 투어 + 야시장",0,0,"hoi"],
+ hueDragon:[98428957,"후에 프라이빗 용선 선셋 크루즈",0,0,"hue"],
+ huePriv:[47466232,"다낭·호이안 출발 후에 프라이빗 투어 (왕궁·사원·왕릉)",5.0,4,"hue"],
+ hueHalf:[16079584,"후에 시내 반나절 투어 (왕궁·티엔무·용선·왕릉)",0,0,"hue"],
+ hueGroup:[47475404,"후에 왕궁 종일 그룹 투어 (다낭·호이안 출발)",4.6,106,"hue"],
+ sgnAM:[115767376,"호치민 오전 투어 (독립궁·대성당·중앙우체국·전쟁박물관)",0,0,"sgn"],
+ sgnFood:[101113040,"호치민 오토바이 스트리트 푸드 투어",4.8,24,"sgn"],
+ hnCity:[96571795,"하노이 시티 일일 투어 (문묘·호치민 묘소·기찻길)",0,0,"han"],
+ ntCity:[107084250,"나트랑 시티 투어 + 바호 폭포 (롱선사·포나가르·혼쫑)",0,0,"cxr"],
+ hlPort:[104596270,"하롱항 출발 하롱베이 당일 크루즈 (승솟·루온·띠똡)",0,0,"hlb"],
+ hl5:[61297997,"하롱베이 5성급 크루즈 종일 투어 (카약·대나무배)",4.0,7,"hlb"],
+ dlLang:[103677109,"달랏 오후 반나절: 랑비앙산 & 고카트",0,0,"dli"],
+ dlCulture:[31237418,"달랏 문화 종일 투어 (골든밸리·랏 마을·기차역)",0,0,"dli"],
  bana:[47314327,"바나힐·골든브리지 전일 가이드 투어 (다낭·호이안 출발)",4.5,408,"dad"],
  hanCruise:[100303595,"다낭 미썬 크루즈 한강 야경",4.8,107,"dad"],
  marbleHoi:[47501050,"오행산 + 호이안 올드타운 가이드 투어 (호텔 픽업)",4.4,97,"dad"],
@@ -335,12 +352,13 @@ const TPROD={
  pqCable:[58936447,"푸꾸옥 남부 섬 스노클링 + 해상 케이블카",4.5,10,"pqc"],
  pqVin:[55284796,"빈원더스·사파리 푸꾸옥 1일 (입장권·픽업)",5.0,2,"pqc"]};
 const TCITY={dad:"bana",hoi:"basket",hue:"hueWalk",cxr:"ntHop",dli:"dlFalls",han:"hnFood",hlb:"halongDay",sgn:"cuchiMekong",pqc:"pqHop"};
-const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"marbleHoi",linhung:"marbleHoi",dragon:"hanCruise",hancruise:"hanCruise",mykhe:"cham",mikazuki:"mika",
- hoiold:"basket",chuacau:"basket",hoinight:"basket",wishboat:"basket",basket:"basket",anbang:"cham",myson:"myson",
- huecit:"hueWalk",thienmu:"hueWalk",dongba:"hueWalk",dragonboat:"hueWalk",khaidinh:"hueDay",tuduc:"hueDay",minhmang:"hueDay",
+const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"dnNight",linhung:"marbleHoi",dragon:"hanCruise",hancruise:"hanNight",mykhe:"cham",mikazuki:"mika",
+ hoiold:"basket",chuacau:"hoiCoco",hoinight:"hoiEvening",wishboat:"hoiLantern",basket:"basket",anbang:"cham",myson:"myson",
+ huecit:"hueWalk",thienmu:"hueWalk",dongba:"hueGroup",dragonboat:"hueDragon",khaidinh:"hueDay",tuduc:"huePriv",minhmang:"hueHalf",
  hopping:"ntHop",mud:"ntMud",datanla:"dlCoaster",crazy:"dlCoaster",ninhbinh:"ninhbinh",sapa:"sapa",train:"hnFood",
- halong:"halongDay",sungsot:"halongDay",titop:"halongDay",luon:"halongDay",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
- honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin"};
+ halong:"halongDay",sungsot:"halongDay",titop:"hlPort",luon:"hl5",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
+ honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin",
+ indep:"sgnAM",nguyenhue:"sgnFood",vanmieu:"hnCity",ponagar:"ntCity",langbiang:"dlLang",xuanhuong:"dlCulture"};
 const tpOf=s=>TPROD[TSPOT[s.id]||TCITY[s.c]];
 const tdUrl=t=>"https://kr.trip.com/things-to-do/detail/"+t[0]+"/?"+TRIP;
 const tlabel=t=>t[2]?`트립닷컴 · ★${t[2].toFixed(1)} · 후기 ${t[3].toLocaleString()}개`:"트립닷컴 · 추천 상품";
@@ -467,7 +485,7 @@ const EVT=[
  "건기에 들어선 중부(다낭·호이안)가 가장 쾌적한 시기예요.",
  "4월 30일(통일기념일)~5월 1일(노동절) 연휴 직전, 국내 여행객이 늘기 시작해요.",
  "4월 30일~5월 1일 연휴로 해변 도시 숙소가 붐벼요.",
- "다낭 국제 불꽃축제(DIFF)가 보통 6~7월에 열려요. 일정은 매년 공지를 확인하세요.",
+ "다낭 국제 불꽃축제(DIFF)가 보통 5월 말~7월 초 토요일 밤에 열려요. 2027년 일정은 아직 발표 전이에요.",
  "중부는 한여름 성수기. 북부·남부는 우기라 오후 소나기에 대비하세요.",
  "북부(하노이·하롱베이)는 태풍 영향이 있을 수 있어 크루즈가 결항되기도 해요.",
  "9월 2일 국경일 연휴. 2027년 중추절(음력 8월 15일)은 9월 15일이에요.",
@@ -680,7 +698,7 @@ const phImg=(id,eager)=>{const f=SP[id]?imgOf(SP[id]):id;return f?`<img class="p
 const SEASON=[
  [{c:"dli",s:"xuanhuong",t:"달랏 벚꽃(마이안다오) 시즌",w:"달랏 벚꽃은 겨울에 피는 히말라야 벚나무예요. 보통 1월 하순부터 2월 중순까지가 절정이고, 해마다 1~2주씩 차이가 나요. 쑤언흐엉 호수와 쩐흥다오 거리가 대표 명소예요.",h:"나트랑에서 차로 3~4시간, 또는 달랏 리엔크엉 공항에서 시내까지 차로 약 40분이에요.",k:"dlDay"},
   {c:"hoi",s:"hoiold",t:"호이안 보름 등불 밤 (1월 21일)",w:"매달 음력 14일 밤에는 구시가지 전등을 끄고 등불과 촛불만 켜요. 2027년 1월은 21일이에요.",h:"다낭 시내에서 차로 약 45분. 바구니배와 야경을 묶은 투어가 많아요.",k:"haNight"}],
- [{c:"sgn",s:"nguyenhue",t:"응우옌후에 꽃길 (설 연휴)",w:"설(뗏) 직전부터 일주일쯤 호치민 중심가가 꽃 조형물로 꾸며지는 대표 설 행사예요. 2027년 설은 2월 6일이고, 꽃길 날짜는 설 전에 따로 발표돼요.",h:"시청 앞에서 사이공강 쪽으로 걸어서 둘러봐요. 설 당일 전후에는 쉬는 상점과 식당이 많아요.",k:"sgScoot"},
+ [{c:"sgn",s:"nguyenhue",t:"응우옌후에 꽃길 (2월 2~10일)",w:"호치민 중심가가 꽃 조형물로 꾸며지는 대표 설 행사예요. 2027년은 설(2월 6일) 나흘 전인 2월 2일 저녁에 열어 2월 10일 밤까지 9일간 이어져요.",h:"시청 앞에서 사이공강 쪽으로 걸어서 둘러봐요. 설 당일 전후에는 쉬는 상점과 식당이 많아요.",k:"sgScoot"},
   {c:"hoi",s:"wishboat",t:"호이안 정월 대보름 등불 (2월 19일)",w:"설 이후 첫 보름 등불 밤은 1년 중 가장 붐비고 화려해요. 2027년은 2월 19일이에요.",h:"해 지기 전에 도착해 투본강 소원배를 타 보세요.",k:"haNight"}],
  [{c:"dad",s:"banahill",t:"바나힐 건기 시작",w:"다낭은 2~4월이 건기라 골든브릿지와 산 아래 풍경을 맑게 볼 가능성이 높고, 한여름보다 덜 더워요.",h:"다낭 시내에서 차로 약 40분. 케이블카가 포함된 입장권을 미리 사 두면 매표소 줄을 피할 수 있어요.",k:"banaQR"},
   {c:"pqc",s:"honthom",t:"푸꾸옥 혼톰 해상 케이블카",w:"푸꾸옥은 11~3월이 건기예요. 바다가 잔잔하고 맑아 케이블카 위에서 남부 섬들이 또렷이 보여요.",h:"즈엉동 시내에서 남쪽 케이블카 역까지 차로 약 40분이에요.",k:"pqCable"}],
