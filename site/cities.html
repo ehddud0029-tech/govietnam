@@ -309,6 +309,11 @@ hoankiem:"Hanoi city tour",vanmieu:"Hanoi city tour",mausol:"Hanoi city tour",tr
 benthanh:"Ho Chi Minh city tour",postoff:"Ho Chi Minh city tour",warmus:"War Remnants Museum",indep:"Independence Palace",cuchi:"Cu Chi Tunnels",mekong:"Mekong Delta tour",nguyenhue:"Saigon night tour",skydeck:"Saigon Skydeck",thienhau:"Cho Lon tour",
 honthom:"Hon Thom cable car",vinpq:"VinWonders Phu Quoc",sunset:"Sunset Town Phu Quoc",saobeach:"Phu Quoc island tour",dnmkt:"Phu Quoc night market tour",hoquoc:"Phu Quoc south island tour",pepper:"Phu Quoc north island tour"};
 const TPROD={
+ hnTrain:[103058814,"하노이 시티 투어 (기찻길·호치민 묘소·에그커피)",0,0,"han"],
+ sgnHalf:[94611165,"호치민 오전 반나절 투어 (중앙우체국·통일궁·전쟁박물관)",0,0,"sgn"],
+ sgnChina:[69129153,"사이공 하이라이트 + 차이나타운 + 수상버스 투어",0,0,"sgn"],
+ ntIsland:[116427957,"나트랑 섬 호핑 투어 (스노클링·플로팅 파티)",5.0,1,"cxr"],
+ ntBBQ:[113278913,"나트랑 섬 호핑 (스노클링·워터슬라이드·SUP·BBQ 점심)",0,0,"cxr"],
  hanNight:[61838007,"다낭 한강 야간 보트 크루즈",4.3,172,"dad"],
  dnNight:[48248900,"다낭 야간 투어 (오행산·선짜반도 노을·한강 크루즈)",0,0,"dad"],
  hoiLantern:[98302572,"호이안 야간 보트 + 소원등 띄우기",0,0,"hoi"],
@@ -358,7 +363,7 @@ const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"dnNight",linhung:"mar
  hopping:"ntHop",mud:"ntMud",datanla:"dlCoaster",crazy:"dlCoaster",ninhbinh:"ninhbinh",sapa:"sapa",train:"hnFood",
  halong:"halongDay",sungsot:"halongDay",titop:"hlPort",luon:"hl5",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
  honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin",
- indep:"sgnAM",nguyenhue:"sgnFood",vanmieu:"hnCity",ponagar:"ntCity",langbiang:"dlLang",xuanhuong:"dlCulture"};
+ indep:"sgnAM",nguyenhue:"sgnFood",vanmieu:"hnCity",mausol:"hnTrain",postoff:"sgnHalf",warmus:"sgnChina",longson:"ntIsland",ponagar:"ntCity",langbiang:"dlLang",xuanhuong:"dlCulture"};
 const tpOf=s=>TPROD[TSPOT[s.id]||TCITY[s.c]];
 const tdUrl=t=>"https://kr.trip.com/things-to-do/detail/"+t[0]+"/?"+TRIP;
 const tlabel=t=>t[2]?`트립닷컴 · ★${t[2].toFixed(1)} · 후기 ${t[3].toLocaleString()}개`:"트립닷컴 · 추천 상품";
@@ -533,7 +538,7 @@ const SPOTS=[
  ["sungsot","hlb","자연","승솟 동굴","Hang Sửng Sốt","하롱베이에서 가장 큰 동굴 중 하나. 이름부터 '놀라운 동굴'이라는 뜻으로, 거대한 종유석 홀이 이어져요.","대부분의 당일 크루즈 코스에 포함돼요. 계단이 많고 내부가 습해요.","1시간"],
  ["titop","hlb","자연","띠똡 섬 전망대","Đảo Ti Tốp","가파른 계단을 올라 하롱베이 섬들을 내려다보는 전망대와 작은 해변이 있는 섬.","계단이 수백 개라 물을 챙기세요. 오후에는 사람이 몰려요.","1~1.5시간"],
  ["luon","hlb","체험","루온 동굴 카약 · 대나무 배","Hang Luồn","낮은 동굴 아치를 카약이나 대나무 배로 통과하면 바위로 둘러싸인 고요한 석호가 나와요.","카약은 크루즈 상품에 따라 포함·불포함이 달라요. 예약 전에 확인하세요.","40분"],
- ["sunworld","hlb","체험","선월드 하롱 · 퀸 케이블카","Sun World Hạ Long","바이짜이 해변 쪽 테마파크. 바다를 건너는 케이블카와 대관람차에서 만 전체를 볼 수 있어요.","크루즈를 타지 않는 날 일정으로 좋아요. 저녁 야경도 인기예요.","반나절"],
+ ["sunworld","hlb","체험","선월드 하롱 · 퀸 케이블카","Sun World Hạ Long","바이짜이 해변 쪽 복합 놀이시설. 바다를 건너는 퀸 케이블카와 대관람차(선휠)에서 만 전체를 볼 수 있어요. 해변 쪽 놀이공원(드래곤 파크)은 2026년 9월부터 개편을 위해 문을 닫았어요.","크루즈를 타지 않는 날 일정으로 좋아요. 평일 케이블카는 오후 2시부터 운행하고, 저녁 야경이 인기예요.","반나절"],
  ["lanha","hlb","자연","란하베이","Vịnh Lan Hạ","하롱베이 남쪽, 깟바섬 쪽의 만. 비슷한 석회암 풍경에 배가 적어 한적해요.","하롱베이가 너무 붐빌까 걱정되면 란하베이 크루즈를 고려해 보세요.","하루"],
  ["vinnt","cxr","체험","빈원더스 나트랑","VinWonders Nha Trang","혼째 섬 위의 놀이공원·워터파크·아쿠아리움.","하루를 통째로 잡으세요. 섬까지는 보트나 케이블카로 이동해요.","하루"],
  ["ponagar","cxr","명소","포나가르 참탑","Tháp Bà Ponagar","8~13세기 참파 왕국의 힌두 사원 유적.","언덕 위라 햇볕이 강해요. 머드온천과 같은 방향이라 묶기 좋아요.","1시간"],

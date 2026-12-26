@@ -309,6 +309,11 @@ hoankiem:"Hanoi city tour",vanmieu:"Hanoi city tour",mausol:"Hanoi city tour",tr
 benthanh:"Ho Chi Minh city tour",postoff:"Ho Chi Minh city tour",warmus:"War Remnants Museum",indep:"Independence Palace",cuchi:"Cu Chi Tunnels",mekong:"Mekong Delta tour",nguyenhue:"Saigon night tour",skydeck:"Saigon Skydeck",thienhau:"Cho Lon tour",
 honthom:"Hon Thom cable car",vinpq:"VinWonders Phu Quoc",sunset:"Sunset Town Phu Quoc",saobeach:"Phu Quoc island tour",dnmkt:"Phu Quoc night market tour",hoquoc:"Phu Quoc south island tour",pepper:"Phu Quoc north island tour"};
 const TPROD={
+ hnTrain:[103058814,"ハノイ市内ツアー（トレインストリート・ホーチミン廟・エッグコーヒー）",0,0,"han"],
+ sgnHalf:[94611165,"ホーチミン午前半日ツアー（中央郵便局・統一会堂・戦争証跡博物館）",0,0,"sgn"],
+ sgnChina:[69129153,"サイゴン名所＋チャイナタウン＋水上バスツアー",0,0,"sgn"],
+ ntIsland:[116427957,"ニャチャン アイランドホッピング（シュノーケリング・フローティングパーティー）",5.0,1,"cxr"],
+ ntBBQ:[113278913,"ニャチャン アイランドホッピング（シュノーケリング・ウォータースライダー・SUP・BBQランチ）",0,0,"cxr"],
  hanNight:[61838007,"ダナン ハン川ナイトボートクルーズ",4.3,172,"dad"],
  dnNight:[48248900,"ダナン ナイトツアー（五行山・ソンチャ半島の夕日・ハン川クルーズ）",0,0,"dad"],
  hoiLantern:[98302572,"ホイアン夜のボート＋灯籠流し",0,0,"hoi"],
@@ -358,7 +363,7 @@ const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"dnNight",linhung:"mar
  hopping:"ntHop",mud:"ntMud",datanla:"dlCoaster",crazy:"dlCoaster",ninhbinh:"ninhbinh",sapa:"sapa",train:"hnFood",
  halong:"halongDay",sungsot:"halongDay",titop:"hlPort",luon:"hl5",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
  honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin",
- indep:"sgnAM",nguyenhue:"sgnFood",vanmieu:"hnCity",ponagar:"ntCity",langbiang:"dlLang",xuanhuong:"dlCulture"};
+ indep:"sgnAM",nguyenhue:"sgnFood",vanmieu:"hnCity",mausol:"hnTrain",postoff:"sgnHalf",warmus:"sgnChina",longson:"ntIsland",ponagar:"ntCity",langbiang:"dlLang",xuanhuong:"dlCulture"};
 const tpOf=s=>TPROD[TSPOT[s.id]||TCITY[s.c]];
 const tdUrl=t=>"https://jp.trip.com/things-to-do/detail/"+t[0]+"/?"+TRIP;
 const tlabel=t=>t[2]?`Trip.com・★${t[2].toFixed(1)}・口コミ${t[3].toLocaleString()}件`:"Trip.com・おすすめ";
@@ -484,7 +489,7 @@ const SPOTS=[
  ["sungsot","hlb","自然","スンソット洞窟","Hang Sửng Sốt","ハロン湾最大級の洞窟のひとつ。名前は '驚きの洞窟'という意味で、巨大な鍾乳石のホールが続きます。","ほとんどの日帰りクルーズに含まれます。階段が多く内部は湿気があります。","1時間"],
  ["titop","hlb","自然","ティートップ島展望台","Đảo Ti Tốp","急な階段を上ってハロン湾の島々を見下ろす展望台と小さなビーチがある島。","階段が数百段あるので水を持参。午後は混雑します。","1〜1.5時間"],
  ["luon","hlb","体験","ルオン洞窟のカヤック・竹舟","Hang Luồn","低い洞窟のアーチをカヤックや竹舟でくぐると、岩に囲まれた静かな湖に出ます。","カヤックの有無はクルーズ商品によって異なります。予約前に確認を。","40分"],
- ["sunworld","hlb","体験","サンワールド・ハロン/クイーンケーブルカー","Sun World Hạ Long","バイチャイビーチ側のテーマパーク。海を渡るロープウェイと観覧車から湾全体が見渡せます。","クルーズに乗らない日の予定にぴったり。夜景も人気です。","半日"],
+ ["sunworld","hlb","体験","サンワールド・ハロン/クイーンケーブルカー","Sun World Hạ Long","バイチャイビーチ側の複合レジャー施設。海を渡るクイーンケーブルカーと観覧車(サンホイール)から湾全体を見渡せます。海側の遊園地(ドラゴンパーク)は2026年9月からリニューアルのため閉園しています。","クルーズに乗らない日の予定にぴったり。平日のケーブルカーは午後2時から運行し、夕方の夜景が人気です。","半日"],
  ["lanha","hlb","自然","ランハ湾","Vịnh Lan Hạ","ハロン湾の南、カットバ島側の湾。似た石灰岩の景色で船が少なく静かです。","ハロン湾の混雑が心配ならランハ湾クルーズも検討を。","1日"],
  ["vinnt","cxr","体験","ヴィンワンダーズ・ニャチャン","VinWonders Nha Trang","ホンチェー島の遊園地・ウォーターパーク・水族館。","丸一日を確保して。島へはボートかロープウェイで渡ります。","1日"],
  ["ponagar","cxr","観光地","ポーナガル塔","Tháp Bà Ponagar","8〜13世紀のチャンパ王国のヒンドゥー寺院遺跡。","丘の上で日差しが強いです。泥温泉と同じ方向なので組み合わせやすいです。","1時間"],

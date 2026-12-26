@@ -309,6 +309,11 @@ hoankiem:"Hanoi city tour",vanmieu:"Hanoi city tour",mausol:"Hanoi city tour",tr
 benthanh:"Ho Chi Minh city tour",postoff:"Ho Chi Minh city tour",warmus:"War Remnants Museum",indep:"Independence Palace",cuchi:"Cu Chi Tunnels",mekong:"Mekong Delta tour",nguyenhue:"Saigon night tour",skydeck:"Saigon Skydeck",thienhau:"Cho Lon tour",
 honthom:"Hon Thom cable car",vinpq:"VinWonders Phu Quoc",sunset:"Sunset Town Phu Quoc",saobeach:"Phu Quoc island tour",dnmkt:"Phu Quoc night market tour",hoquoc:"Phu Quoc south island tour",pepper:"Phu Quoc north island tour"};
 const TPROD={
+ hnTrain:[103058814,"Hanoi city tour (Train Street, Ho Chi Minh Mausoleum, egg coffee)",0,0,"han"],
+ sgnHalf:[94611165,"Ho Chi Minh City morning half-day tour (Central Post Office, Reunification Palace, War Remnants Museum)",0,0,"sgn"],
+ sgnChina:[69129153,"Saigon highlights + Chinatown + water bus tour",0,0,"sgn"],
+ ntIsland:[116427957,"Nha Trang island hopping (snorkeling, floating party)",5.0,1,"cxr"],
+ ntBBQ:[113278913,"Nha Trang island hopping (snorkeling, water slide, SUP, BBQ lunch)",0,0,"cxr"],
  hanNight:[61838007,"Han River night boat cruise, Da Nang",4.3,172,"dad"],
  dnNight:[48248900,"Da Nang night tour (Marble Mountains, Son Tra sunset, Han River cruise)",0,0,"dad"],
  hoiLantern:[98302572,"Hoi An night boat ride + floating lantern",0,0,"hoi"],
@@ -358,7 +363,7 @@ const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"dnNight",linhung:"mar
  hopping:"ntHop",mud:"ntMud",datanla:"dlCoaster",crazy:"dlCoaster",ninhbinh:"ninhbinh",sapa:"sapa",train:"hnFood",
  halong:"halongDay",sungsot:"halongDay",titop:"hlPort",luon:"hl5",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
  honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin",
- indep:"sgnAM",nguyenhue:"sgnFood",vanmieu:"hnCity",ponagar:"ntCity",langbiang:"dlLang",xuanhuong:"dlCulture"};
+ indep:"sgnAM",nguyenhue:"sgnFood",vanmieu:"hnCity",mausol:"hnTrain",postoff:"sgnHalf",warmus:"sgnChina",longson:"ntIsland",ponagar:"ntCity",langbiang:"dlLang",xuanhuong:"dlCulture"};
 const tpOf=s=>TPROD[TSPOT[s.id]||TCITY[s.c]];
 const tdUrl=t=>"https://www.trip.com/things-to-do/detail/"+t[0]+"/?"+TRIP;
 const tlabel=t=>t[2]?`Trip.com · ★${t[2].toFixed(1)} · ${t[3].toLocaleString()} reviews`:"Trip.com · recommended";
@@ -484,7 +489,7 @@ const SPOTS=[
  ["sungsot","hlb","Nature","Sung Sot Cave","Hang Sửng Sốt","One of the largest caves in Ha Long Bay. Its name means 'Surprise Cave', and huge stalactite chambers open one after another.","Included in most day cruises. Lots of steps and humid inside.","1 h"],
  ["titop","hlb","Nature","Ti Top Island viewpoint","Đảo Ti Tốp","An island with a small beach and a viewpoint at the top of steep stairs looking over Ha Long Bay.","Hundreds of steps, so bring water. It gets crowded in the afternoon.","1–1.5 h"],
  ["luon","hlb","Experiences","Luon Cave kayak · bamboo boat","Hang Luồn","Pass under a low cave arch by kayak or bamboo boat into a calm lagoon ringed by cliffs.","Whether kayaking is included depends on the cruise. Check before booking.","40 min"],
- ["sunworld","hlb","Experiences","Sun World Ha Long · Queen Cable Car","Sun World Hạ Long","A theme park near Bai Chay beach. The sea-crossing cable car and Ferris wheel give views over the whole bay.","Good for a day without a cruise. The evening views are popular too.","Half day"],
+ ["sunworld","hlb","Experiences","Sun World Ha Long · Queen Cable Car","Sun World Hạ Long","A seaside entertainment complex in Bai Chay. The Queen Cable Car over the bay and the Sun Wheel give views across the whole bay. The beachside Dragon Park has been closed for redevelopment since September 2026.","Good for a day without a cruise. On weekdays the cable car starts at 2 pm, and the evening views are popular.","Half day"],
  ["lanha","hlb","Nature","Lan Ha Bay","Vịnh Lan Hạ","A bay south of Ha Long, near Cat Ba Island. Similar limestone scenery with fewer boats.","If you’re worried Ha Long Bay will be too crowded, consider a Lan Ha Bay cruise.","Full day"],
  ["vinnt","cxr","Experiences","VinWonders Nha Trang","VinWonders Nha Trang","An amusement park, water park and aquarium on Hon Tre island.","Plan a whole day. You get to the island by boat or cable car.","Full day"],
  ["ponagar","cxr","Sights","Po Nagar Cham Towers","Tháp Bà Ponagar","Hindu temple ruins of the Champa kingdom (8th–13th century).","It’s on a hill with strong sun. Same direction as the mud baths, so easy to combine.","1 h"],

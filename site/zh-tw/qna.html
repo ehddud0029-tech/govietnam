@@ -309,6 +309,11 @@ hoankiem:"Hanoi city tour",vanmieu:"Hanoi city tour",mausol:"Hanoi city tour",tr
 benthanh:"Ho Chi Minh city tour",postoff:"Ho Chi Minh city tour",warmus:"War Remnants Museum",indep:"Independence Palace",cuchi:"Cu Chi Tunnels",mekong:"Mekong Delta tour",nguyenhue:"Saigon night tour",skydeck:"Saigon Skydeck",thienhau:"Cho Lon tour",
 honthom:"Hon Thom cable car",vinpq:"VinWonders Phu Quoc",sunset:"Sunset Town Phu Quoc",saobeach:"Phu Quoc island tour",dnmkt:"Phu Quoc night market tour",hoquoc:"Phu Quoc south island tour",pepper:"Phu Quoc north island tour"};
 const TPROD={
+ hnTrain:[103058814,"河內市區遊（火車街、胡志明陵、雞蛋咖啡）",0,0,"han"],
+ sgnHalf:[94611165,"胡志明市上午半日遊（中央郵局、統一宮、戰爭遺蹟博物館）",0,0,"sgn"],
+ sgnChina:[69129153,"西貢精華+唐人街+水上巴士之旅",0,0,"sgn"],
+ ntIsland:[116427957,"芽莊跳島遊（浮潛、漂浮派對）",5.0,1,"cxr"],
+ ntBBQ:[113278913,"芽莊跳島遊（浮潛、水滑梯、槳板、燒烤午餐）",0,0,"cxr"],
  hanNight:[61838007,"峴港瀚江夜遊船",4.3,172,"dad"],
  dnNight:[48248900,"峴港夜遊（五行山、山茶半島日落、瀚江遊船）",0,0,"dad"],
  hoiLantern:[98302572,"會安夜間遊船+放河燈",0,0,"hoi"],
@@ -358,7 +363,7 @@ const TSPOT={marble:"marbleHoi",hanmkt:"marbleHoi",pinkch:"dnNight",linhung:"mar
  hopping:"ntHop",mud:"ntMud",datanla:"dlCoaster",crazy:"dlCoaster",ninhbinh:"ninhbinh",sapa:"sapa",train:"hnFood",
  halong:"halongDay",sungsot:"halongDay",titop:"hlPort",luon:"hl5",lanha:"halongNight",cuchi:"cuchi",mekong:"mekong",
  honthom:"pqCable",sunset:"pqCable",vinpq:"pqVin",
- indep:"sgnAM",nguyenhue:"sgnFood",vanmieu:"hnCity",ponagar:"ntCity",langbiang:"dlLang",xuanhuong:"dlCulture"};
+ indep:"sgnAM",nguyenhue:"sgnFood",vanmieu:"hnCity",mausol:"hnTrain",postoff:"sgnHalf",warmus:"sgnChina",longson:"ntIsland",ponagar:"ntCity",langbiang:"dlLang",xuanhuong:"dlCulture"};
 const tpOf=s=>TPROD[TSPOT[s.id]||TCITY[s.c]];
 const tdUrl=t=>"https://hk.trip.com/things-to-do/detail/"+t[0]+"/?"+TRIP;
 const tlabel=t=>t[2]?`Trip.com · ★${t[2].toFixed(1)} · ${t[3].toLocaleString()}條評價`:"Trip.com · 推薦";
@@ -484,7 +489,7 @@ const SPOTS=[
  ["sungsot","hlb","自然","驚訝洞(Sung Sot)","Hang Sửng Sốt","下龍灣最大的洞穴之一,名字的意思是 '令人驚訝的洞穴',巨大的鐘乳石洞廳一個接一個。","大多數一日遊船都包含。臺階多,洞內潮溼。","1小時"],
  ["titop","hlb","自然","迪多島觀景臺","Đảo Ti Tốp","爬上陡峭臺階可俯瞰下龍灣群島的觀景臺,還有一片小海灘。","臺階有幾百級,記得帶水。下午人多。","1–1.5小時"],
  ["luon","hlb","體驗","隧道洞(Luon)皮划艇 · 竹筏","Hang Luồn","乘皮划艇或竹筏穿過低矮的洞穴拱門,裡面是被巖壁環繞的靜謐瀉湖。","不同遊船套餐是否含皮划艇不同,預訂前請確認。","40分鐘"],
- ["sunworld","hlb","體驗","下龍太陽世界 · 女王纜車","Sun World Hạ Long","白寨海灘一側的主題樂園,跨海纜車和摩天輪可俯瞰整個海灣。","適合安排在不坐遊船的那天,夜景也很受歡迎。","半天"],
+ ["sunworld","hlb","體驗","下龍太陽世界 · 女王纜車","Sun World Hạ Long","位於白寨海灘一側的綜合娛樂區。乘坐跨海的女王纜車和摩天輪(太陽之輪)可俯瞰整個海灣。海邊的龍公園自2026年9月起停業改造。","適合安排在不坐遊船的日子。平日纜車下午2點開始執行,傍晚夜景很受歡迎。","半天"],
  ["lanha","hlb","自然","蘭哈灣","Vịnh Lan Hạ","下龍灣以南、靠近吉婆島的海灣,石灰岩景色相似,船少更清靜。","擔心下龍灣太擁擠的話,可以考慮蘭哈灣遊船。","一天"],
  ["vinnt","cxr","體驗","芽莊珍珠樂園(VinWonders)","VinWonders Nha Trang","竹島上的遊樂園、水上樂園和水族館。","請預留一整天,乘船或纜車上島。","一天"],
  ["ponagar","cxr","景點","婆那加佔婆塔","Tháp Bà Ponagar","8–13世紀佔婆王國的印度教寺廟遺址。","位於山上,日曬強烈。和泥漿浴同一方向,方便一起安排。","1小時"],
