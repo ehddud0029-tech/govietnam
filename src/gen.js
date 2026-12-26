@@ -6,8 +6,8 @@ const html = fs.readFileSync(src, "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 const body = scripts[scripts.length - 1][1];
 const dataPart = body.slice(body.indexOf("{") + 1, body.indexOf("/* state */"));
-const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox,sbox,mbox,popBox,klA,KL,KLS,POPT,POPKO,SEASON,SEAL,KLL,KLX};")();
-const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox, sbox, mbox, popBox, klA, KL, KLS, POPT, POPKO, SEASON, SEAL, KLL, KLX} = D;
+const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,eatBox,DEALS,dealBox,sbox,mbox,popBox,klA,KL,KLS,POPT,POPKO,SEASON,SEAL,KLL,KLX};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, eatBox, DEALS, dealBox, sbox, mbox, popBox, klA, KL, KLS, POPT, POPKO, SEASON, SEAL, KLL, KLX} = D;
 const HSLUG={dad:"da-nang-1356",hoi:"hoi-an-1775",hue:"hue-1776",cxr:"nha-trang-1777",dli:"dalat-5204",han:"hanoi-286",hlb:"halong-bay-1390",sgn:"ho-chi-minh-city-301",pqc:"phu-quoc-island-5649"};
 const hotelList=id=>{const [sl,n]=HSLUG[id].split(/-(?=\d+$)/);return `https://kr.trip.com/hotels/${sl}-hotels-list-${n}/?${TRIP}`};
 const fileUrl = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
@@ -225,6 +225,7 @@ ${c.id === "han" ? "" : ""}
 <section class="s" id="food"><h2>${c.n}에서 먹어 볼 음식</h2>
 <p class="lead">베트남어 이름을 보여 주면 주문이 쉬워요.</p>
 <div class="dishes">${foods.map(f => `<div class="dish">${dimg(FOOD.indexOf(f))}<b>${f[0]}</b><span class="vi">${esc(f[1])}</span><p>${f[2]}</p></div>`).join("")}</div>
+${eatBox(c.id, c.n)}
 </section>
 
 ${plan ? `<section class="s" id="plan"><h2>추천 일정: ${plan.n}</h2><p class="lead">${plan.sub}</p>

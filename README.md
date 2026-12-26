@@ -10,3 +10,6 @@
 
 ## 클룩 (2026-12-25)
 - AID 150227 (govietnam.org). app.html KL{도시:[[activityId,ko,en,평점,후기]]}, klUrl, klBox(ids). 도시 #book(popBox), 홈, booking 에 노출. 비한국어는 KLL 로케일(en-US/ja/zh-CN/zh-TW).
+
+## 맛집 (2026-12-26)
+- app.html EAT/eatBox: 2026 미쉐린 가이드(하노이·호치민·다낭) 신규 빕 구르망·셀렉티드 각 4곳. 출처 guide.michelin.com 2026-06-04 발표. 사진 없으면 photos/cat-food.webp.
