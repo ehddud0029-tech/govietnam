@@ -6,8 +6,8 @@ const html = fs.readFileSync(src, "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 const body = scripts[scripts.length - 1][1];
 const dataPart = body.slice(body.indexOf("{") + 1, body.indexOf("/* state */"));
-const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox,sbox,mbox,popBox,klA,KL,KLS,POPT,POPKO,SEASON,SEAL,KLL};")();
-const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox, sbox, mbox, popBox, klA, KL, KLS, POPT, POPKO, SEASON, SEAL, KLL} = D;
+const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,DEALS,dealBox,sbox,mbox,popBox,klA,KL,KLS,POPT,POPKO,SEASON,SEAL,KLL,KLX};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, DEALS, dealBox, sbox, mbox, popBox, klA, KL, KLS, POPT, POPKO, SEASON, SEAL, KLL, KLX} = D;
 const HSLUG={dad:"da-nang-1356",hoi:"hoi-an-1775",hue:"hue-1776",cxr:"nha-trang-1777",dli:"dalat-5204",han:"hanoi-286",hlb:"halong-bay-1390",sgn:"ho-chi-minh-city-301",pqc:"phu-quoc-island-5649"};
 const hotelList=id=>{const [sl,n]=HSLUG[id].split(/-(?=\d+$)/);return `https://kr.trip.com/hotels/${sl}-hotels-list-${n}/?${TRIP}`};
 const fileUrl = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
@@ -24,9 +24,12 @@ const BANLBL = {"명소":"입장권 · 시내 투어","자연":"투어 · 크루
 const tpOf = s => TPROD[TSPOT[s.id] || TCITY[s.c]];
 const tripUrl = s => `https://kr.trip.com/things-to-do/detail/${tpOf(s)[0]}/?${TRIP}`;
 const tlab = t => t[2] ? `트립닷컴 · ★${t[2].toFixed(1)} · 후기 ${t[3].toLocaleString()}개` : "트립닷컴 · 추천 상품";
-const KLID = Object.fromEntries(Object.values(KL).flat().map(k => [k[0], k]));
+const KLID = Object.fromEntries([...Object.values(KL).flat(), ...KLX].map(k => [k[0], k]));
 const KLURL = k => `https://www.klook.com/${KLL}/activity/${k[0]}/?aid=150227`;
 // 같은 도시 페이지에서 같은 상품이 반복되지 않도록 카드마다 다른 후보를 고른다
+// 맞는 상품이 없는 카드는 다른 상품으로 채우지 않고 광고를 비워 둔다 (도시 투어와 상관없는 곳)
+const NOFILL = new Set(["dnmkt"]);
+// 그 밖의 카드도 이미 쓴 상품은 다시 붙이지 않는다
 const bannersFor = (spots, c) => {
   const used = new Set();
   const kItem = k => ({t:"kl", u:KLURL(k), ti:POPKO ? k[1] : k[2], r:k[3], n:k[4]});
@@ -40,10 +43,11 @@ const bannersFor = (spots, c) => {
     return C;
   };
   // 2) 남는 카드에는 같은 도시의 다른 인기 상품
-  const pool = [...(KL[c.id] || []).map(kItem), ...(POPT[c.id] || []).map(k => P[k]).filter(Boolean).map(q => ({t:"mrt", u:q[0], ti:q[1], r:q[2], n:q[3]})),
+  // 다른 명소의 입장권(클룩 도시 상품)은 엉뚱해 보여서 빼고, 투어 상품만 후보로 둔다
+  const pool = [...(POPT[c.id] || []).map(k => P[k]).filter(Boolean).map(q => ({t:"mrt", u:q[0], ti:q[1], r:q[2], n:q[3]})),
     ...Object.values(TPROD).filter(t => t[4] === c.id).sort((x, y) => (y[3] || 0) - (x[3] || 0)).map(tItem)];
   const picks = spots.map(s => { const p = own(s).find(x => !used.has(x.u)); if (p) used.add(p.u); return p; });
-  spots.forEach((s, i) => { if (picks[i]) return; const p = pool.find(x => !used.has(x.u)) || own(s)[0] || (tpOf(s) && tItem(tpOf(s))); if (p) { used.add(p.u); picks[i] = p; } });
+  spots.forEach((s, i) => { if (picks[i] || NOFILL.has(s.id)) return; const p = pool.find(x => !used.has(x.u)); if (p) { used.add(p.u); picks[i] = p; } });
   return spots.map((s, i) => {
     const pick = picks[i];
     if (!pick) return "";
