@@ -441,7 +441,7 @@ han:[[145586,"닌빈 베스트 일일 투어 (호아루·짱안·땀꼭·항무�
 hlb:[[34034,"코지 베이 하롱베이 일일 크루즈","Cozy Bay Day Cruise: Ha Long Bay",4.9,6300]],
 sgn:[[29887,"메콩 델타 당일 투어 (럭셔리 리무진 옵션)","Mekong Delta Day Tour with Luxury Limousine",4.9,9900],[1471,"구찌 터널 반일 투어","Cu Chi Tunnels Half Day Tour",4.8,8200]],
 pqc:[[20750,"썬월드 혼똠 티켓","Sun World Hon Thom Ticket",4.6,7300],[11989,"빈원더스 푸꾸옥 입장권","VinWonders Phu Quoc Ticket",4.5,5800]]};
-const KLS={datanla:10072,truclam:19697,banahill:13283,basket:24274,cuchi:1471,mekong:29887,halong:34034,ninhbinh:145586,puppet:35653,vinnt:11988,honthom:20750,vinpq:11989,pepper:1997,hoquoc:154775,saobeach:41256,sunset:179906};
+const KLS={datanla:10072,truclam:19697,banahill:13283,basket:24274,cuchi:1471,mekong:29887,halong:34034,ninhbinh:145586,puppet:35653,vinnt:11988,honthom:20750,vinpq:11989,pepper:1997,hoquoc:154775,saobeach:41256,sunset:179906,hoankiem:8431,hoalo:176434,thienmu:155726,linhphuoc:9396,hanmkt:28939};
 const klSU=sid=>KLS[sid]?"https://www.klook.com/"+KLL+"/activity/"+KLS[sid]+"/?aid="+KAID:"";
 const klA=(sid,st)=>{const u=klSU(sid);return u?` <a class="ptour" href="${u}" target="_blank" rel="sponsored nofollow noopener"${st||""}>클룩 ↗</a>`:""};
 // 명소 카드 전용 클룩 상품 (도시 인기 목록에는 안 나옴)
@@ -449,7 +449,12 @@ const KLX=[[1997,"푸꾸옥 남부 관광: 호국사 & 후추농장","Sightseein
 [154775,"푸꾸옥 남부 투어 (호국사·사오비치·혼똠 케이블카)","Phu Quoc Southern Day Tour with Cable Car & Sun World Hon Thom",4.3,18],
 [41256,"푸꾸옥 스노클링·낚시 투어 (사오비치 포함)","Snorkeling and Fishing Day Tour in Phu Quoc",4.5,232],
 [179906,"선셋타운·키스브릿지·비페스트 야시장 투어","Sunset Town, Kiss Bridge & Vui-Fest Night Market Tour",4.3,31],
-[23196,"푸꾸옥 4개 섬 스피드보트 투어 + 케이블카 + 아쿠아토피아","Phu Quoc 4 Island Speedboat Tour, Cable Car & Aquatopia Water Park",4.0,809]];
+[23196,"푸꾸옥 4개 섬 스피드보트 투어 + 케이블카 + 아쿠아토피아","Phu Quoc 4 Island Speedboat Tour, Cable Car & Aquatopia Water Park",4.0,809],
+[8431,"하노이 구시가지 스트리트 푸드 워킹 투어 + 수상인형극","Hanoi Street Food Walking Tour with Water Puppet Show",4.7,163],
+[176434,"하노이 역사 자전거 투어 (호아로 수용소·바딘광장·서호)","Hanoi Half-Day Historical Bike Tour with Food Tasting",0,0],
+[155726,"흐엉강 크루즈 + 티엔무 사원","Experience Huong River & Thien Mu Pagoda by Cruise",5.0,3],
+[9396,"까우닷 차밭 + 달랏 시내 프라이빗 투어 (린푹 사원 포함)","Private Cau Dat Tea Plantation and Da Lat City Day Tour",0,0],
+[28939,"다낭 시내 하이라이트 + 호이안 투어 (한시장 포함)","Da Nang City Highlights and Hoi An Day Tour",0,0]];
 const klUrl=k=>"https://www.klook.com/"+KLL+"/activity/"+k[0]+"/?aid="+KAID;
 const klMeta=k=>"★ "+k[3].toFixed(1)+"/5 · "+PL.rv.replace("%s",k[4].toLocaleString()+"+")+" · "+PL.klook;
 const klBox=ids=>{const seen=new Set(),L=[];for(const r of [0,1,2])ids.map(c=>[c,(KL[c]||[])[r]]).filter(x=>x[1]).sort((x,y)=>y[1][4]-x[1][4]).forEach(([c,k])=>{if(!seen.has(k[0])&&L.length<6){seen.add(k[0]);L.push([c,k])}});if(!L.length)return "";return `<!--klook--><div class="pop klb"><span class="adl">광고</span><h3>${PL.kt}</h3><div class="popg">${L.map(([c,k])=>popCard(CITY[c].n,klUrl(k),POPKO?k[1]:k[2],klMeta(k))).join("")}</div><div class="klw"><ins class="klk-aff-widget" data-wid="150227" data-height="340px" data-adid="1705136" data-lang="" data-prod="search_vertical" data-currency=""><a href="https://www.klook.com/?aid=150227" target="_blank" rel="sponsored nofollow noopener">Klook.com</a></ins></div><p class="popn">${PL.knote}</p></div>`};

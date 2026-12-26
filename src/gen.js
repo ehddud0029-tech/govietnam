@@ -52,7 +52,7 @@ const bannersFor = (spots, c) => {
     const pick = picks[i];
     if (!pick) return "";
     const lab = pick.t === "mrt" ? (pick.r ? `마이리얼트립 · ★${pick.r.toFixed(1)} · 후기 ${pick.n.toLocaleString()}개` : "마이리얼트립 · 추천 투어")
-      : pick.t === "kl" ? `클룩 · ★${pick.r.toFixed(1)} · 후기 ${pick.n.toLocaleString()}+개` : tlab([0, pick.ti, pick.r, pick.n]);
+      : pick.t === "kl" ? (pick.r ? `클룩 · ★${pick.r.toFixed(1)} · 후기 ${pick.n.toLocaleString()}+개` : "클룩 · 추천 투어") : tlab([0, pick.ti, pick.r, pick.n]);
     const b2 = pick.t === "trip" ? `<a class="b2" href="${MRT[c.id]}" ${SPONS}>마이리얼트립 ${c.n} 상품 ↗</a>` : `<a class="b2" href="${tripUrl(s)}" ${SPONS}>트립닷컴 인기 상품 비교 ↗</a>`;
     return `<div class="ban"><span class="adl">광고</span><a class="b1" href="${pick.u}" ${SPONS}><small>${lab}</small><b>${pick.ti} ↗</b></a>${b2}</div>`;
   });
