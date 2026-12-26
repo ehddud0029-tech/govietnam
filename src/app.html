@@ -580,9 +580,19 @@ sgn:[["Bánh Canh Cua Bà Ba","bib","바인깐꾸아","게살을 넣은 걸쭉�
 dad:[["Bà Vui","bib","분가 · 쏘이가","닭 쌀국수와 닭고기 찰밥 집이에요. 2026년 빕 구르망에 새로 올랐어요.",""],
 ["Bánh Bèo - Bánh Đập","bib","바인베오 · 바인답","작은 쌀떡 바인베오와 바삭한 쌀과자를 얹은 바인답 집이에요. 2026년 빕 구르망에 새로 올랐어요.",""],
 ["Lê Gia Khang","bib","분보후에","응우한선(Ngũ Hành Sơn) 지역의 후에식 분보 집이에요. 2026년 빕 구르망에 새로 올랐어요.","bunbohue"],
-["Dì Hoa","sel","라이스페이퍼 요리","호아끄엉(Hòa Cường) 지역의 다낭식 라이스페이퍼 간식 집이에요. 2026년 미쉐린 셀렉티드에 새로 올랐어요.",""]]};
-const EATL={bib:"미쉐린 빕 구르망",sel:"미쉐린 셀렉티드"};
-const eatBox=(cid,cn)=>{const L=EAT[cid];if(!L)return "";return `<h3 class="eath">${cn} 미쉐린 가이드 맛집</h3><p class="lead">2026년 미쉐린 가이드에 새로 오른 곳 중 부담 없이 갈 수 있는 현지 음식점이에요. 사진은 같은 음식의 예시예요.</p><div class="dishes eats">${L.map(e=>{const f=e[4]&&FPH.find(x=>x&&x[0]===e[4]);const im=f?`<figure class="dimg"><img src="photos/food-${f[0]}.webp" alt="" loading="lazy" width="720" height="450"><figcaption>© ${f[2]}</figcaption></figure>`:`<figure class="dimg"><img src="photos/cat-food.webp" alt="" loading="lazy" width="720" height="450"><figcaption>분류별 일러스트 이미지예요. 실제 모습과 달라요.</figcaption></figure>`;return `<div class="dish">${im}<span class="mtag">${EATL[e[1]]}</span><b>${e[0]}</b><span class="vi">${e[2]}</span><p>${e[3]}</p><a class="emap" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e[0]+" "+CITY[cid].vi)}" target="_blank" rel="noopener">구글 지도에서 보기 ↗</a></div>`}).join("")}</div><p class="note">출처: 미쉐린 가이드 하노이·호치민·다낭 2026 발표(2026년 6월). 영업시간은 가게마다 달라서 방문 전에 지도에서 확인하세요.</p>`};
+["La Maison 1888","star","프렌치 컨템퍼러리","인터컨티넨탈 다낭 선 페닌슐라 리조트 안의 고급 레스토랑이에요. 다낭의 유일한 별 1개 식당이고, 지금은 리조트 클럽 라운지로 임시 이전해 운영해요.","fine"]]};
+/* 별 1개 (하노이·호치민) */
+const STAR={han:[["Tầm Vị","star","북부 베트남 가정식","옛 찻집 분위기의 북부 베트남 요리 식당이에요. 사진 메뉴와 영어 응대가 있고, 하노이 별 1개 식당 중 가격대가 가장 낮아요.","fine"],
+["Gia","star","베트남 컨템퍼러리","문묘 맞은편에 있어요. 제철 재료로 만든 코스 메뉴 한 가지만 내요.","fine"],
+["Hibana by Koki","star","철판구이(데판야키)","카펠라 하노이 호텔 지하의 14석 카운터에서 셰프가 눈앞에서 구워 줘요.","fine"],
+["ONVIT","star","한식 컨템퍼러리","한국 출신 셰프가 베트남 현지 재료로 내는 코스예요. 2026년 베트남 한식당 최초로 별 1개를 받았어요.","fine"]],
+sgn:[["Ănăn Saigon","star","베트남 컨템퍼러리","시장 안에서 길거리 음식을 현대식으로 풀어내요. 호치민 별 1개 식당 중 가격대가 낮은 편이에요.","fine"],
+["Long Trieu","star","광둥 요리","더 리버리 사이공 호텔 4층. 베트남 재료를 쓴 광둥 요리로, XO소스 새우튀김이 대표 메뉴예요.","fine"],
+["Upstairs","star","베트남 컨템퍼러리","와인바 위층에 테이블이 4개뿐이에요. 중부 베트남 전통을 바탕으로 한 코스를 내요. 2026년 새로 별 1개를 받았어요.","fine"],
+["CoCo Dining","star","베트남 컨템퍼러리","전통 요리에 현대 기법을 더한 12코스 메뉴를 내요.","fine"]]};
+const EATL={bib:"미쉐린 빕 구르망",sel:"미쉐린 셀렉티드",star:"미쉐린 별 1개"};
+const eatCard=(e,cid)=>{const f=e[4]&&FPH.find(x=>x&&x[0]===e[4]);const im=f?`<figure class="dimg"><img src="photos/food-${f[0]}.webp" alt="" loading="lazy" width="720" height="450"><figcaption>© ${f[2]}</figcaption></figure>`:`<figure class="dimg"><img src="photos/${e[4]==="fine"?"cat-fine":"cat-food"}.webp" alt="" loading="lazy" width="720" height="450"><figcaption>분류별 일러스트 이미지예요. 실제 모습과 달라요.</figcaption></figure>`;return `<div class="dish">${im}<span class="mtag${e[1]==="star"?" star":""}">${EATL[e[1]]}</span><b>${e[0]}</b><span class="vi">${e[2]}</span><p>${e[3]}</p><a class="emap" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e[0]+" "+CITY[cid].vi)}" target="_blank" rel="noopener">구글 지도에서 보기 ↗</a></div>`};
+const eatBox=(cid,cn)=>{const L=EAT[cid];if(!L)return "";const S=STAR[cid];return `<h3 class="eath">${cn} 미쉐린 가이드 맛집</h3><p class="lead">2026년 미쉐린 가이드에 오른 현지 음식점이에요. 사진은 같은 음식의 예시예요.</p><div class="dishes eats">${L.map(e=>eatCard(e,cid)).join("")}</div>${S?`<h3 class="eath">${cn} 미쉐린 별 1개 레스토랑</h3><p class="lead">특별한 날 한 끼로 좋은 곳이에요. 가격대와 예약 방법은 식당마다 달라서 미쉐린 가이드나 식당 홈페이지에서 확인하세요.</p><div class="dishes eats">${S.map(e=>eatCard(e,cid)).join("")}</div>`:""}<p class="note">출처: 미쉐린 가이드 하노이·호치민·다낭 2026 발표(2026년 6월). 영업시간은 가게마다 달라서 방문 전에 지도에서 확인하세요.</p>`};
 const dimg=i=>{const p=FPH[i];return p?`<figure class="dimg"><img src="photos/food-${p[0]}.webp" alt="" loading="lazy" width="720" height="450"><figcaption>© ${p[2]}</figcaption></figure>`:""};
 const FREG=["*","north","*","central","central","central","central south","central south","south","*","south","south","north","*","central","*"];
 const FOOD=[
