@@ -6,8 +6,8 @@ const BASE = "https://govietnam.org"; // ← 실제 도메인으로 바꾸면 ca
 const html = fs.readFileSync(src, "utf8");
 const body = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
 const D = new Function(body.slice(body.indexOf("{") + 1, body.indexOf("/* state */")) +
-  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH,FPH,dimg,SEASON,SEAL,imgOf,klA};")();
-const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH, FPH, dimg, SEASON, SEAL, imgOf, klA} = D;
+  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH,FPH,dimg,SEASON,SEAL,imgOf,klA,SNEAR};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH, FPH, dimg, SEASON, SEAL, imgOf, klA, SNEAR} = D;
 const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
 const SPONS = 'target="_blank" rel="sponsored nofollow noopener"';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -158,7 +158,7 @@ PAGES["plans.html"] = shell({
   lead: "처음 가는 사람이 많이 고르는 코스 7가지예요. 명소 이름을 누르면 도시 가이드로, 투어 버튼을 누르면 그 명소에 가는 상품으로 연결돼요.",
   body: PLANS.map(p => sec(p.id, p.n, p.sub, p.days.map((d, i) => `<div class="day"><h3><span>${i + 1}일차</span>${d[0]}</h3><ul>${d[1].map(s => {
       const sp = s[1] && SP[s[1]]; const pr = (s[3] && P[s[3]]) || (sp && PROD[sp.id]);
-      return `<li><em>${s[0]}</em><div>${sp ? `<b><a href="${PAGE[sp.c]}#spots" style="color:inherit">${sp.n}</a></b> — ` : ""}${s[2]}${pr ? ` <a href="${pr[0]}" ${SPONS} style="font-size:13.5px;font-weight:600">투어 보기 ↗</a>` : sp ? ` <a href="${tripKw(EN[sp.id])}" ${SPONS} style="font-size:13.5px;font-weight:600">상품 보기 ↗</a>` : ""}${klA(s[1], ' style="font-size:13.5px;font-weight:600"')}</div></li>`;
+      return `<li><em>${s[0]}</em><div>${sp ? `<b><a href="${PAGE[sp.c]}#spots" style="color:inherit">${sp.n}</a></b> — ` : ""}${s[2]}${pr ? ` <a href="${pr[0]}" ${SPONS} style="font-size:13.5px;font-weight:600">투어 보기 ↗</a>` : sp ? ` <a href="${tripKw(EN[sp.id])}" ${SPONS} style="font-size:13.5px;font-weight:600">상품 보기 ↗</a>` : ""}${klA(s[1], ' style="font-size:13.5px;font-weight:600"')}${s[1] && SNEAR[s[1]] ? `<p class="near"><b>주변 추천</b> ${SNEAR[s[1]]}</p>` : ""}</div></li>`;
     }).join("")}</ul></div>`).join(""))).join("")
 });
 

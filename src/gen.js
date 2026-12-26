@@ -6,8 +6,8 @@ const html = fs.readFileSync(src, "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 const body = scripts[scripts.length - 1][1];
 const dataPart = body.slice(body.indexOf("{") + 1, body.indexOf("/* state */"));
-const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,eatBox,DEALS,dealBox,sbox,mbox,popBox,klA,KL,KLS,POPT,POPKO,SEASON,SEAL,KLL,KLX};")();
-const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, eatBox, DEALS, dealBox, sbox, mbox, popBox, klA, KL, KLS, POPT, POPKO, SEASON, SEAL, KLL, KLX} = D;
+const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,eatBox,DEALS,dealBox,sbox,mbox,popBox,klA,KL,KLS,POPT,POPKO,SEASON,SEAL,KLL,KLX,SNEAR};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, eatBox, DEALS, dealBox, sbox, mbox, popBox, klA, KL, KLS, POPT, POPKO, SEASON, SEAL, KLL, KLX, SNEAR} = D;
 const HSLUG={dad:"da-nang-1356",hoi:"hoi-an-1775",hue:"hue-1776",cxr:"nha-trang-1777",dli:"dalat-5204",han:"hanoi-286",hlb:"halong-bay-1390",sgn:"ho-chi-minh-city-301",pqc:"phu-quoc-island-5649"};
 const hotelList=id=>{const [sl,n]=HSLUG[id].split(/-(?=\d+$)/);return `https://kr.trip.com/hotels/${sl}-hotels-list-${n}/?${TRIP}`};
 const fileUrl = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
@@ -229,7 +229,7 @@ ${eatBox(c.id, c.n)}
 </section>
 
 ${plan ? `<section class="s" id="plan"><h2>추천 일정: ${plan.n}</h2><p class="lead">${plan.sub}</p>
-${plan.days.map((d, i) => `<div class="day"><h3><span>${i + 1}일차</span>${d[0]}</h3><ul>${d[1].map(s => { const pr = (s[3] && P[s[3]]) || (s[1] && PROD[s[1]]); return `<li><em>${s[0]}</em><div>${s[1] ? `<b>${SP[s[1]].n}</b> — ` : ""}${s[2]}${pr ? ` <a href="${pr[0]}" ${SPONS} style="font-size:13.5px;font-weight:600">투어 보기 ↗</a>` : ""}${klA(s[1], ' style="font-size:13.5px;font-weight:600"')}</div></li>`; }).join("")}</ul></div>`).join("")}
+${plan.days.map((d, i) => `<div class="day"><h3><span>${i + 1}일차</span>${d[0]}</h3><ul>${d[1].map(s => { const pr = (s[3] && P[s[3]]) || (s[1] && PROD[s[1]]); return `<li><em>${s[0]}</em><div>${s[1] ? `<b>${SP[s[1]].n}</b> — ` : ""}${s[2]}${pr ? ` <a href="${pr[0]}" ${SPONS} style="font-size:13.5px;font-weight:600">투어 보기 ↗</a>` : ""}${klA(s[1], ' style="font-size:13.5px;font-weight:600"')}${s[1] && SNEAR[s[1]] ? `<p class="near"><b>주변 추천</b> ${SNEAR[s[1]]}</p>` : ""}</div></li>`; }).join("")}</ul></div>`).join("")}
 </section>` : ""}
 
 <section class="s" id="move"><h2>${c.n} 교통</h2>
