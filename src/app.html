@@ -418,6 +418,10 @@ const POPKO=1;
 const hUrl=h=>"https://kr.trip.com/hotels/detail/?hotelId="+h[0]+"&"+TRIP;
 const PL={hs:"많이 찾는 숙소",ts:"많이 찾는 투어",rv:"후기 %s개",trip:"트립닷컴",mrt:"마이리얼트립",klook:"클룩",ks:"클룩 인기 상품",kt:"클룩 베트남 인기 상품",knote:"클룩 제휴 링크예요. 예약 시 운영자가 수수료를 받을 수 있어요. 평점·후기 수는 2026년 12월 25일 클룩 기준이에요.",all:"도시별 많이 찾는 숙소",note:"숙소는 트립닷컴 인기순 상위권 중 후기가 많은 곳, 투어는 마이리얼트립에서 많이 본 상품이에요. 2026년 12월 25일 기준이며 평점·후기 수는 바뀔 수 있어요."};
 const KLL="ko",KAID=150227;
+const APTS={dad:"dad-da-nang-international-airport",cxr:"cxr-cam-ranh-international-airport",dli:"dli-lien-khuong-airport",han:"han-noi-bai-international-airport",sgn:"sgn-tan-son-nhat-international-airport",pqc:"pqc-phu-quoc-international-airport"},APTC={hoi:"dad",hue:"dad",hlb:"han"};
+const bkA=(u,t)=>u?`<a class="ptour" href="${u}" target="_blank" rel="sponsored nofollow noopener">${t} ↗</a>`:"—";
+const aptA=c=>bkA("https://www.klook.com/"+KLL+"/airport-transfers/service/"+APTS[APTC[c]||c]+"/?aid="+KAID,"클룩 공항 픽업");
+const interA=i=>{const k=[null,[99690,"기차표"],[19804,"버스표"],null,[145586,"닌빈 투어"],[133909,"슬리핑버스"],[1471,"꾸찌 투어"],null][i];if(i===3)return bkA(MRT.hlb,"차량 포함 크루즈");if(i===7)return bkA(AFF.flight,"국내선 항공권");return k?bkA("https://www.klook.com/"+KLL+"/activity/"+k[0]+"/?aid="+KAID,k[1]):"Grab으로 이동"};
 const KL={dad:[[13283,"썬월드 바나힐 티켓","Sun World Ba Na Hills Ticket",4.6,37000],[4808,"랑코 베이 & 후에 시티 일일 투어","Lang Co Bay & Hue City Full Day Tour",4.4,1800]],
 hoi:[[24274,"호이안 코코넛숲 바구니 배 탑승 체험","Coconut Forest Basket Boat Ride in Hoi An",4.7,7500],[17514,"호이안 메모리즈 쇼 & 임프레션 테마파크 티켓","Hoi An Memories Show with Hoi An Impression Theme Park Ticket",4.7,5500],[12037,"빈원더스 남호이안 입장권","VinWonders Nam Hoi An Ticket",4.6,2100]],
 hue:[[4808,"랑코 베이 & 후에 시티 일일 투어","Lang Co Bay & Hue City Full Day Tour",4.4,1800],[74899,"후에 유적 단지 입장권","The Complex of Hue Monuments Ticket",4.4,557]],
@@ -852,8 +856,8 @@ function move(){
  const inter=[["다낭 → 호이안","차·Grab","약 45분","저녁 방문 후 돌아오는 일정이 일반적"],["다낭 → 후에","차·기차","약 2~2.5시간","기차로 가면 하이반 고개 해안 풍경"],["나트랑 → 달랏","차·버스","약 3~4시간","산길 굽이가 많아요. 멀미 주의"],["하노이 → 하롱베이","리무진 버스·투어 차량","약 2.5~3시간","크루즈 상품에 왕복 차량이 포함된 경우가 많아요"],["하노이 → 닌빈","차·투어","약 2시간","당일치기 가능"],["하노이 → 사파","슬리핑버스·리무진","약 5~6시간","야간 기차(라오까이 경유)도 있어요"],["호치민 → 꾸찌","차·투어","약 1.5~2시간","오전 반일 투어"],["하노이 ↔ 호치민","국내선","약 2시간","베트남항공·비엣젯·뱀부항공"]];
  return `<div class="sechead"><div><h2>교통</h2><p>공항에서 시내, 도시 사이 이동을 한눈에.</p></div></div>
  <div class="cols2"><div class="box"><h3>시내 이동</h3><ul class="ul"><li><b>Grab</b> — 차량·오토바이 호출. 가격이 미리 확정되고 카드 결제도 돼요.</li><li><b>Xanh SM</b> — 하늘색 전기 택시. 앱 호출과 길거리 승차 모두 가능.</li><li><b>일반 택시</b> — Vinasun·Mai Linh 같은 큰 회사 차량을 타고 미터기를 확인하세요.</li><li><b>오토바이 렌트</b> — 한국 국제운전면허증은 베트남에서 인정되지 않아요. 사고 시 보험 보상도 어려워요.</li></ul></div>
- <div class="box"><h3>공항 → 시내</h3><table class="stack"><thead><tr><th>도시</th><th>공항 · 소요</th></tr></thead><tbody>${CITIES.filter(c=>inReg(c.id)).map(c=>`<tr><td class="nw">${c.n}</td><td>${c.air}</td></tr>`).join("")}</tbody></table></div></div>
- <div class="box"><h3>도시 간 이동</h3><table class="stack"><thead><tr><th>구간</th><th>수단</th><th>소요</th><th>메모</th></tr></thead><tbody>${inter.filter((r,i)=>reg==="all"||["central","central","south","north","north","north","south","*"][i].replace("*",reg)===reg).map(r=>`<tr><td class="nw">${r[0]}</td><td>${r[1]}</td><td class="nw">${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table><p class="note">소요 시간은 교통 상황에 따라 크게 달라져요.</p></div>`;
+ <div class="box"><h3>공항 → 시내</h3><table class="stack"><thead><tr><th>도시</th><th>공항 · 소요</th><th>예약</th></tr></thead><tbody>${CITIES.filter(c=>inReg(c.id)).map(c=>`<tr><td class="nw">${c.n}</td><td>${c.air}</td><td class="nw">${aptA(c.id)}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="box"><h3>도시 간 이동</h3><table class="stack"><thead><tr><th>구간</th><th>수단</th><th>소요</th><th>메모</th><th>예약</th></tr></thead><tbody>${inter.map((r,i)=>[r,i]).filter(([r,i])=>reg==="all"||["central","central","south","north","north","north","south","*"][i].replace("*",reg)===reg).map(([r,i])=>`<tr><td class="nw">${r[0]}</td><td>${r[1]}</td><td class="nw">${r[2]}</td><td>${r[3]}</td><td class="nw">${interA(i)}</td></tr>`).join("")}</tbody></table><p class="note">소요 시간은 교통 상황에 따라 크게 달라져요.</p></div>`;
 }
 function prep(){
  const done=CHECK.filter((_,i)=>checked.includes(i)).length;

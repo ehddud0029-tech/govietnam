@@ -6,8 +6,8 @@ const BASE = "https://govietnam.org"; // ← 실제 도메인으로 바꾸면 ca
 const html = fs.readFileSync(src, "utf8");
 const body = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
 const D = new Function(body.slice(body.indexOf("{") + 1, body.indexOf("/* state */")) +
-  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH,FPH,dimg,SEASON,SEAL,imgOf,klA,SNEAR};")();
-const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH, FPH, dimg, SEASON, SEAL, imgOf, klA, SNEAR} = D;
+  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH,FPH,dimg,SEASON,SEAL,imgOf,klA,SNEAR,aptA,interA};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH, FPH, dimg, SEASON, SEAL, imgOf, klA, SNEAR, aptA, interA} = D;
 const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
 const SPONS = 'target="_blank" rel="sponsored nofollow noopener"';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -189,9 +189,9 @@ PAGES["transport.html"] = shell({
     <li><b>목적지 입력</b>호텔 이름을 영어로 검색하고 지도 핀 위치를 꼭 확인하세요.</li>
     <li><b>차종 선택</b>GrabCar(4인승), GrabCar 7(7인승), GrabBike(오토바이) 중 고르세요.</li>
     <li><b>번호판 확인 후 탑승</b>앱에 뜬 번호판과 차량이 같은지 확인하고 타세요.</li></ol>`) +
-   sec("airport", "공항에서 시내까지", "인천 출발 직항 기준 대략적인 비행시간과 공항 이동이에요.", table(["도시", "비행", "공항 → 시내"], CITIES.map(c => [`<a href="${PAGE[c.id]}">${c.n}</a>`, c.fly, c.air])) +
+   sec("airport", "공항에서 시내까지", "인천 출발 직항 기준 대략적인 비행시간과 공항 이동이에요.", table(["도시", "비행", "공항 → 시내", "예약"], CITIES.map(c => [`<a href="${PAGE[c.id]}">${c.n}</a>`, c.fly, c.air, aptA(c.id)])) +
     `<div class="bk2"><a class="p" href="${AFF.pickup}" ${SPONS}>공항 픽업 예약 ↗</a><a href="arrival.html">공항 도착 준비 가이드 →</a></div>`) +
-   sec("inter", "도시 간 이동", "소요 시간은 교통 상황에 따라 크게 달라져요.", table(["구간", "수단", "소요", "메모"], INTER)) +
+   sec("inter", "도시 간 이동", "소요 시간은 교통 상황에 따라 크게 달라져요.", table(["구간", "수단", "소요", "메모", "예약"], INTER.map((r, i) => [...r, interA(i)]))) +
    sec("book", "교통 예약", "", `<div class="bk2"><a class="p" href="${AFF.flight}" ${SPONS}>국내선·국제선 항공권 ↗</a><a href="${AFF.pickup}" ${SPONS}>공항 픽업 ↗</a><a href="${MRT.hlb}" ${SPONS}>하롱베이 크루즈(왕복 차량 포함 상품) ↗</a></div>`)
 });
 
