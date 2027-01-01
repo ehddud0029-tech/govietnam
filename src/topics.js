@@ -6,8 +6,8 @@ const BASE = "https://govietnam.org"; // ← 실제 도메인으로 바꾸면 ca
 const html = fs.readFileSync(src, "utf8");
 const body = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
 const D = new Function(body.slice(body.indexOf("{") + 1, body.indexOf("/* state */")) +
-  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH,FPH,dimg,SEASON,SEAL,imgOf,klA,SNEAR,aptA,interA};")();
-const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH, FPH, dimg, SEASON, SEAL, imgOf, klA, SNEAR, aptA, interA} = D;
+  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH,FPH,dimg,SEASON,SEAL,imgOf,klA,SNEAR,aptA,interA,cpnBox};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH, FPH, dimg, SEASON, SEAL, imgOf, klA, SNEAR, aptA, interA, cpnBox} = D;
 const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
 const SPONS = 'target="_blank" rel="sponsored nofollow noopener"';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -147,7 +147,7 @@ PAGES["stay.html"] = shell({
    <div class="card"><h3>커플·허니문</h3><p>다낭 선짜반도, 푸꾸옥 남부, 하롱베이 크루즈 1박.</p></div>
    <div class="card"><h3>먹고 걷는 여행</h3><p>하노이 호안끼엠, 호치민 1군, 호이안 올드타운 도보권.</p></div></div>`) +
    CITIES.map(c => sec(c.id, `${c.n} 숙소 지역`, `${c.d}`, `<div class="grid2">${STAY[c.id].map(a => `<div class="card"><h3>${a[0]}</h3><div>${a[2].map(t => `<span class="tag2">${t}</span>`).join("")}</div><p>${a[1]}</p></div>`).join("")}</div>
-   <div class="bk2"><a class="p" href="${hotelUrl(c.id)}" ${SPONS}>트립닷컴 ${c.n} 숙소 가격 보기 ↗</a><a href="${MRT[c.id]}" ${SPONS}>마이리얼트립 ${c.n} 상품 ↗</a><a href="${PAGE[c.id]}">${c.n} 여행 가이드 →</a></div>`)).join("")
+   <div class="bk2"><a class="p" href="${hotelUrl(c.id)}" ${SPONS}>트립닷컴 ${c.n} 숙소 가격 보기 ↗</a><a href="${MRT[c.id]}" ${SPONS}>마이리얼트립 ${c.n} 상품 ↗</a><a href="${PAGE[c.id]}">${c.n} 여행 가이드 →</a></div>${cpnBox()}`)).join("")
 });
 
 /* ---------- 추천 일정 (A) ---------- */
