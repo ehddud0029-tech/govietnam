@@ -6,8 +6,8 @@ const BASE = "https://govietnam.org"; // ← 실제 도메인으로 바꾸면 ca
 const html = fs.readFileSync(src, "utf8");
 const body = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
 const D = new Function(body.slice(body.indexOf("{") + 1, body.indexOf("/* state */")) +
-  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH,FPH,dimg,SEASON,SEAL,imgOf,klA,SNEAR,aptA,interA,cpnBox};")();
-const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH, FPH, dimg, SEASON, SEAL, imgOf, klA, SNEAR, aptA, interA, cpnBox} = D;
+  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH,FPH,dimg,SEASON,SEAL,imgOf,klA,SNEAR,aptA,interA,cpnBox,pnav,psearch,paside,planKA};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH, FPH, dimg, SEASON, SEAL, imgOf, klA, SNEAR, aptA, interA, cpnBox, pnav, psearch, paside, planKA} = D;
 const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
 const SPONS = 'target="_blank" rel="sponsored nofollow noopener"';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -77,8 +77,8 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
 </head>
 <body>
 <header class="top">
- <div class="wrap bar"><a class="brand" href="index.html">go<i>.</i>viet</a><a class="btn" href="cities.html">도시 고르기</a></div>
- <nav class="toc wrap" aria-label="주제">${nav}</nav>
+ <div class="wrap bar"><a class="brand" href="index.html">go<i>.</i>viet</a>${psearch()}<a class="btn" href="cities.html">도시 고르기</a></div>
+ ${pnav("")}
 </header>
 <section class="hero t">
  <div class="wrap">
@@ -88,10 +88,10 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
   <p>${lead}</p>
  </div>
 </section>
-<main class="wrap">
+<div class="wrap pl"><main>
 ${DISC}
 ${body}
-</main>
+</main>${paside()}</div>
 <footer><div class="wrap">
  <nav class="clinks" aria-label="주제별 가이드">${TOPICS.map(([f, n]) => `<a href="${f}">${n}</a>`).join("")}<a href="credits.html">사진 출처</a></nav>
  <nav class="clinks" aria-label="도시별 가이드">${CITIES.map(x => `<a href="${PAGE[x.id]}">${x.n} 여행 가이드</a>`).join("")}</nav>
@@ -152,13 +152,13 @@ PAGES["stay.html"] = shell({
 
 /* ---------- 추천 일정 (A) ---------- */
 PAGES["plans.html"] = shell({
-  file: "plans.html", h1: "베트남 추천 일정 7가지",
+  file: "plans.html", h1: "베트남 추천 일정 9가지",
   title: "베트남 여행 코스 추천 · 다낭·호이안 3박4일, 나트랑·달랏, 하노이·하롱베이, 호치민 | go.viet",
   desc: "다낭·호이안 3박 4일, 나트랑·달랏 4박 5일, 하노이·하롱베이·닌빈 4박 5일, 호치민·메콩 3박 4일 일정을 시간대별로 정리했어요.",
-  lead: "처음 가는 사람이 많이 고르는 코스 7가지예요. 명소 이름을 누르면 도시 가이드로, 투어 버튼을 누르면 그 명소에 가는 상품으로 연결돼요.",
+  lead: "처음 가는 사람이 많이 고르는 코스 9가지예요. 명소 이름을 누르면 도시 가이드로, 투어 버튼을 누르면 그 명소에 가는 상품으로 연결돼요.",
   body: PLANS.map(p => sec(p.id, p.n, p.sub, p.days.map((d, i) => `<div class="day"><h3><span>${i + 1}일차</span>${d[0]}</h3><ul>${d[1].map(s => {
       const sp = s[1] && SP[s[1]]; const pr = (s[3] && P[s[3]]) || (sp && PROD[sp.id]);
-      return `<li><em>${s[0]}</em><div>${sp ? `<b><a href="${PAGE[sp.c]}#spots" style="color:inherit">${sp.n}</a></b> — ` : ""}${s[2]}${pr ? ` <a href="${pr[0]}" ${SPONS} style="font-size:13.5px;font-weight:600">투어 보기 ↗</a>` : sp ? ` <a href="${tripKw(EN[sp.id])}" ${SPONS} style="font-size:13.5px;font-weight:600">상품 보기 ↗</a>` : ""}${klA(s[1], ' style="font-size:13.5px;font-weight:600"')}${s[1] && SNEAR[s[1]] ? `<p class="near"><b>주변 추천</b> ${SNEAR[s[1]]}</p>` : ""}</div></li>`;
+      return `<li><em>${s[0]}</em><div>${sp ? `<b><a href="${PAGE[sp.c]}#spots" style="color:inherit">${sp.n}</a></b> — ` : ""}${s[2]}${pr ? ` <a href="${pr[0]}" ${SPONS} style="font-size:13.5px;font-weight:600">투어 보기 ↗</a>` : sp ? ` <a href="${tripKw(EN[sp.id])}" ${SPONS} style="font-size:13.5px;font-weight:600">상품 보기 ↗</a>` : ""}${klA(s[1], ' style="font-size:13.5px;font-weight:600"')}${planKA(s, ' style="font-size:13.5px;font-weight:600"')}${s[1] && SNEAR[s[1]] ? `<p class="near"><b>주변 추천</b> ${SNEAR[s[1]]}</p>` : ""}</div></li>`;
     }).join("")}</ul></div>`).join(""))).join("")
 });
 

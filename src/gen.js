@@ -6,8 +6,8 @@ const html = fs.readFileSync(src, "utf8");
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 const body = scripts[scripts.length - 1][1];
 const dataPart = body.slice(body.indexOf("{") + 1, body.indexOf("/* state */"));
-const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,eatBox,DEALS,dealBox,sbox,mbox,popBox,klA,KL,KLS,POPT,POPKO,SEASON,SEAL,KLL,KLX,SNEAR,cpnBox};")();
-const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, eatBox, DEALS, dealBox, sbox, mbox, popBox, klA, KL, KLS, POPT, POPKO, SEASON, SEAL, KLL, KLX, SNEAR, cpnBox} = D;
+const D = new Function(dataPart + "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,EVT,SPOTS,FOOD,PLANS,MUST,PH,CPH,CATIMG,ALTIMG,TPROD,TCITY,TSPOT,FPH,dimg,eatBox,DEALS,dealBox,sbox,mbox,popBox,klA,KL,KLS,POPT,POPKO,SEASON,SEAL,KLL,KLX,SNEAR,cpnBox,pnav,psearch,paside,wxBox,aptA,interA,planKA};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, REG, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, PH, CPH, CATIMG, ALTIMG, TPROD, TCITY, TSPOT, FPH, dimg, eatBox, DEALS, dealBox, sbox, mbox, popBox, klA, KL, KLS, POPT, POPKO, SEASON, SEAL, KLL, KLX, SNEAR, cpnBox, pnav, psearch, paside, wxBox, aptA, interA, planKA} = D;
 const HSLUG={dad:"da-nang-1356",hoi:"hoi-an-1775",hue:"hue-1776",cxr:"nha-trang-1777",dli:"dalat-5204",han:"hanoi-286",hlb:"halong-bay-1390",sgn:"ho-chi-minh-city-301",pqc:"phu-quoc-island-5649"};
 const hotelList=id=>{const [sl,n]=HSLUG[id].split(/-(?=\d+$)/);return `https://kr.trip.com/hotels/${sl}-hotels-list-${n}/?${TRIP}`};
 const fileUrl = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
@@ -16,7 +16,7 @@ const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SPONS = 'target="_blank" rel="sponsored nofollow noopener"';
 
-const PLAN_OF = {dad:"cen", hoi:"cen", hue:"cen", cxr:"ntd", dli:"ntd", han:"nor", hlb:"nor", sgn:"sou", pqc:"pqd"};
+const PLAN_OF = {dad:"cen", hoi:"cen", hue:"cth", cxr:"ntd", dli:"dlt", han:"nor", hlb:"nor", sgn:"sou", pqc:"pqd"};
 const NEAR = {dad:["hoi","hue"], hoi:["dad","hue"], hue:["dad","hoi"], cxr:["dli","sgn"], dli:["cxr","sgn"], han:["hlb"], hlb:["han"], sgn:["pqc","cxr"], pqc:["sgn"]};
 const FOOD_KEY = {dad:["다낭","중부","전국"], hoi:["호이안","중부","전국"], hue:["후에","중부","전국"], cxr:["나트랑","남부","전국"], dli:["달랏","남부","전국"], han:["하노이","전국"], hlb:["하노이","전국"], sgn:["호치민","남부","전국"], pqc:["남부","전국"]};
 const INTER = [["다낭 → 호이안","차·Grab","약 45분","저녁 방문 후 돌아오는 일정이 일반적",["dad","hoi"]],["다낭 → 후에","차·기차","약 2~2.5시간","기차로 가면 하이반 고개 해안 풍경",["dad","hue"]],["나트랑 → 달랏","차·버스","약 3~4시간","산길 굽이가 많아요. 멀미 주의",["cxr","dli"]],["하노이 → 하롱베이","리무진 버스·투어 차량","약 2.5~3시간","크루즈 상품에 왕복 차량이 포함된 경우가 많아요",["han","hlb"]],["하노이 → 닌빈","차·투어","약 2시간","당일치기 가능",["han"]],["하노이 → 사파","슬리핑버스·리무진","약 5~6시간","야간 기차(라오까이 경유)도 있어요",["han"]],["호치민 → 꾸찌","차·투어","약 1.5~2시간","오전 반일 투어",["sgn"]],["하노이 ↔ 호치민","국내선","약 2시간","베트남항공·비엣젯·뱀부항공",["han","sgn"]]];
@@ -186,7 +186,8 @@ footer p{margin:4px 0}.clinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bo
 </head>
 <body>
 <header class="top cityh">
- <div class="wrap bar"><a class="brand" href="index.html">go<i>.</i>viet</a><a class="btn" href="cities.html">다른 도시</a></div>
+ <div class="wrap bar"><a class="brand" href="index.html">go<i>.</i>viet</a>${psearch()}<a class="btn" href="cities.html">다른 도시</a></div>
+ ${pnav("cities")}
 </header>
 
 <section class="hero hasph">
@@ -202,19 +203,16 @@ footer p{margin:4px 0}.clinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bo
  </div>
  <p class="hcred">${cred(CPH[c.id])}</p>
 </section>
-<div class="ctabs"><nav class="toc wrap" aria-label="목차"><a href="#weather">날씨</a><a href="#spots">명소</a><a href="#food">음식</a>${plan ? '<a href="#plan">추천 일정</a>' : ""}<a href="#move">교통</a><a href="#prep">입국·환전</a><a href="#book">예약</a><a href="#faq">FAQ</a></nav></div>
+<div class="ctabs"><nav class="toc wrap" aria-label="목차"><a href="#weather">날씨</a><a href="#spots">명소</a><a href="#food">음식</a>${plan ? '<a href="#plan">추천 일정</a>' : ""}<a href="#move">교통</a><a href="#prep">입국·환전</a><a href="#book">할인받아 예약</a><a href="#faq">FAQ</a></nav></div>
 
-<main class="wrap">
-${sbox(c.id)}
-<p class="disc">이 페이지의 마이리얼트립·트립닷컴·클룩 파트너 링크로 예약이 이루어지면 운영자가 소정의 수수료를 받아요. 예약자가 내는 금액은 같아요.</p>
-${dealBox(DEALS.filter(x => x.c === c.id))}
-${mbox(c.id)}
-
-<section class="s" id="weather"><h2>${c.n} 월별 날씨와 여행 적기</h2>
+<div class="wrap pl"><main>
+<section class="s" id="weather"><h2>${c.n} 날씨와 옷차림</h2>
 <p class="lead">건기(여행 적기)는 ${range(goodM)}, 우기는 ${range(rainM)}이에요. 같은 달이라도 해마다 차이가 있어요.</p>
-<div class="wx">${[...wx].map((k, i) => `<div class="k-${k}"><b>${MON[i]}</b>${WXL[k]}</div>`).join("")}</div>
+${wxBox(c.id, MON)}
 ${((mp) => mp.length ? `<h3 class="smh">${c.n} 월별 추천 명소</h3><div class="smo">${mp.map(([m, x]) => `<a href="seasons.html#m${m}"><b>${MON[m - 1]}</b><span>${x.t}</span></a>`).join("")}</div>` : "")(SEASON.flatMap((m, i) => m.filter(x => x.c === c.id).map(x => [i + 1, x])))}
 </section>
+
+
 
 <section class="s" id="spots"><h2>${c.n} 가볼 만한 곳 ${spots.length}곳</h2>
 <p class="lead">소요 시간과 현지에서 알아 두면 좋은 팁을 함께 정리했어요.</p>
@@ -229,13 +227,14 @@ ${eatBox(c.id, c.n)}
 </section>
 
 ${plan ? `<section class="s" id="plan"><h2>추천 일정: ${plan.n}</h2><p class="lead">${plan.sub}</p>
-${plan.days.map((d, i) => `<div class="day"><h3><span>${i + 1}일차</span>${d[0]}</h3><ul>${d[1].map(s => { const pr = (s[3] && P[s[3]]) || (s[1] && PROD[s[1]]); return `<li><em>${s[0]}</em><div>${s[1] ? `<b>${SP[s[1]].n}</b> — ` : ""}${s[2]}${pr ? ` <a href="${pr[0]}" ${SPONS} style="font-size:13.5px;font-weight:600">투어 보기 ↗</a>` : ""}${klA(s[1], ' style="font-size:13.5px;font-weight:600"')}${s[1] && SNEAR[s[1]] ? `<p class="near"><b>주변 추천</b> ${SNEAR[s[1]]}</p>` : ""}</div></li>`; }).join("")}</ul></div>`).join("")}
+${plan.days.map((d, i) => `<div class="day"><h3><span>${i + 1}일차</span>${d[0]}</h3><ul>${d[1].map(s => { const pr = (s[3] && P[s[3]]) || (s[1] && PROD[s[1]]); return `<li><em>${s[0]}</em><div>${s[1] ? `<b>${SP[s[1]].n}</b> — ` : ""}${s[2]}${pr ? ` <a href="${pr[0]}" ${SPONS} style="font-size:13.5px;font-weight:600">투어 보기 ↗</a>` : ""}${klA(s[1], ' style="font-size:13.5px;font-weight:600"')}${planKA(s, ' style="font-size:13.5px;font-weight:600"')}${s[1] && SNEAR[s[1]] ? `<p class="near"><b>주변 추천</b> ${SNEAR[s[1]]}</p>` : ""}</div></li>`; }).join("")}</ul></div>`).join("")}
 </section>` : ""}
 
 <section class="s" id="move"><h2>${c.n} 교통</h2>
 <p class="lead">${c.air}. 시내에서는 Grab(차량·오토바이 호출)이나 Xanh SM 전기 택시가 편해요.</p>
-${inter.length ? `<table class="stack"><thead><tr><th>구간</th><th>수단</th><th>소요</th><th>메모</th></tr></thead><tbody>${inter.map(r => `<tr><td data-l="구간" class="nw">${r[0]}</td><td data-l="수단">${r[1]}</td><td data-l="소요" class="nw">${r[2]}</td><td data-l="메모">${r[3]}</td></tr>`).join("")}</tbody></table>` : ""}
-<p class="lead" style="margin-top:12px">한국 국제운전면허증은 베트남에서 인정되지 않아요. 차량은 기사 포함으로 예약하세요. <a href="${AFF.pickup}" ${SPONS}>공항 픽업 예약 ↗</a></p>
+${inter.length ? `<table class="stack"><thead><tr><th>구간</th><th>수단</th><th>소요</th><th>메모</th><th>예약</th></tr></thead><tbody>${inter.map(r => `<tr><td data-l="구간" class="nw">${r[0]}</td><td data-l="수단">${r[1]}</td><td data-l="소요" class="nw">${r[2]}</td><td data-l="메모">${r[3]}</td><td data-l="예약">${interA(INTER.indexOf(r))}</td></tr>`).join("")}</tbody></table>` : ""}
+<div class="apk"><div class="apk-t"><h3>공항 픽업</h3><p>${c.air}. 짐이 많거나 밤늦게 도착하면 미리 예약한 픽업 차량이 편하고, 그렇지 않으면 공항에서 Grab을 불러도 돼요.</p></div><div class="apk-b">${aptA(c.id)}<a href="${AFF.pickup}" ${SPONS}>트립닷컴 공항 픽업 ↗</a></div></div>
+<p class="lead" style="margin-top:12px">한국 국제운전면허증은 베트남에서 인정되지 않아요. 차량은 기사 포함으로 예약하세요.</p>
 </section>
 
 <section class="s" id="prep"><h2>출발 전 확인: 2026년 입국·환전 규정</h2>
@@ -244,6 +243,7 @@ ${inter.length ? `<table class="stack"><thead><tr><th>구간</th><th>수단</th>
 </section>
 
 <section class="s" id="book"><h2>${c.n} 예약 바로가기</h2>
+${sbox(c.id)}
 ${popBox(c.id, c.n)}
 <div class="bk">
  <a href="${MRT[c.id]}" ${SPONS}><b>${c.n} 투어 · 입장권 ↗</b><span>마이리얼트립 ${c.n} 상품 모아보기</span></a>
@@ -260,10 +260,16 @@ ${cpnBox()}
 ${faq.map(f => `<details><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join("")}
 </section>
 
+<div class="pads">
+${sbox(c.id)}
+<p class="disc">이 페이지의 마이리얼트립·트립닷컴·클룩 파트너 링크로 예약이 이루어지면 운영자가 소정의 수수료를 받아요. 예약자가 내는 금액은 같아요.</p>
+${dealBox(DEALS.filter(x => x.c === c.id))}
+${mbox(c.id)}
+</div>
 <section class="s"><h2>함께 가기 좋은 도시</h2>
 <div class="near">${NEAR[c.id].map(k => `<a class="btn" href="${PAGE[k]}">${CITY[k].n} 여행 가이드 →</a>`).join("")}<a class="btn" href="index.html">베트남 전체 보기</a></div>
 </section>
-</main>
+</main>${paside()}</div>
 
 <footer><div class="wrap">
  <nav class="clinks" aria-label="주제별 가이드"><a href="stay.html">숙소 지역</a><a href="plans.html">추천 일정</a><a href="transport.html">교통</a><a href="arrival.html">공항 도착</a><a href="food.html">음식</a><a href="massage.html">마사지</a><a href="budget.html">예산·환전</a><a href="prep.html">여행 준비</a><a href="faq.html">FAQ</a><a href="credits.html">사진 출처</a></nav>
