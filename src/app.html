@@ -800,23 +800,31 @@ const psearch=()=>`<form class="psrch" role="search" action="spots.html" autocom
 const pTop=()=>Object.entries(KL).flatMap(([c,l])=>l.map(x=>[x[0],x[1],x[3],x[4],c])).sort((a,b)=>b[3]-a[3]);
 const paside=()=>`<aside class="pside" aria-label="추천 정보">
 <section class="pw"><h2>이달의 여행 적기</h2>${Array.from({length:12},(_,m)=>`<div class="pbest" data-pm="${m}"${m?" hidden":""}><p class="pwm">${m+1}월 날씨 좋은 곳</p><div class="pchips">${CITIES.filter(c=>WX[c.id][m]==="d").map(c=>`<a href="${PAGE[c.id]}">${c.n}</a>`).join("")||`<span>우기라 실내 일정 위주로 짜 보세요</span>`}</div></div>`).join("")}<a class="pmore" href="seasons.html">월별 여행지 보기 →</a></section>
-<section class="pw"><h2>클룩 인기 상품</h2><ol class="prank">${pTop().slice(0,5).map((x,i)=>`<li><a href="https://www.klook.com/${KLL}/activity/${x[0]}/?aid=${KAID}" ${PSR}><span class="pn">${i+1}</span><span class="pt"><b>${x[1]}</b><small>${CITY[x[4]].n} · ★${x[2].toFixed(1)}</small></span></a></li>`).join("")}</ol><p class="pad">광고 · 클룩 제휴 링크예요.</p></section>
-${cpnBox()}
-<section class="pw"><h2>빠른 예약</h2><div class="pquick">${[[AFF.hotel,"숙소",'<path d="M3 20V8l9-5 9 5v12M3 20h18M9 20v-6h6v6"/>'],[AFF.flight,"항공권",'<path d="M2 16l20-6-3-3-7 3-5-5-2 1 3 6-4 2-2-1-1 1z"/>'],[AFF.tour,"투어·입장권",'<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/>'],[AFF.esim,"eSIM",'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/>'],[AFF.pickup,"공항 픽업",'<path d="M5 17h14l-1.5-6h-11zM7 17v2M17 17v2M8 11l1-4h6l1 4"/>']].filter(q=>q[0]).map(q=>`<a href="${q[0]}" ${PSR}>${pIco(q[2])}<span>${q[1]}</span></a>`).join("")}</div><p class="pad">광고 · 트립닷컴·마이리얼트립 제휴 링크예요.</p></section>
+<section class="pw pwk"><h2>클룩 인기 상품</h2><ol class="prank">${pTop().slice(0,5).map((x,i)=>`<li><a href="https://www.klook.com/${KLL}/activity/${x[0]}/?aid=${KAID}" ${PSR}><span class="pn">${i+1}</span><span class="pt"><b>${x[1]}</b><small>${CITY[x[4]].n} · ★${x[2].toFixed(1)}</small></span></a></li>`).join("")}</ol><p class="pad">광고 · 클룩 제휴 링크예요.</p></section>
 <section class="pw"><h2>여행 가이드</h2><ul class="plist">${PGUIDE.map(g=>`<li><a href="${g[1]}">${g[0]}</a></li>`).join("")}</ul></section>
+<div class="pstk">${cpnBox()}
+<section class="pw"><h2>빠른 예약</h2><div class="pquick">${[[AFF.hotel,"숙소",'<path d="M3 20V8l9-5 9 5v12M3 20h18M9 20v-6h6v6"/>'],[AFF.flight,"항공권",'<path d="M2 16l20-6-3-3-7 3-5-5-2 1 3 6-4 2-2-1-1 1z"/>'],[AFF.tour,"투어·입장권",'<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/>'],[AFF.esim,"eSIM",'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/>'],[AFF.pickup,"공항 픽업",'<path d="M5 17h14l-1.5-6h-11zM7 17v2M17 17v2M8 11l1-4h6l1 4"/>']].filter(q=>q[0]).map(q=>`<a href="${q[0]}" ${PSR}>${pIco(q[2])}<span>${q[1]}</span></a>`).join("")}</div><p class="pad">광고 · 트립닷컴·마이리얼트립 제휴 링크예요.</p></section></div>
 </aside>`;
-const phub=()=>{const inv=Object.fromEntries(Object.entries(KLS).map(([a,b])=>[b,a])),tp=x=>{const f=inv[x[0]]&&SP[inv[x[0]]]?imgOf(SP[inv[x[0]]]):0;return f&&!/^cat-/.test(f)?f:CPH[x[4]]};
-const T=+(window.__ptab||0),tk=pTop().filter((x,i,A)=>inReg(x[4])&&A.findIndex(y=>y[0]===x[0])===i).slice(0,6),tops=tk.map(x=>({h:`https://www.klook.com/${KLL}/activity/${x[0]}/?aid=${KAID}`,img:tp(x),n:x[1],sub:`${CITY[x[4]].n} · ★${x[2]}`})).concat(Object.entries(P).filter(([k,v])=>inReg(v[4])).sort((a,b)=>b[1][3]-a[1][3]).map(([k,v])=>({h:v[0],img:SP[k]&&!/^cat-/.test(imgOf(SP[k]))?imgOf(SP[k]):CPH[v[4]],n:v[1],sub:`${CITY[v[4]].n} · ★${v[2]}`}))).slice(0,6),sp=["banahill","hoiold","halong","honthom","cuchi","crazy","huecit","ninhbinh","hoankiem","benthanh","mekong","basket","vanmieu","ponagar","truclam","vinpq","myson","sapa","marble","nguyenhue","train","datanla","hopping","dragon","hoalo","longbien","puppet","sunset","langbiang","thienmu"].map(id=>SP[id]).filter(x=>x&&inReg(x.c)).slice(0,6);
-const GI=["halong","hoiold","saobeach","benthanh","postoff","cat-exp"];
-const card=(h,img,n,t,sub,ext)=>`<li><a href="${h}"${ext?" "+PSR:""}><span class="pimg"><img src="photos/${img}.webp" alt="" loading="lazy" width="360" height="225">${n?`<span class="pn">${n}</span>`:""}</span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</a></li>`;
+const phub=()=>{const T=+(window.__ptab||0),KLR={};Object.values(KL).forEach(l=>l.forEach(x=>{KLR[x[0]]=x}));
+const used=new Set(),img=sp=>{const f=imgOf(sp);return /^cat-/.test(f)?CPH[sp.c]:f};
+const links=sp=>{const L=[],k=KLS[sp.id],m=PROD[sp.id],t=tpOf(sp);
+ if(k&&!used.has("k"+k))L.push(["k"+k,`https://www.klook.com/${KLL}/activity/${k}/?aid=${KAID}`,"클룩",KLR[k]?KLR[k][3]:0,KLR[k]?KLR[k][1]:"","pvk"]);
+ if(m&&!used.has("m"+m[0]))L.push(["m"+m[0],m[0],"마이리얼트립",m[2],m[1],"pvm"]);
+ if(t&&!used.has("t"+t[0]))L.push(["t"+t[0],tdUrl(t),"트립닷컴",t[2],t[1],"pvt"]);return L};
+const HT=["halong","basket","hopping","cuchi","mekong","ninhbinh","honthom","sapa","vinpq","datanla","puppet","hancruise","luon","saobeach","mud","vinnt","dragon","skydeck","mikazuki","truclam","lanha","wishboat","dragonboat","anbang","hoinight","mykhe","xuanhuong","nguyenhue","sunset","langbiang"],HS=["banahill","hoiold","huecit","hoankiem","crazy","myson","benthanh","marble","ponagar","vanmieu","khaidinh","postoff","hoalo","chuacau","linhphuoc","indep","dlstation","longbien","thienmu","warmus","hanmkt","pinkch","longson","ntcath","mausol","train","dongba","thienhau","hoquoc","tuduc","minhmang","linhung"];
+const pick=ids=>{const out=[];ids.map(id=>SP[id]).filter(sp=>sp&&inReg(sp.c)).forEach(sp=>{if(out.length>=6)return;const L=links(sp);if(!L.length)return;L.forEach(x=>used.add(x[0]));out.push([sp,L])});return out.slice(0,out.length===5?4:6)};
+const sights=pick(HS),tours=pick(HT);
+const vcard=([sp,L],i)=>`<li class="pv"><a class="pv-m" href="${PAGE[sp.c]}#spots"><span class="pimg"><img src="photos/${img(sp)}.webp" alt="" loading="lazy" width="360" height="225"><span class="pn">${i+1}</span></span><b>${sp.n}</b><small>${CITY[sp.c].n} · ${sp.t}</small></a><div class="pvl">${L.map(x=>`<a class="${x[5]}" href="${x[1]}" ${PSR} title="${esc(x[4])}"><span>${x[2]}</span>${x[3]?`<em>★${(+x[3]).toFixed(1)}</em>`:""}</a>`).join("")}</div></li>`;
+const GI=["halong","hoiold","saobeach","benthanh","postoff","cat-exp"],cs=CITIES.filter(c=>inReg(c.id));
+const card=(h,im,n,t,sub)=>`<li><a href="${h}"><span class="pimg"><img src="photos/${im}.webp" alt="" loading="lazy" width="360" height="225">${n?`<span class="pn">${n}</span>`:""}</span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</a></li>`;
 return `<section class="phub" aria-label="추천 정보">
 <h1 class="ph1">등불 켜진 골목부터 바위섬 바다까지, 베트남 한 권</h1>
 <div class="pnews"><div class="ptab" role="tablist">${["인기 투어","인기 명소","도시","가이드"].map((t,i)=>`<button type="button" role="tab" aria-selected="${i===T}" data-pt="${i}">${t}</button>`).join("")}</div>
-<ol class="pcards" data-pp="0"${T===0?"":" hidden"}>${tops.slice(0,tops.length<6?Math.max(3,tops.length-tops.length%3):6).map((x,i)=>card(x.h,x.img,i+1,x.n,x.sub,1)).join("")}</ol>
-<ol class="pcards" data-pp="1"${T===1?"":" hidden"}>${sp.map((x,i)=>card(`${PAGE[x.c]}#spots`,imgOf(x),i+1,x.n,CITY[x.c].n)).join("")}</ol>
-<ol class="pcards${[2,4].includes(CITIES.filter(c=>inReg(c.id)).length)?" c2":""}" data-pp="2"${T===2?"":" hidden"}>${CITIES.filter(c=>inReg(c.id)).map(c=>card(PAGE[c.id],CPH[c.id],0,c.n,c.vi)).join("")}</ol>
+<ol class="pcards pvs${tours.length===4?" c2":""}" data-pp="0"${T===0?"":" hidden"}>${tours.map(vcard).join("")}</ol>
+<ol class="pcards pvs${sights.length===4?" c2":""}" data-pp="1"${T===1?"":" hidden"}>${sights.map(vcard).join("")}</ol>
+<ol class="pcards${[2,4].includes(cs.length)?" c2":""}" data-pp="2"${T===2?"":" hidden"}>${cs.map(c=>card(PAGE[c.id],CPH[c.id],0,c.n,c.vi)).join("")}</ol>
 <ol class="pcards" data-pp="3"${T===3?"":" hidden"}>${PGUIDE.map((g,i)=>card(g[1],GI[i],i+1,g[0],"")).join("")}</ol>
-<p class="pad">인기 투어는 광고 · 클룩·마이리얼트립 제휴 링크예요.</p></div>
+<p class="pad">투어·명소의 업체 버튼은 광고 · 클룩·마이리얼트립·트립닷컴 제휴 링크예요. 같은 상품은 한 번만 보여 드려요.</p></div>
 </section>`};
 
 /* 월별 기온(평년 평균 최고/최저 °C). 출처: 위키백과 기후표(베트남 건축과학기술원·WMO), 나트랑은 weather2travel. 호이안은 다낭 값 */
@@ -862,19 +870,16 @@ function home(){
  const cs=CITIES.filter(c=>inReg(c.id));
  setTimeout(()=>{window.sboxInit&&sboxInit();window.mrtInit&&mrtInit();window.fxLive&&fxLive()},0);
  const best=cs.filter(c=>WX[c.id][month]==="d").map(c=>c.n);
- return `${phub()}${sbox(cs[0]?cs[0].id:"dad")}${mbox("home")}<div class="sechead"><div><h2>${month+1}월엔 어디가 좋을까</h2><p>월을 누르면 도시별 날씨가 바뀌어요. 빨간 점은 이번 달이에요.</p></div></div>
+ return `${phub()}${sbox(cs[0]?cs[0].id:"dad")}<div class="sechead"><div><h2>${month+1}월엔 어디가 좋을까</h2><p>월을 누르면 도시별 날씨가 바뀌어요. 빨간 점은 이번 달이에요.</p></div></div>
  <div class="board"><div class="months" role="group" aria-label="월 선택">${Array.from({length:12},(_,i)=>`<button type="button" class="month${i===new Date().getMonth()?' now':''}" data-m="${i}" aria-pressed="${i===month}">${i+1}월</button>`).join("")}</div>
  <div class="wxgrid">${cs.map(c=>{const k=WX[c.id][month];return `<button type="button" class="wxc" data-city="${c.id}"><b>${c.n}</b><span class="vi">${esc(c.vi)}</span><br><span class="tag t-${k}">${WXL[k]}</span></button>`}).join("")}</div>
  <div class="evt"><b>${month+1}월 메모</b> · ${EVT[month]}${best.length?` 이 달 여행 적기: <b>${best.join(", ")}</b>.`:""}</div><div class="spick">${SEASON[month].map(x=>`<a href="seasons.html#m${month+1}"><small>${CITY[x.c].n}</small><b>${x.t}</b></a>`).join("")}<a class="more" href="seasons.html#m${month+1}">${month+1}월 추천 명소 더 보기 →</a></div></div>
 
  ${dealBox(DEALS.filter(x=>inReg(x.c)))}
- ${(()=>{const L=(Object.keys(P).length?Object.values(P):Object.values(TPROD).filter(t=>t[3]>=20).map(t=>[tdUrl(t),t[1],t[2],t[3],t[4]])).filter(p=>p[3]>0&&inReg(p[4]));if(!L.length)return "";const fit=p=>WX[p[4]][month]==="d"?1:0;const top=L.sort((x,y)=>fit(y)-fit(x)||y[3]-x[3]).slice(0,6);return `<div class="sechead"><div><h2>${month+1}월 인기 투어</h2><p>이 달 날씨가 좋은 도시를 먼저, 후기가 많은 순으로 골랐어요. 평점·후기 수는 ${RATED} 마이리얼트립 기준이에요.</p></div></div>
- <div class="hot">${top.map((p,i)=>`<a class="hc" href="${p[0]}" ${SP_REL}><span class="hr">${i+1}</span><span class="hcity">${CITY[p[4]].n}${fit(p)?' · 여행 적기':''}</span><b>${p[1]}</b><span class="hs">★${p[2].toFixed(1)} · 후기 ${p[3].toLocaleString()}개</span><span class="hgo">상품 보기 ↗</span></a>`).join("")}</div><p class="note">광고 · 마이리얼트립 제휴 링크예요. 예약 시 운영자가 수수료를 받을 수 있어요.</p>`})()}
  <div class="sechead"><div><h2>추천 일정</h2><p>처음 가는 사람이 많이 고르는 코스예요.</p></div><a class="btn" href="plans.html">전체 일정 →</a></div>
- <div class="hplans">${PLANS.filter(x=>reg==="all"||({cen:"central",ntd:"south",nor:"north",sou:"south",ntb:"south",mui:"south",pqd:"south"})[x.id]===reg).map(x=>`<a class="hpl" href="plans.html#${x.id}"><b>${x.n}</b><span>${x.sub}</span><small>${x.days.length}일 코스 →</small></a>`).join("")}</div>
+ <div class="hplans">${PLANS.filter(x=>reg==="all"||({cen:"central",cth:"central",dlt:"south",ntd:"south",nor:"north",sou:"south",ntb:"south",mui:"south",pqd:"south"})[x.id]===reg).map(x=>`<a class="hpl" href="plans.html#${x.id}"><b>${x.n}</b><span>${x.sub}</span><small>${x.days.length}일 코스 →</small></a>`).join("")}</div>
  <div class="sechead"><div><h2>${PL.all}</h2><p>트립닷컴 인기순 상위권 중 후기가 많은 곳이에요.</p></div><a class="btn" href="#book">예약 모음 →</a></div>
  <div class="popg">${cs.map(c=>{const h=(POPH[c.id]||[])[0];return h?popCard(c.n,hUrl(h),POPKO?h[1]:h[2],hMeta(h)):""}).join("")}</div><p class="note">광고 · 트립닷컴 제휴 링크예요. 예약 시 운영자가 수수료를 받을 수 있어요.</p>
- ${klBox(cs.map(c=>c.id))}
  <div class="sechead"><div><h2>출국 전 필독</h2><p>2026년에 바뀐 규정부터 확인하세요.</p></div><a class="btn" href="#prep">준비물 체크리스트 →</a></div>
  <div class="must">${MUST.map(m=>`<div class="mc${m.w?' warn':''}">${m.k?`<span class="k">${m.k}</span>`:""}<b>${m.t}</b><span>${m.d}</span></div>`).join("")}</div>
  <div class="sechead"><div><h2>환율 계산기</h2><p>기준 환율은 직접 고칠 수 있고, 이 브라우저에 저장돼요.</p></div></div>
@@ -882,8 +887,7 @@ function home(){
  <p style="margin:12px 0 0">≈ <span class="fxout" id="fxout"></span></p>
  <div class="chips">${[20000,50000,100000,200000,500000].map(v=>`<button type="button" class="chip" data-vnd="${v}">${v.toLocaleString()}₫</button>`).join("")}</div>
  <p class="note fxnote">기본값 5,142원은 2026년 12월 25일 시장 중간 환율이에요. 은행·환전소에서 살 때는 이보다 조금 비싸요. 실제 환율은 은행 앱에서 확인하세요.</p></div>
- <div class="sechead"><div><h2>인기 명소</h2><p>${reg==="all"?"전국":REG.find(r=>r[0]===reg)[1]} 대표 코스</p></div><a class="btn" href="#spots">전체 보기 →</a></div>
- <div class="grid">${["banahill","hoiold","hopping","crazy","hoankiem","halong","cuchi","honthom","huecit"].map(id=>SPOTS.find(s=>s.id===id)).filter(s=>s&&inReg(s.c)).slice(0,8).map(spotCard).join("")}</div>`;
+ `;
 }
 function cities(){
  return `<div class="sechead"><div><h2>도시 고르기</h2><p>인천 출발 직항 기준 대략적인 비행시간이에요. 항공편마다 달라요.</p></div></div>

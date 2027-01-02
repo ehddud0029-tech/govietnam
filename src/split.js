@@ -25,7 +25,7 @@ base = rep(base, '(location.hash||"#home").slice(1)', "VIEW", true);
 base = rep(base, '<a href="#${k}" ${k===cur', '<a href="${FILES[k]}" ${k===cur');
 base = rep(base, 'href="#home"', 'href="index.html"');
 base = rep(base, 'href="#prep"', 'href="checklist.html"');
-base = rep(base, 'href="#spots"', 'href="spots.html"');
+base = base.split('href="#spots"').join('href="spots.html"');
 base = rep(base, 'close();if(location.hash!=="#spots")location.hash="spots";else render();return}', 'close();if(VIEW!=="spots")location.href="spots.html?city="+cityF;else render();return}');
 base = rep(base, 'showSaved=true;if(location.hash!=="#spots")location.hash="spots";else render();return}', 'showSaved=true;if(VIEW!=="spots")location.href="spots.html?saved=1";else render();return}');
 base = rep(base, 'planId="cen",showSaved=false;',

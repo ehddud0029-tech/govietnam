@@ -71,7 +71,7 @@ header.cityh~.pl .pside,.pl .pside{top:118px}
 main .sechead h2{font-size:clamp(20px,2.4vw,24px)!important}
 main .board,main .box,main .mc,main .card,main .hc,main .hpl{border-radius:12px}
 header.top .toc{display:none}
-@media(max-width:1099px){.pl{grid-template-columns:1fr}.pside{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+@media(max-width:979px){.pl{grid-template-columns:1fr}.pside{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
 @media(max-width:759px){
  body{padding-bottom:0!important}
  header.top{position:relative!important}
@@ -199,3 +199,26 @@ main .grid:has(> .cw){grid-template-columns:repeat(2,minmax(0,1fr))!important;ga
 .cw .ban .b2,.spots .ban .b2{font-size:11.5px!important;line-height:1.4!important;height:auto!important;white-space:normal!important;margin-top:4px}
 }
 @media(min-width:760px){.pcards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.pcards.c2 .pimg{aspect-ratio:16/8}}
+/* 허브: 명소·투어 카드 + 업체 버튼 */
+.pvs .pv{display:flex;flex-direction:column;gap:8px}
+.pvs .pv-m{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink)}
+.pvl{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pvl a{display:inline-flex;align-items:center;gap:3px;min-height:32px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.pvl a em{font-style:normal;font-weight:600;color:var(--ink-2)}
+.pvl a.pvk{border-color:#FF5B00;color:#D94E00}
+.pvl a.pvm{border-color:#1E88E5;color:#1565C0}
+.pvl a.pvt{border-color:#287DFA;color:#1D5FC4;background:light-dark(#F2F7FF,#10233F)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pvl a.pvk{color:#FF8A4C}:root:not([data-theme=light]) .pvl a.pvm{color:#64B5F6}:root:not([data-theme=light]) .pvl a.pvt{color:#8AB8FF}}
+:root[data-theme=dark] .pvl a.pvk{color:#FF8A4C}:root[data-theme=dark] .pvl a.pvm{color:#64B5F6}:root[data-theme=dark] .pvl a.pvt{color:#8AB8FF}
+@media(max-width:759px){.pvl a{font-size:11.5px;padding:0 8px;min-height:30px}}
+.pl:has(.phub) .pwk{display:none}
+.pvl{display:grid!important;grid-template-rows:repeat(3,32px);gap:5px;margin-top:6px}
+.pcards .pvl a{flex-direction:row!important;justify-content:space-between;align-items:center;gap:6px;height:32px!important;min-height:0!important;padding:0 10px!important;border-radius:8px!important;font-size:12.5px!important;white-space:nowrap;overflow:hidden}
+.pcards .pvl a em{display:inline!important;margin-left:auto;font-size:12px;font-style:normal}
+.pcards .pvl a::after{content:"↗";font-size:11px;opacity:.7}
+@media(max-width:759px){.pcards .pvl a{font-size:11.5px!important;padding:0 8px!important}.pcards .pvl a em{font-size:11px}}
+/* 사이드: 광고 묶음만 스크롤 따라 고정 */
+@media(min-width:980px){.pl .pside{position:static!important;align-self:stretch}.pstk{position:sticky;top:118px;display:flex;flex-direction:column;gap:14px}}
+.pstk{display:flex;flex-direction:column;gap:14px}
+@media(max-width:979px){.pside{align-items:start}.pside .pstk{display:contents}.pside .cpn{justify-content:flex-start}}
+@media(min-width:980px) and (max-width:1179px){.pl{grid-template-columns:minmax(0,1fr) 270px;gap:18px}}
