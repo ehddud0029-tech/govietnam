@@ -226,3 +226,10 @@ main .grid:has(> .cw){grid-template-columns:repeat(2,minmax(0,1fr))!important;ga
 .prank[data-pk] li .pn{background:light-dark(#0F4C5C,#2E8A99);color:#fff}.prank[data-pk] li.plow .pn{background:light-dark(#E7ECEE,#1F3A40);color:var(--ink)}
 .pl main>:first-child,.pl main>:first-child>:first-child,.pl main>:first-child>:first-child>:first-child{margin-top:0!important;padding-top:0!important}.pl main>:first-child h2:first-child{margin-top:0!important}
 .pl main>section.s{padding-top:0;margin-top:0}.pl main>section.s>h2:first-child{margin-top:0!important}.pl main>.pads+section.s{padding-top:24px}
+/* 지역 선택: 메뉴 줄 아래 */
+.pregrow{background:var(--surface);border-bottom:1px solid var(--line)}
+.pregrow[hidden]{display:none!important}
+.pregrow .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.pregl{font-size:14px;font-weight:700;color:var(--ink-2)}
+.pregrow .regseg{background:light-dark(#EEF3F3,#13343A);margin:0}
+.pregrow .regseg button{color:var(--ink)}
