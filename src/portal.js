@@ -42,3 +42,8 @@ setTimeout(function(){var b=m.querySelector(".dpx");b&&b.focus()},50);
 try{sessionStorage.setItem(K,"1")}catch(e){}}
 var seen=0;try{seen=sessionStorage.getItem(K)}catch(e){}
 if(!seen)setTimeout(show,2500);})();
+
+// 카드 사진 슬라이드 (2.5초)
+(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+setInterval(function(){if(document.hidden)return;[].forEach.call(document.querySelectorAll(".pss"),function(b){if(!b.offsetParent||b.matches(":hover"))return;var r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var im=b.querySelectorAll("img"),d=b.querySelectorAll(".pdots i"),n=im.length,c=0;for(var i=0;i<n;i++)if(im[i].classList.contains("on"))c=i;var x=(c+1)%n;im[c].classList.remove("on");im[x].classList.add("on");if(d.length){d[c]&&d[c].classList.remove("on");d[x]&&d[x].classList.add("on")}})},2500);
+document.addEventListener("DOMContentLoaded",function(){[].forEach.call(document.querySelectorAll(".pss .pdots i:first-child"),function(i){i.classList.add("on")})})})();

@@ -6,8 +6,8 @@ const BASE = "https://govietnam.org"; // ← 실제 도메인으로 바꾸면 ca
 const html = fs.readFileSync(src, "utf8");
 const body = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
 const D = new Function(body.slice(body.indexOf("{") + 1, body.indexOf("/* state */")) +
-  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH,FPH,dimg,SEASON,SEAL,imgOf,klA,SNEAR,aptA,interA,cpnBox,pnav,psearch,paside,planKA};")();
-const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH, FPH, dimg, SEASON, SEAL, imgOf, klA, SNEAR, aptA, interA, cpnBox, pnav, psearch, paside, planKA} = D;
+  "\nreturn {P,PROD,EN,TRIP,AFF,MRT,PAGE,REG,CITIES,CITY,WX,WXL,SPOTS,FOOD,PLANS,MUST,CHECK,FAQ,PH,FPH,dimg,SEASON,SEAL,imgOf,klA,SNEAR,aptA,interA,cpnBox,pnav,psearch,paside,planKA,SLD,LICU};")();
+const {P, PROD, EN, TRIP, AFF, MRT, PAGE, CITIES, CITY, WX, WXL, SPOTS, FOOD, PLANS, MUST, CHECK, FAQ, PH, FPH, dimg, SEASON, SEAL, imgOf, klA, SNEAR, aptA, interA, cpnBox, pnav, psearch, paside, planKA, SLD, LICU} = D;
 const SP = Object.fromEntries(SPOTS.map(s => [s.id, s]));
 const SPONS = 'target="_blank" rel="sponsored nofollow noopener"';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -320,6 +320,8 @@ PAGES["credits.html"] = shell({
   lead: "명소 사진은 일러스트를 뺀 나머지 모두 위키미디어 공용(Wikimedia Commons)에 자유 라이선스로 공개된 이미지예요. 가로 960px 이하로 줄이고 WebP로 변환한 것 말고는 바꾸지 않았어요.",
   body: sec("list", `사진 ${Object.keys(PH).length}장`, "CC BY·CC BY-SA 사진은 작가와 라이선스를 밝히면 상업적 사이트에서도 쓸 수 있어요. CC BY-SA 사진을 수정해 배포할 때는 같은 라이선스를 따라야 해요.",
     `<div class="tbl"><table><thead><tr><th>명소</th><th>원본 파일</th><th>작가</th><th>라이선스</th></tr></thead><tbody>${SPOTS.filter(s => PH[s.id]).map(s => { const x = PH[s.id]; return `<tr><td>${s.n}<br><small>${CITY[s.c].n}</small></td><td><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[0].replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(x[0])}</a></td><td>${esc(x[1])}</td><td>${x[3] ? `<a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a>` : x[2]}</td></tr>`; }).join("")}</tbody></table></div>`) +
+    sec("slides", `슬라이드 사진 ${Object.values(SLD).flat().length}장`, "홈 화면의 인기 투어·명소 카드에서 넘어가는 사진이에요. 위키미디어 공용 서버의 축소본을 그대로 불러와 보여 줘요.",
+    `<div class="tbl"><table><thead><tr><th>명소</th><th>원본 파일</th><th>작가</th><th>라이선스</th></tr></thead><tbody>${SPOTS.filter(s => SLD[s.id]).flatMap(s => SLD[s.id].map(x => `<tr><td>${s.n}<br><small>${CITY[s.c].n}</small></td><td><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[1].replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(x[1])}</a></td><td>${esc(x[2])}</td><td>${LICU(x[3]) ? `<a href="${LICU(x[3])}" target="_blank" rel="noopener">${x[3]}</a>` : x[3]}</td></tr>`)).join("")}</tbody></table></div>`) +
     sec("food", `음식 사진 ${FPH.length}장`, "",
     `<div class="tbl"><table><thead><tr><th>음식</th><th>원본 파일</th><th>작가</th><th>라이선스</th></tr></thead><tbody>${FPH.map((x, i) => `<tr><td>${FOOD[i][0]}</td><td><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x[1].replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(x[1])}</a></td><td>${esc(x[2])}</td><td>${x[4] ? `<a href="${x[4]}" target="_blank" rel="noopener">${x[3]}</a>` : x[3]}</td></tr>`).join("")}</tbody></table></div>`) +
     sec("note", "사진이 없는 명소", "", `<p>${SPOTS.filter(s => !PH[s.id]).map(s => s.n).join(", ")}는 알맞은 자유 라이선스 사진을 찾지 못해 go.viet이 직접 만든 분류별 일러스트(명소·자연·체험·시장·야경)를 넣었어요. 실제 모습과 다르니 참고용으로만 봐 주세요.</p><p class="note">사진 권리자이신데 표기를 고치거나 내리길 원하시면 알려 주세요. 바로 반영할게요.</p>`)
