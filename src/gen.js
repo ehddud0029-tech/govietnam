@@ -269,7 +269,7 @@ ${mbox(c.id)}
 <section class="s"><h2>함께 가기 좋은 도시</h2>
 <div class="near">${NEAR[c.id].map(k => `<a class="btn" href="${PAGE[k]}">${CITY[k].n} 여행 가이드 →</a>`).join("")}<a class="btn" href="index.html">베트남 전체 보기</a></div>
 </section>
-</main>${paside()}</div>
+</main>${paside(c.r)}</div>
 
 <footer><div class="wrap">
  <nav class="clinks" aria-label="주제별 가이드"><a href="stay.html">숙소 지역</a><a href="plans.html">추천 일정</a><a href="transport.html">교통</a><a href="arrival.html">공항 도착</a><a href="food.html">음식</a><a href="massage.html">마사지</a><a href="budget.html">예산·환전</a><a href="prep.html">여행 준비</a><a href="faq.html">FAQ</a><a href="credits.html">사진 출처</a></nav>

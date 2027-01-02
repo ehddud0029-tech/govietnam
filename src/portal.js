@@ -19,4 +19,10 @@ all();setTimeout(all,300);d.addEventListener("DOMContentLoaded",all);
 // 메뉴 줄: 현재 메뉴가 보이도록 가로 스크롤
 function pnavScroll(){[].forEach.call(document.querySelectorAll("nav.tabs .wrap"),function(w){var a=w.querySelector('[aria-current="page"]');if(a&&w.scrollWidth>w.clientWidth){var l=w.scrollLeft+a.getBoundingClientRect().left-w.getBoundingClientRect().left-(w.clientWidth-a.offsetWidth)/2;w.scrollLeft=Math.max(0,l)}})}
 addEventListener("load",pnavScroll);setTimeout(pnavScroll,400);
+
+// 사이드 클룩 인기 상품: 고른 지역에 맞춰 5개
+function pkFilter(r){[].forEach.call(document.querySelectorAll("ol[data-pk]"),function(ol){var n=0;[].forEach.call(ol.children,function(li){var ok=(r==="all"||li.getAttribute("data-r")===r)&&n<5;li.hidden=!ok;if(ok){n++;var b=li.querySelector(".pn");if(b)b.textContent=n;li.classList.toggle("plow",n>3)}})})}
+function pkReg(){var a=document.querySelector(".pside[data-preg]");if(a)return a.getAttribute("data-preg");try{var v=JSON.parse(localStorage.getItem("goviet-reg"));if(v)return v}catch(e){}return "all"}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-reg]");if(b)setTimeout(function(){pkFilter(b.getAttribute("data-reg"))},0)});
+addEventListener("load",function(){pkFilter(pkReg())});setTimeout(function(){pkFilter(pkReg())},350);
 })();

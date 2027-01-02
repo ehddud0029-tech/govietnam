@@ -222,3 +222,5 @@ main .grid:has(> .cw){grid-template-columns:repeat(2,minmax(0,1fr))!important;ga
 .pstk{display:flex;flex-direction:column;gap:14px}
 @media(max-width:979px){.pside{align-items:start}.pside .pstk{display:contents}.pside .cpn{justify-content:flex-start}}
 @media(min-width:980px) and (max-width:1179px){.pl{grid-template-columns:minmax(0,1fr) 270px;gap:18px}}
+.prank li[hidden]{display:none!important}.prank li+li{border-top:0}.prank li:not([hidden])~li:not([hidden]){border-top:1px solid var(--line)}
+.prank[data-pk] li .pn{background:light-dark(#0F4C5C,#2E8A99);color:#fff}.prank[data-pk] li.plow .pn{background:light-dark(#E7ECEE,#1F3A40);color:var(--ink)}
