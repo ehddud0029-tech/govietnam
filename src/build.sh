@@ -10,4 +10,5 @@ python3 i18n.py $OUT
 python3 ko_meta.py $OUT
 python3 og.py $OUT
 python3 mobile_css.py $OUT
+python3 popup.py $OUT
 [ -n "$NOCLEAN" ] || python3 clean_urls.py $OUT
