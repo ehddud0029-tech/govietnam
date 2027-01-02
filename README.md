@@ -15,5 +15,5 @@
 - app.html EAT/eatBox: 2026 미쉐린 가이드(하노이·호치민·다낭) 신규 빕 구르망·셀렉티드 각 4곳. 출처 guide.michelin.com 2026-06-04 발표. 사진 없으면 photos/cat-food.webp.
 
 ## 클룩 숙소 팝업 (2027-01-02)
-- 첫 화면(5개 언어)에서 탭마다 한 번. 국가 1013(베트남), AID 150227. 파일 src/klook-popup.js, 붙이는 스크립트 src/popup.py (build.sh에서 실행).
+- 첫 화면과 숙소(stay) 화면(5개 언어)에서 들어온 지 2.5초 뒤, 탭마다 화면별로 한 번씩. 도시 74(다낭), AID 150227. 파일 src/klook-popup.js, 붙이는 스크립트 src/popup.py (build.sh에서 실행).
 - 숙소 이름의 언어는 방문자 브라우저 언어를 따름.

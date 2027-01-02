@@ -7,7 +7,8 @@
    data-title 팝업 제목 (없으면 언어별 기본 제목)
    data-lang  문구 언어 ko·en·ja·zh·tw·es·fr·th (없으면 <html lang>)
    data-path  팝업을 띄울 주소, 쉼표로 여러 개 (기본 "/" = 첫 화면만, "*" = 모든 페이지)
-   방문(탭)마다 한 번, '오늘 하루 보지 않기' 있음. 숙소 이름의 언어는 방문자 브라우저 언어를 따름. */
+   data-delay 들어온 뒤 뜨기까지 시간, 밀리초 (기본 2500)
+   방문(탭)마다 주소별로 한 번씩, '오늘 하루 보지 않기' 있음. 숙소 이름의 언어는 방문자 브라우저 언어를 따름. */
 (function(){
 "use strict";
 var me=document.currentScript, D=me?me.dataset:{}, AID=D.aid, DEST=D.dest;
@@ -24,27 +25,27 @@ var T={
   th:["ดีลโรงแรม","โฆษณา","ปิด","ไม่แสดงอีกในวันนี้","กำลังโหลดโรงแรม…","ลิงก์พันธมิตรของ Klook เมื่อจองผ่านลิงก์นี้ {site} จะได้รับค่าคอมมิชชัน","THB","th"],
 };
 var hl=(D.lang||document.documentElement.lang||"ko").toLowerCase(), L=/^zh-?(tw|hk|hant)/.test(hl)?"tw":hl.slice(0,2); if(!T[L]) L="en";
-var t=T[L], paths=(D.path||"/").split(",").map(function(x){return x.trim();}), here=location.pathname.replace(/index\.html$/,"");
+var t=T[L], paths=(D.path||"/").split(",").map(function(x){return x.trim();}), here=location.pathname.replace(/index\.html$|\.html$/,"");
 if(paths.indexOf("*")<0&&paths.indexOf(here)<0) return;
 if(navigator.webdriver&&!window.KLOOK_POPUP_TEST) return;
-var S={on:false,h:0,mob:false,n:6}, el=null, KEY="klook_popup";
-function get(s){ try{ return window[s].getItem(KEY); }catch(e){ return null; } }
-function set(s,v){ try{ window[s].setItem(KEY,v); }catch(e){} }
+var S={on:false,h:0,mob:false,n:6}, el=null, KEY="klook_popup", SKEY=KEY+"@"+here, WAIT=D.delay===undefined?2500:+D.delay||0;
+function get(s,k){ try{ return window[s].getItem(k); }catch(e){ return null; } }
+function set(s,k,v){ try{ window[s].setItem(k,v); }catch(e){} }
 function day(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
 function esc(x){ return String(x).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-if(get("sessionStorage")||get("localStorage")===day()) return;
+if(get("sessionStorage",SKEY)||get("localStorage",KEY)===day()) return;
 function fit(){
   if(!el||!S.h) return; var box=el.querySelector(".kpops"), ins=el.querySelector("ins"), f=ins.querySelector("iframe"); if(!f) return;
   var w=S.mob?Math.max(innerWidth/.8,S.n*294+26):900, h=S.mob?384:S.h, s=S.mob?.8:Math.min(1,(innerWidth-24)/900,Math.max(.66,(innerHeight-156)/h));
   ins.style.width=w+"px"; ins.style.height=h+"px"; f.style.height=h+"px"; ins.style.transform="scale("+s+")"; box.style.width=Math.floor(w*s)+"px"; box.style.height=Math.floor(h*s)+"px";
 }
-function close(today){ if(!el) return; if(today) set("localStorage",day()); var b=S.back; el.remove(); el=null; S.on=false; clearTimeout(S.t); if(b&&b.isConnected&&b!==document.body) b.focus({preventScroll:true}); }
-function show(){ if(!el||S.on) return; S.on=true; S.back=document.activeElement; fit(); el.classList.add("on"); el.removeAttribute("aria-hidden"); set("sessionStorage","1"); if(!S.mob) el.querySelector(".kpopx").focus({preventScroll:true}); }
+function close(today){ if(!el) return; if(today) set("localStorage",KEY,day()); var b=S.back; el.remove(); el=null; S.on=false; clearTimeout(S.t); if(b&&b.isConnected&&b!==document.body) b.focus({preventScroll:true}); }
+function show(){ if(!el||S.on) return; S.on=true; S.back=document.activeElement; fit(); el.classList.add("on"); el.removeAttribute("aria-hidden"); set("sessionStorage",SKEY,"1"); if(!S.mob) el.querySelector(".kpopx").focus({preventScroll:true}); }
 addEventListener("message",function(e){
   if(!el||e.origin!=="https://affiliate.klook.com"||!e.data||e.data.event!=="sync-height") return;
   var f=el.querySelector("iframe"); if(!f||f.contentWindow!==e.source) return;
   var h=+e.data.data||0; if(h<200){ if(S.h) return; h=S.mob?2118:740; }
-  clearTimeout(S.t); if(S.mob) S.n=Math.max(1,Math.min(6,Math.round(h/353))); S.h=h; setTimeout(function(){ fit(); show(); },300);
+  clearTimeout(S.t); if(S.mob) S.n=Math.max(1,Math.min(6,Math.round(h/353))); S.h=h; clearTimeout(S.s); S.s=setTimeout(function(){ fit(); show(); },Math.max(300,WAIT-performance.now()));
 });
 addEventListener("keydown",function(e){ if(S.on&&e.key==="Escape") close(); });
 addEventListener("resize",function(){ if(!S.on) return; if((innerWidth<=700)!==S.mob) close(); else fit(); });
@@ -58,6 +59,6 @@ function start(){
   S.t=setTimeout(function(){ if(!S.on) close(); },10000);
 }
 var CSS=".kpop *{box-sizing:border-box}\n.kpop{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.55);visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s}\n.kpop.on{visibility:visible;opacity:1;pointer-events:auto}\n.kpopb{box-sizing:border-box;font-family:system-ui,-apple-system,\"Segoe UI\",\"Malgun Gothic\",sans-serif;text-align:left;display:flex;flex-direction:column;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);border-radius:16px;background:#fff;color:#1b2433;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}\n.kpoph{display:flex;align-items:center;gap:8px;padding:12px 10px 10px 20px}\n.kpoph h2{margin:0;font-size:18px;line-height:1.35;color:#1b2433}\n.kpoph small{flex:none;padding:2px 8px;border-radius:6px;background:#f3ead6;font-size:12px;font-weight:600;color:#1b2433}\n.kpopx{flex:none;width:44px;height:44px;margin-left:auto;border:0;border-radius:10px;background:transparent;color:#1b2433;font-size:26px;line-height:1;cursor:pointer}.kpopx:hover{background:#f1f3f5}\n.kpopw{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}\n.kpops{position:relative;overflow:hidden}.kpops ins{position:absolute;left:0;top:0;display:block;transform-origin:0 0;text-decoration:none}\n.kpopl{position:absolute;left:60px;top:70px;margin:0;font-size:13px;color:#56606e}\n.kpopf{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 20px;border-top:1px solid #e5e8ec}\n.kpopf p{flex:1;margin:0;font-size:12px;line-height:1.5;color:#56606e}\n.kpopf button{flex:none;min-height:44px;padding:0 14px;border:1px solid #d5dae1;border-radius:10px;background:#fff;color:#1b2433;font:inherit;font-size:13.5px;cursor:pointer}.kpopf button:hover{background:#f1f3f5}\n@media (max-width:700px){.kpop{align-items:flex-end;background:none}.kpop.on{pointer-events:none}.kpopb{box-sizing:border-box;font-family:system-ui,-apple-system,\"Segoe UI\",\"Malgun Gothic\",sans-serif;text-align:left;width:100%;max-width:none;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);pointer-events:none;padding-bottom:env(safe-area-inset-bottom,0px)}.kpop.on .kpopb{box-sizing:border-box;font-family:system-ui,-apple-system,\"Segoe UI\",\"Malgun Gothic\",sans-serif;text-align:left;pointer-events:auto}.kpoph{padding:4px 4px 0 16px}.kpoph h2{font-size:16px}.kpopf{padding:6px 12px 6px 16px}.kpopf p{font-size:11.5px}.kpopf button{padding:0 10px;font-size:13px}}\n@media (prefers-reduced-motion:reduce){.kpop{transition:none}}";
-function go(){ setTimeout(start,800); }
+function go(){ setTimeout(start,100); }
 if(document.readyState==="complete") go(); else addEventListener("load",go,{once:true});
 })();
