@@ -26,3 +26,19 @@ function pkReg(){var a=document.querySelector(".pside[data-preg]");if(a)return a
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-reg]");if(b)setTimeout(function(){pkFilter(b.getAttribute("data-reg"))},0)});
 addEventListener("load",function(){pkFilter(pkReg())});setTimeout(function(){pkFilter(pkReg())},350);
 })();
+// 클룩 베트남 숙소 프로모션 팝업 (하루 한 번)
+(function(){var K="goviet-dealpop",t=new Date(),day=t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate();
+try{if(localStorage.getItem(K)===day)return}catch(e){}
+var L=(document.documentElement.lang||"ko").toLowerCase(),T={ko:["클룩 베트남 숙소 프로모션","지금 할인 중인 베트남 숙소예요.","광고 · 클룩 제휴 링크예요. 예약 시 운영자가 수수료를 받을 수 있어요.","오늘 하루 보지 않기","닫기"],en:["Klook Vietnam hotel deals","Vietnam hotels on sale right now.","Ad · Klook affiliate links. We may earn a commission.","Don't show again today","Close"],ja:["Klook ベトナムホテル特集","いまセール中のベトナムの宿です。","広告 · Klookのアフィリエイトリンクです。","今日はもう表示しない","閉じる"],zh:["Klook 越南酒店优惠","目前正在优惠的越南住宿。","广告 · Klook联盟链接。","今天不再显示","关闭"],"zh-tw":["Klook 越南飯店優惠","目前正在優惠的越南住宿。","廣告 · Klook聯盟連結。","今天不再顯示","關閉"]};
+var s=T[L]||T[L.slice(0,2)]||T.ko;
+function hide(keep){var m=document.getElementById("dealpop");if(m)m.remove();document.documentElement.classList.remove("dpopen");if(keep){try{localStorage.setItem(K,day)}catch(e){}}}
+function show(){if(document.getElementById("dealpop"))return;var m=document.createElement("div");m.id="dealpop";m.className="dpop";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-labelledby","dpopt");
+m.innerHTML='<div class="dpbox"><button type="button" class="dpx" aria-label="'+s[4]+'">×</button><p class="dpk">'+(L==="ko"?"광고":"Ad")+'</p><h2 id="dpopt">'+s[0]+'</h2><p class="dps">'+s[1]+'</p><div class="dpw"><ins class="klk-aff-widget" data-aid="150227" data-dest_id="1013" data-tag_id="0" data-currency="" data-lang="" data-label1="" data-label2="" data-label3="" data-prod="deals_widget" data-total="6"><a href="https://www.klook.com/?aid=150227" target="_blank" rel="sponsored nofollow noopener">Klook.com</a></ins></div><p class="dpn">'+s[2]+'</p><div class="dpf"><button type="button" class="dpday">'+s[3]+'</button><button type="button" class="dpc">'+s[4]+'</button></div></div>';
+document.body.appendChild(m);document.documentElement.classList.add("dpopen");
+m.addEventListener("click",function(e){if(e.target===m||e.target.closest(".dpx,.dpc"))hide(false);else if(e.target.closest(".dpday"))hide(true)});
+document.addEventListener("keydown",function k(e){if(e.key==="Escape"){hide(false);document.removeEventListener("keydown",k)}});
+var sc=document.createElement("script");sc.async=true;sc.src="https://affiliate.klook.com/widget/fetch-iframe-init.js?dp="+day;document.body.appendChild(sc);
+setTimeout(function(){var b=m.querySelector(".dpx");b&&b.focus()},50);
+try{sessionStorage.setItem(K,"1")}catch(e){}}
+var seen=0;try{seen=sessionStorage.getItem(K)}catch(e){}
+if(!seen)setTimeout(show,2500);})();
