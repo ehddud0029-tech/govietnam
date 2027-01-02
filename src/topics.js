@@ -77,9 +77,10 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ""}
 </head>
 <body>
 <header class="top">
- <div class="wrap bar"><a class="brand" href="index.html">go<i>.</i>viet</a>${psearch()}<a class="btn" href="cities.html">도시 고르기</a></div>
+ <div class="wrap bar"><a class="brand" href="index.html">go<i>.</i>viet</a><a class="btn" href="cities.html">도시 고르기</a></div>
  ${pnav("")}
 </header>
+<div class="pregrow"><div class="wrap">${psearch()}</div></div>
 <section class="hero t">
  <div class="wrap">
   <div class="crumb"><a href="index.html">베트남 여행</a> › ${esc(h1)}</div>

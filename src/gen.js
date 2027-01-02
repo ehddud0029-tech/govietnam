@@ -186,9 +186,10 @@ footer p{margin:4px 0}.clinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bo
 </head>
 <body>
 <header class="top cityh">
- <div class="wrap bar"><a class="brand" href="index.html">go<i>.</i>viet</a>${psearch()}<a class="btn" href="cities.html">다른 도시</a></div>
+ <div class="wrap bar"><a class="brand" href="index.html">go<i>.</i>viet</a><a class="btn" href="cities.html">다른 도시</a></div>
  ${pnav("cities")}
 </header>
+<div class="pregrow"><div class="wrap">${psearch()}</div></div>
 
 <section class="hero hasph">
  <img class="hbg" src="photos/${CPH[c.id]}.webp" alt="" fetchpriority="high">

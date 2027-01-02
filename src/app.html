@@ -61,12 +61,11 @@ nav.tabs a[aria-current=page] svg{color:var(--mango)}
 <header class="top">
  <div class="wrap bar">
   <a class="brand" href="#home" aria-label="Go Viet Trip 처음으로"><span class="mark">go<i>.</i>viet</span><small>베트남 여행 가이드</small></a>
-  <div id="psrchSlot" class="psrchslot"></div>
   <button class="mine" type="button" id="mineBtn" aria-label="나의 여행"><span class="t">나의 여행</span><span aria-hidden="true">♡</span><span class="n" id="savedN">0</span></button>
  </div>
  <nav class="tabs" aria-label="섹션"><div class="wrap" id="tabs"></div></nav>
 </header>
-<div class="pregrow" id="pregrow"><div class="wrap"><span class="pregl">지역</span><div class="regseg" role="group" aria-label="지역 선택" id="regseg"></div></div></div>
+<div class="pregrow" id="pregrow"><div class="wrap"><div class="pregw" id="pregw"><span class="pregl">지역</span><div class="regseg" role="group" aria-label="지역 선택" id="regseg"></div></div><div id="psrchSlot" class="psrchslot"></div></div></div>
 
 <style>
 .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sea) 0%,light-dark(#13707F,#0D4552) 62%,light-dark(#0A3F4A,#06262D) 62.2%,light-dark(#08343D,#041B20) 100%);color:#fff}
@@ -857,7 +856,7 @@ const inReg=c=>reg==="all"||CITY[c].r===reg;
 
 function header(){
  $("#regseg").innerHTML=REG.map(([k,l])=>`<button type="button" data-reg="${k}" aria-pressed="${k===reg}">${l}</button>`).join("");
- $("#pregrow").hidden=["prep","book","faq"].includes((location.hash||"#home").slice(1));
+ $("#pregw").hidden=["prep","book","faq"].includes((location.hash||"#home").slice(1));
  $("#savedN").textContent=saved.length;
  const cur=(location.hash||"#home").slice(1);
  $("#tabs").innerHTML=TABS.map(([k,l,p])=>`<a href="#${k}" ${k===cur?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg><span>${l}</span></a>`).join("");

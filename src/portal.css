@@ -233,3 +233,10 @@ main .grid:has(> .cw){grid-template-columns:repeat(2,minmax(0,1fr))!important;ga
 .pregl{font-size:14px;font-weight:700;color:var(--ink-2)}
 .pregrow .regseg{background:light-dark(#EEF3F3,#13343A);margin:0}
 .pregrow .regseg button{color:var(--ink)}
+.pregrow .wrap{gap:16px}
+.pregw{display:flex;align-items:center;gap:10px;flex:none}
+.pregw[hidden]{display:none!important}
+.pregrow .psrch{flex:1 1 auto;max-width:620px;margin:0!important}
+.pregrow .psrch{height:44px}
+header.top .bar>.btn,header.top .bar>#mineBtn{margin-left:auto}
+@media(max-width:759px){.pregrow .wrap{flex-wrap:wrap;gap:10px}.pregrow .psrch{flex-basis:100%;max-width:none;order:-1}}
