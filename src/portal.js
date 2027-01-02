@@ -3,7 +3,7 @@ var d=document;
 // 이달의 여행 적기
 var m=new Date().getMonth();[].forEach.call(d.querySelectorAll(".pbest,.wxnow"),function(e){e.hidden=+e.getAttribute("data-pm")!==m});
 // 홈 탭
-d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".ptab button");if(!b)return;var box=b.closest(".pnews");[].forEach.call(box.querySelectorAll(".ptab button"),function(x){x.setAttribute("aria-selected",x===b)});[].forEach.call(box.querySelectorAll("[data-pp]"),function(p){p.hidden=p.getAttribute("data-pp")!==b.getAttribute("data-pt")})});
+d.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".ptab button");if(!b)return;var box=b.closest(".pnews");window.__ptab=b.getAttribute("data-pt");[].forEach.call(box.querySelectorAll(".ptab button"),function(x){x.setAttribute("aria-selected",x===b)});[].forEach.call(box.querySelectorAll("[data-pp]"),function(p){p.hidden=p.getAttribute("data-pp")!==b.getAttribute("data-pt")})});
 // 검색 제안
 function init(f){if(f._p)return;f._p=1;var inp=f.querySelector("input"),sug=f.querySelector(".psug"),idx=[];try{idx=JSON.parse(f.querySelector(".pidx").textContent)}catch(x){}
 var cur=[],sel=-1;function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/\s+/g,"")}

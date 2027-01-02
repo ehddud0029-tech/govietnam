@@ -806,17 +806,17 @@ ${cpnBox()}
 <section class="pw"><h2>여행 가이드</h2><ul class="plist">${PGUIDE.map(g=>`<li><a href="${g[1]}">${g[0]}</a></li>`).join("")}</ul></section>
 </aside>`;
 const phub=()=>{const inv=Object.fromEntries(Object.entries(KLS).map(([a,b])=>[b,a])),tp=x=>{const f=inv[x[0]]&&SP[inv[x[0]]]?imgOf(SP[inv[x[0]]]):0;return f&&!/^cat-/.test(f)?f:CPH[x[4]]};
-const tops=pTop().slice(0,6),sp=["banahill","hoiold","halong","honthom","cuchi","crazy"].map(id=>SP[id]).filter(Boolean);
+const T=+(window.__ptab||0),tk=pTop().filter((x,i,A)=>inReg(x[4])&&A.findIndex(y=>y[0]===x[0])===i).slice(0,6),tops=tk.map(x=>({h:`https://www.klook.com/${KLL}/activity/${x[0]}/?aid=${KAID}`,img:tp(x),n:x[1],sub:`${CITY[x[4]].n} · ★${x[2]}`})).concat(Object.entries(P).filter(([k,v])=>inReg(v[4])).sort((a,b)=>b[1][3]-a[1][3]).map(([k,v])=>({h:v[0],img:SP[k]&&!/^cat-/.test(imgOf(SP[k]))?imgOf(SP[k]):CPH[v[4]],n:v[1],sub:`${CITY[v[4]].n} · ★${v[2]}`}))).slice(0,6),sp=["banahill","hoiold","halong","honthom","cuchi","crazy","huecit","ninhbinh","hoankiem","benthanh","mekong","basket","vanmieu","ponagar","truclam","vinpq","myson","sapa","marble","nguyenhue","train","datanla","hopping","dragon","hoalo","longbien","puppet","sunset","langbiang","thienmu"].map(id=>SP[id]).filter(x=>x&&inReg(x.c)).slice(0,6);
 const GI=["halong","hoiold","saobeach","benthanh","postoff","cat-exp"];
 const card=(h,img,n,t,sub,ext)=>`<li><a href="${h}"${ext?" "+PSR:""}><span class="pimg"><img src="photos/${img}.webp" alt="" loading="lazy" width="360" height="225">${n?`<span class="pn">${n}</span>`:""}</span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</a></li>`;
 return `<section class="phub" aria-label="추천 정보">
 <h1 class="ph1">등불 켜진 골목부터 바위섬 바다까지, 베트남 한 권</h1>
-<div class="pnews"><div class="ptab" role="tablist">${["인기 투어","인기 명소","도시","가이드"].map((t,i)=>`<button type="button" role="tab" aria-selected="${!i}" data-pt="${i}">${t}</button>`).join("")}</div>
-<ol class="pcards" data-pp="0">${tops.map((x,i)=>card(`https://www.klook.com/${KLL}/activity/${x[0]}/?aid=${KAID}`,tp(x),i+1,x[1],`${CITY[x[4]].n} · ★${x[2]}`,1)).join("")}</ol>
-<ol class="pcards" data-pp="1" hidden>${sp.map((x,i)=>card(`${PAGE[x.c]}#spots`,imgOf(x),i+1,x.n,CITY[x.c].n)).join("")}</ol>
-<ol class="pcards" data-pp="2" hidden>${CITIES.map(c=>card(PAGE[c.id],CPH[c.id],0,c.n,c.vi)).join("")}</ol>
-<ol class="pcards" data-pp="3" hidden>${PGUIDE.map((g,i)=>card(g[1],GI[i],i+1,g[0],"")).join("")}</ol>
-<p class="pad">인기 투어는 광고 · 클룩 제휴 링크예요.</p></div>
+<div class="pnews"><div class="ptab" role="tablist">${["인기 투어","인기 명소","도시","가이드"].map((t,i)=>`<button type="button" role="tab" aria-selected="${i===T}" data-pt="${i}">${t}</button>`).join("")}</div>
+<ol class="pcards" data-pp="0"${T===0?"":" hidden"}>${tops.slice(0,tops.length<6?Math.max(3,tops.length-tops.length%3):6).map((x,i)=>card(x.h,x.img,i+1,x.n,x.sub,1)).join("")}</ol>
+<ol class="pcards" data-pp="1"${T===1?"":" hidden"}>${sp.map((x,i)=>card(`${PAGE[x.c]}#spots`,imgOf(x),i+1,x.n,CITY[x.c].n)).join("")}</ol>
+<ol class="pcards${[2,4].includes(CITIES.filter(c=>inReg(c.id)).length)?" c2":""}" data-pp="2"${T===2?"":" hidden"}>${CITIES.filter(c=>inReg(c.id)).map(c=>card(PAGE[c.id],CPH[c.id],0,c.n,c.vi)).join("")}</ol>
+<ol class="pcards" data-pp="3"${T===3?"":" hidden"}>${PGUIDE.map((g,i)=>card(g[1],GI[i],i+1,g[0],"")).join("")}</ol>
+<p class="pad">인기 투어는 광고 · 클룩·마이리얼트립 제휴 링크예요.</p></div>
 </section>`};
 
 /* 월별 기온(평년 평균 최고/최저 °C). 출처: 위키백과 기후표(베트남 건축과학기술원·WMO), 나트랑은 weather2travel. 호이안은 다낭 값 */

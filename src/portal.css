@@ -198,3 +198,4 @@ main .grid:has(> .cw){grid-template-columns:repeat(2,minmax(0,1fr))!important;ga
 .cw .ban .b1 b,.spots .ban .b1 b{-webkit-line-clamp:3!important;height:auto!important;min-height:calc(1.35em*3);font-size:12.5px!important;line-height:1.35!important}
 .cw .ban .b2,.spots .ban .b2{font-size:11.5px!important;line-height:1.4!important;height:auto!important;white-space:normal!important;margin-top:4px}
 }
+@media(min-width:760px){.pcards.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.pcards.c2 .pimg{aspect-ratio:16/8}}
