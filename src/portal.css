@@ -256,3 +256,4 @@ html.dpopen{overflow:hidden}
 .dpf .dpc{background:light-dark(#0F4C5C,#2E8A99);border-color:transparent;color:#fff}
 @media(max-width:759px){.dpop{place-items:end center;padding:0}.dpbox{width:100%;max-height:85vh;border-radius:16px 16px 0 0;padding:18px 16px 14px}.dpbox h2{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){.dpbox{animation:dpin .25s ease-out}@keyframes dpin{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}}
+@media(min-width:1100px){.dpbox{width:min(1060px,100%)}}
